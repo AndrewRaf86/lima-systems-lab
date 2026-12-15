@@ -8,6 +8,8 @@
     {"source": "/auditoria/", "destination": "/#services", "permanent": false},
     {"source": "/en/audit", "destination": "/en/#services", "permanent": false},
     {"source": "/en/audit/", "destination": "/en/#services", "permanent": false},
-    {"source": "/insights/:path*", "destination": "/", "permanent": false}
+    {"source": "/insights", "destination": "/", "permanent": false},
+    {"source": "/insights/", "destination": "/", "permanent": false},
+    {"source": "/insights/(.*)", "destination": "/", "permanent": false}
   ]
 }
