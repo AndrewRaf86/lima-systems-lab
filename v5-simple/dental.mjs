@@ -33,10 +33,9 @@ const menuIcon = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24
 const checkIcon = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
 const minusIcon = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>`;
 
-const V5_FONTS =
-  'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
-const DEMO_FONTS =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+const preloadFont = (f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`;
+const siteFontPreload = ['instrument-serif-400.woff2', 'archivo-var.woff2', 'jakarta-var.woff2'].map(preloadFont).join(' ');
+const demoFontPreload = ['newsreader.woff2', 'inter-var.woff2'].map(preloadFont).join(' ');
 
 const jsonLd = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -159,9 +158,7 @@ for (const code of ['es', 'en']) {
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${esc(V5_FONTS)}">
+  ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">
   ${landingSchema}
   <script type="module" src="/nav.mjs"></script>
@@ -207,7 +204,8 @@ for (const code of ['es', 'en']) {
           </div>
 
           <figure class="vs-dental-hero-media">
-            <img src="/assets/dental-suite.jpg" alt="${esc(d.alt)}" width="1200" height="900">
+            <img src="/assets/dental-suite.webp" srcset="/assets/dental-suite-700.webp 700w, /assets/dental-suite.webp 1152w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(d.alt)}" width="1152" height="864" fetchpriority="high" decoding="async">
+            <figcaption>${esc(d.aiPhoto)}</figcaption>
           </figure>
         </div>
       </div>
@@ -370,9 +368,7 @@ for (const code of ['es', 'en']) {
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enDemo)}">
   <link rel="alternate" hreflang="x-default" href="${esc(site.origin + esDemo)}">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${esc(DEMO_FONTS)}">
+  ${demoFontPreload}
   <link rel="stylesheet" href="/demo.css">
   <script type="module" src="/nav.mjs"></script>
   <script type="module" src="/clinic.mjs"></script>
@@ -418,7 +414,8 @@ for (const code of ['es', 'en']) {
         </div>
       </div>
       <figure class="bc-hero-bleed">
-        <img src="/assets/brisa-clara-lounge.jpg" alt="${esc(d.clinicAlt)}" width="1200" height="900">
+        <img src="/assets/dental-suite.webp" srcset="/assets/dental-suite-700.webp 700w, /assets/dental-suite.webp 1152w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(d.clinicAlt)}" width="1152" height="864" fetchpriority="high" decoding="async">
+        <figcaption class="bc-photo-note">${esc(d.aiPhoto)}</figcaption>
       </figure>
     </section>
 
@@ -517,7 +514,7 @@ for (const code of ['es', 'en']) {
 
   <footer class="bc-footer">
     <div class="bc-wrap bc-footer-inner">
-      <span>${esc(clinic.name)} — ${esc(d.demoLabel)}</span>
+      <span>${esc(clinic.name)} · ${esc(d.demoLabel)}</span>
       <a href="${esc(landing)}">← ${esc(d.returnText)}</a>
     </div>
   </footer>

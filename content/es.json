@@ -268,7 +268,7 @@
     "link": "Para clínicas dentales",
     "title": "Del mapa a la cita dental.",
     "body": "Ayudamos a clínicas de Lima a mostrar sus servicios y recibir solicitudes de cita claras por WhatsApp. Empezamos con lo que ve una persona al buscarte desde su celular.",
-    "alt": "Consultorio dental ilustrativo",
+    "alt": "Consultorio dental ilustrativo (imagen generada con IA)",
     "demo": "Ver clínica de ejemplo",
     "free": "Pedir revisión gratis",
     "intro": "Comparte el enlace público de tu clínica. Revisamos un servicio y te mostramos una mejora. Sin acceso a tus cuentas ni datos de pacientes.",
@@ -290,7 +290,7 @@
     "where": "Consultorio de ejemplo en",
     "faq": "Antes de tu visita",
     "returnText": "Volver a la propuesta",
-    "clinicAlt": "Sillón dental de ejemplo",
+    "clinicAlt": "Sillón dental ilustrativo (imagen generada con IA)",
     "scope": "Qué revisamos contigo",
     "example": "Una solicitud de cita más clara",
     "packages": [
@@ -300,7 +300,7 @@
       ],
       [
         "Web y consultas",
-        "Una página en español, nueva o mejorada, con servicios, ubicación, SEO local y solicitud de cita por WhatsApp. Incluye prueba con recepción y registro sencillo de consultas."
+        "Una página en español, nueva o mejorada, con servicios, ubicación, datos para Google y solicitud de cita por WhatsApp. Incluye prueba con recepción y registro sencillo de consultas."
       ],
       [
         "Atención bilingüe",
@@ -395,7 +395,7 @@
         "yes": [
           "Una página en español pensada para el celular, con servicios, sede, horarios, preguntas frecuentes y mapa enlazado.",
           "Botón de WhatsApp con mensaje prellenado: sede, tipo de visita y turno. La persona lo revisa antes de enviarlo.",
-          "SEO local básico: título, descripción y datos estructurados creados solo con información que la clínica verifica.",
+          "Ajustes básicos para Google (título, descripción y datos de la clínica), creados solo con información que ella verifica.",
           "Revisión de tu Perfil de Empresa en Google, con textos y enlaces recomendados.",
           "Prueba con recepción usando cinco solicitudes ficticias y una hoja sencilla para registrar consultas.",
           "Una ronda de cambios y 30 días para corregir errores nuestros."
@@ -514,7 +514,8 @@
     "reviewsBody": "Aquí aparecerían opiniones reales, con permiso de quienes las escribieron. Esta demostración no incluye calificaciones ni testimonios.",
     "contactTitle": "Contacto",
     "contactBody": "En una clínica real, este espacio mostraría su WhatsApp y su teléfono. En esta demostración no hay ningún canal activo y no se envía nada.",
-    "fictionalFoot": "Clínica ficticia preparada por Lima Systems para mostrar un ejemplo. No existe ni atiende pacientes."
+    "fictionalFoot": "Clínica ficticia preparada por Lima Systems para mostrar un ejemplo. No existe ni atiende pacientes. Las fotografías son imágenes generadas con IA.",
+    "aiPhoto": "Imagen generada con IA. No es una clínica real."
   },
   "inteligente": {
     "title": "Lima Systems | Tecnología, IA, automatización y software para negocios y personas",
@@ -1121,8 +1122,8 @@
     }
   },
   "v5Simple": {
-    "metaTitle": "Lima Systems | Web, WhatsApp e IA práctica para negocios en Lima, Perú",
-    "metaDescription": "Ayudamos a negocios pequeños, empresas y profesionales en Lima a tener una web clara, ordenar WhatsApp, automatizar tareas y usar IA sin enredos técnicos.",
+    "metaTitle": "Lima Systems | Web, WhatsApp e IA práctica desde Lima, Perú",
+    "metaDescription": "Sitios web, WhatsApp ordenado, automatización, IA práctica y software a medida para negocios, emprendedores y profesionales en Perú y el exterior.",
     "nav": {
       "services": "Servicios",
       "work": "Proyectos",
@@ -1133,44 +1134,45 @@
       "backHome": "Volver al inicio"
     },
     "hero": {
-      "eyebrow": "Miraflores, Lima · Negocios en Perú y el exterior",
-      "title": "Web, WhatsApp e IA práctica para hacer crecer tu negocio.",
-      "subtitle": "Ayudamos a negocios pequeños, empresas en crecimiento y profesionales en Lima a verse bien en Google, atender mejor por WhatsApp y ahorrar horas cada semana, en español claro y sin enredos técnicos.",
+      "eyebrow": "Miraflores, Lima · Perú y el exterior",
+      "title": "Web, WhatsApp e IA práctica que sí vas a usar.",
+      "subtitle": "Trabajamos con negocios, startups, emprendedores, profesionales independientes y personas, en Perú y en el exterior. Te ayudamos a aparecer bien en Google, atender mejor por WhatsApp, ahorrar horas cada semana y usar la IA con criterio, sin jerga técnica.",
       "primaryCta": "Escribir por WhatsApp",
       "secondaryCta": "Ver qué hacemos",
       "reassurance": "Cotización por escrito antes de empezar · Trato directo en Lima · Español e inglés",
-      "photoAlt": "Espacio luminoso frente a la costa de Miraflores, Lima"
+      "photoAlt": "Escritorio luminoso con un ventanal y vista al mar. Imagen ilustrativa.",
+      "photoCaption": "Imagen ilustrativa"
     },
     "fourWays": {
       "eyebrow": "En qué te ayudamos",
-      "title": "Cuatro formas simples de mejorar tu negocio",
+      "title": "Lo que hacemos, en cuatro áreas",
       "moreCta": "Ver todos los servicios en detalle",
       "cards": [
         {
           "num": "01",
           "title": "Sitio web y Google",
-          "body": "Una página rápida, fácil de leer en celular y pensada para que tus clientes te encuentren y escriban sin dudas."
+          "body": "Sitios y tiendas en línea claros en el celular, con tu información al día en Google para que te encuentren y te escriban."
         },
         {
           "num": "02",
           "title": "WhatsApp y automatización",
-          "body": "Ordenamos tus consultas por WhatsApp y reducimos tareas manuales repetitivas sin perder el trato humano."
+          "body": "Ordenamos las consultas por WhatsApp y automatizamos tareas repetidas, con una persona siempre a cargo."
         },
         {
           "num": "03",
           "title": "IA práctica y capacitación",
-          "body": "Sesiones paso a paso para ti o tu equipo, y asistentes útiles configurados sobre tu propia información."
+          "body": "Consultoría y talleres de IA para personas y equipos, con ejemplos de tu propio trabajo."
         },
         {
           "num": "04",
           "title": "Software y soporte técnico",
-          "body": "Herramientas simples a medida cuando Excel ya no alcanza, reportes claros y acompañamiento confiable."
+          "body": "Herramientas a medida cuando Excel ya no alcanza, análisis de datos y soporte continuo."
         }
       ]
     },
     "proof": {
       "eyebrow": "Trabajo real",
-      "title": "Proyectos reales que puedes revisar",
+      "title": "Algunos de nuestros proyectos",
       "moreCta": "Ver todos los proyectos y la demostración"
     },
     "founder": {
@@ -1188,11 +1190,11 @@
     },
     "subpages": {
       "servicesTitle": "Todos nuestros servicios",
-      "servicesSubtitle": "Capacidades prácticas organizadas con claridad. Empieza solo con lo que tu negocio necesita hoy.",
+      "servicesSubtitle": "Cuatro áreas de trabajo y lo que incluye cada una. Empieza solo con lo que necesitas hoy.",
       "workTitle": "Proyectos y demostración",
-      "workSubtitle": "Dos sitios publicados, una herramienta interna privada y una demostración ficticia, separados con transparencia.",
+      "workSubtitle": "Dos sitios publicados, una herramienta interna privada y una demostración ficticia, cada uno marcado como tal.",
       "aboutTitle": "Sobre Lima Systems y cómo trabajamos",
-      "aboutSubtitle": "Proceso paso a paso, cotización transparente y respuestas directas antes de empezar.",
+      "aboutSubtitle": "Cómo trabajamos, cómo cotizamos y respuestas a las preguntas más comunes.",
       "toolsTitle": "Diagnóstico rápido",
       "toolsSubtitle": "Elige tu objetivo y tu perfil para ver un primer paso sugerido y preparar un mensaje para WhatsApp."
     },
@@ -1201,6 +1203,106 @@
       "callLabel": "Teléfono / WhatsApp",
       "emailLabel": "Correo",
       "locationLabel": "Ubicación"
-    }
+    },
+    "categories": [
+      {
+        "id": "web",
+        "num": "01",
+        "title": "Sitio web y Google",
+        "intent": "web",
+        "cta": "Cotizar una web",
+        "body": "Tu web y tu ficha de Google son lo primero que ve un cliente nuevo. Las dejamos claras, rápidas y al día.",
+        "example": "una agencia de viajes con su oferta en dos idiomas, o una tienda con catálogo y pedidos por WhatsApp.",
+        "items": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "whatsapp",
+        "num": "02",
+        "title": "WhatsApp y automatización",
+        "intent": "improve",
+        "cta": "Mejorar mi atención",
+        "body": "Conseguir consultas es la mitad del trabajo. Responderlas bien es la otra mitad. Ordenamos la atención y quitamos tareas repetidas.",
+        "example": "una inmobiliaria que da seguimiento a cada interesado, o un gimnasio que responde rápido sobre planes y horarios.",
+        "items": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ia",
+        "num": "03",
+        "title": "IA práctica y capacitación",
+        "intent": "training",
+        "cta": "Consultar por capacitación",
+        "body": "La IA ayuda cuando se sabe para qué usarla. Te ayudamos a encontrarlo y a usarla con criterio, tú solo o con tu equipo.",
+        "example": "una academia que aprende a preparar materiales con IA, o un estudio profesional que aprende a revisar sus borradores.",
+        "items": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "software",
+        "num": "04",
+        "title": "Software y soporte técnico",
+        "intent": "custom",
+        "cta": "Evaluar una herramienta",
+        "body": "Cuando ningún programa del mercado encaja con tu forma de trabajar, se puede construir uno simple. Y si ya tienes herramientas, te ayudamos a mantenerlas funcionando.",
+        "example": "un panel para revisar oportunidades desde el celular, o un reporte semanal de pedidos.",
+        "items": [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    ],
+    "audit": {
+      "title": "¿No sabes por dónde empezar?",
+      "body": "Empieza por una auditoría digital. Revisamos tu web, Google, WhatsApp y herramientas, y te decimos qué mejorar primero y por qué.",
+      "cta": "Pedir una auditoría"
+    },
+    "faqStart": "Usa el diagnóstico rápido de la sección Diagnóstico o escríbenos. Empezamos revisando lo que ya tienes y te decimos qué mejorar primero."
   }
 }

@@ -17,25 +17,31 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+const preloadFont = (f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`;
+const siteFontPreload = ['instrument-serif-400.woff2', 'archivo-var.woff2', 'jakarta-var.woff2'].map(preloadFont).join('\n  ');
 const mark = `<svg aria-hidden="true" width="28" height="24" viewBox="0 0 44 36" fill="currentColor"><path d="M0 33 13 3h8L8 33zm12 0L25 3h8L20 33zm12 0 7-16h8l-4 9h9l-3 7Z"/></svg>`;
 const chatIcon = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.3a10 10 0 1 1 3.2 3.2L2 22z"/><path fill="currentColor" stroke="none" d="M7.5 7.2q.9-.9 1.9-.4l1.3 2.8-1 1.5q1.1 2.2 3.4 3.2l1.5-1.3 2.8 1.4q0 3.5-4.2 2.2-5.7-2-6.3-7.4z"/></svg>`;
 const menuIcon = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
 const arrowRight = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
 const arrowUpRight = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
-
 mkdirSync(join(out, 'assets'), { recursive: true });
 mkdirSync(join(out, 'src/config'), { recursive: true });
 mkdirSync(join(out, 'content'), { recursive: true });
 
 // Assets & scripts (reuse existing repo photos + editorial Miraflores/dental visuals + shared demos/assess/clinic)
-cpSync('andrew-rafaniello-web-lima.jpg', join(out, 'assets/andrew-founder.jpg'));
-cpSync('proof-dreamglade.jpg', join(out, 'assets/proof-dreamglade.jpg'));
-cpSync('v5-simple/assets/miraflores-coast.jpg', join(out, 'assets/miraflores-coast.jpg'));
-cpSync('v5-simple/assets/dental-suite.jpg', join(out, 'assets/dental-suite.jpg'));
-cpSync('v5-simple/assets/brisa-clara-lounge.jpg', join(out, 'assets/brisa-clara-lounge.jpg'));
+for (const f of [
+  'andrew-founder.webp',
+  'proof-dreamglade.webp',
+  'proof-dreamglade-700.webp',
+  'miraflores-coast.webp',
+  'miraflores-coast-800.webp',
+  'dental-suite.webp',
+  'dental-suite-700.webp',
+]) {
+  cpSync(`v5-simple/assets/${f}`, join(out, 'assets', f));
+}
+cpSync('v5-simple/assets/fonts', join(out, 'assets/fonts'), { recursive: true });
 cpSync('v5-simple/site.css', join(out, 'site.css'));
 cpSync('v5-simple/demo.css', join(out, 'demo.css'));
 cpSync('v5-simple/nav.mjs', join(out, 'nav.mjs'));
@@ -173,9 +179,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${esc(FONTS)}">
+  ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">
   ${schema}
   <script type="module" src="/nav.mjs"></script>
@@ -255,8 +259,6 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
 </html>`;
 }
 
-const serviceIntents = ['web', 'improve', 'automation', 'custom', 'training', 'diagnostic'];
-
 for (const code of ['es', 'en']) {
   const c = language(code);
   const s = c.v5Simple;
@@ -295,7 +297,8 @@ for (const code of ['es', 'en']) {
             <p class="vs-reassurance">${esc(s.hero.reassurance)}</p>
           </div>
           <figure class="vs-hero-photo">
-            <img src="/assets/miraflores-coast.jpg" alt="${esc(s.hero.photoAlt)}" width="1408" height="768">
+            <img src="/assets/miraflores-coast.webp" srcset="/assets/miraflores-coast-800.webp 800w, /assets/miraflores-coast.webp 1344w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(s.hero.photoAlt)}" width="1344" height="756" fetchpriority="high" decoding="async">
+            <figcaption>${esc(s.hero.photoCaption)}</figcaption>
           </figure>
         </div>
       </div>
@@ -313,8 +316,8 @@ for (const code of ['es', 'en']) {
         <div class="vs-four-grid">
           ${s.fourWays.cards
             .map(
-              (card) => `
-            <a class="vs-way-card" href="${esc(r.services)}">
+              (card, k) => `
+            <a class="vs-way-card" href="${esc(r.services)}#cat-${esc(s.categories[k].id)}">
               <span class="vs-mono vs-vermilion-text">${esc(card.num)}</span>
               <h3>${esc(card.title)}</h3>
               <p>${esc(card.body)}</p>
@@ -337,7 +340,7 @@ for (const code of ['es', 'en']) {
 
         <article class="vs-feature-spread">
           <div class="vs-feature-media">
-            <img src="/assets/proof-dreamglade.jpg" alt="${esc(w.dreamglade.name)}" loading="lazy" width="1200" height="675">
+            <img src="/assets/proof-dreamglade.webp" srcset="/assets/proof-dreamglade-700.webp 700w, /assets/proof-dreamglade.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(w.dreamglade.name)}" loading="lazy" width="1200" height="658" decoding="async">
           </div>
           <div class="vs-feature-copy">
             <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
@@ -370,7 +373,7 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap vs-founder-grid">
         <figure class="vs-founder-photo">
-          <img src="/assets/andrew-founder.jpg" alt="Andrew Rafaniello" loading="lazy" width="600" height="750">
+          <img src="/assets/andrew-founder.webp" alt="Andrew Rafaniello" loading="lazy" width="1000" height="1250" decoding="async">
           <figcaption>${esc(s.founder.caption)}</figcaption>
         </figure>
         <div>
@@ -410,22 +413,23 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap">
         <div class="vs-ledger">
-          ${i.services
+          ${s.categories
             .map(
-              (svc, idx) => `
-            <details class="vs-ledger-row" open>
+              (cat) => `
+            <details class="vs-ledger-row" id="cat-${esc(cat.id)}" open>
               <summary>
-                <span class="vs-mono vs-vermilion-text">0${idx + 1}</span>
-                <span class="vs-ledger-title">${esc(svc.title)}</span>
+                <span class="vs-mono vs-vermilion-text">${esc(cat.num)}</span>
+                <h2 class="vs-ledger-title">${esc(cat.title)}</h2>
               </summary>
               <div class="vs-ledger-body">
                 <div class="vs-ledger-intro">
-                  <p>${esc(svc.body)}</p>
-                  <p class="vs-ledger-example"><strong>${esc(i.exampleLabel)}:</strong> ${esc(svc.example)}</p>
-                  <a class="vs-btn vs-btn--black" href="${esc(whatsapp(c, serviceIntents[idx] || 'general'))}">${chatIcon}<span>${esc(svc.cta)}</span></a>
+                  <p>${esc(cat.body)}</p>
+                  <p class="vs-ledger-example"><strong>${esc(i.exampleLabel)}:</strong> ${esc(cat.example)}</p>
+                  <a class="vs-btn vs-btn--black" href="${esc(whatsapp(c, cat.intent))}">${chatIcon}<span>${esc(cat.cta)}</span></a>
                 </div>
                 <ul class="vs-ledger-items">
-                  ${svc.items
+                  ${cat.items
+                    .map(([g, k]) => i.services[g].items[k])
                     .map(([name, detail]) => `<li><strong>${esc(name)}</strong><span>${esc(detail)}</span></li>`)
                     .join('')}
                 </ul>
@@ -434,6 +438,25 @@ for (const code of ['es', 'en']) {
             )
             .join('')}
         </div>
+      </div>
+    </section>
+    <section class="vs-section" id="industries">
+      <div class="vs-wrap">
+        <h2>${esc(i.industriesTitle)}</h2>
+        <p class="vs-lead">${esc(i.industriesIntro)}</p>
+        <ul class="vs-industry-list">
+          ${i.industries.map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`).join('')}
+        </ul>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint vs-audit">
+      <div class="vs-wrap vs-audit-grid">
+        <div>
+          <span class="vs-mono vs-vermilion-text">${esc(i.services[5].items[0][0])}</span>
+          <h2>${esc(s.audit.title)}</h2>
+          <p class="vs-lead">${esc(s.audit.body)}</p>
+        </div>
+        <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'diagnostic'))}">${chatIcon}<span>${esc(s.audit.cta)}</span></a>
       </div>
     </section>
     <section class="vs-section vs-section--tint">
@@ -485,7 +508,7 @@ for (const code of ['es', 'en']) {
       <div class="vs-wrap">
         <article class="vs-feature-spread">
           <div class="vs-feature-media">
-            <img src="/assets/proof-dreamglade.jpg" alt="${esc(w.dreamglade.name)}" width="1200" height="675">
+            <img src="/assets/proof-dreamglade.webp" srcset="/assets/proof-dreamglade-700.webp 700w, /assets/proof-dreamglade.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(w.dreamglade.name)}" width="1200" height="658" decoding="async">
           </div>
           <div class="vs-feature-copy">
             <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
@@ -565,7 +588,7 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap vs-founder-grid">
         <figure class="vs-founder-photo">
-          <img src="/assets/andrew-founder.jpg" alt="Andrew Rafaniello" width="600" height="750">
+          <img src="/assets/andrew-founder.webp" alt="Andrew Rafaniello" width="1000" height="1250" decoding="async">
           <figcaption>${esc(s.founder.caption)}</figcaption>
         </figure>
         <div>
@@ -586,7 +609,7 @@ for (const code of ['es', 'en']) {
         <h2>${esc(c.nav.faq)}</h2>
         <div class="vs-faq-list">
           ${i.faq
-            .map(([q, ans]) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`)
+            .map(([q, ans], k) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(k === 1 ? s.faqStart : ans)}</p></details>`)
             .join('')}
         </div>
       </div>
@@ -607,10 +630,10 @@ for (const code of ['es', 'en']) {
           org,
           {
             '@type': 'FAQPage',
-            mainEntity: i.faq.map(([q, text]) => ({
+            mainEntity: i.faq.map(([q, text], k) => ({
               '@type': 'Question',
               name: q,
-              acceptedAnswer: { '@type': 'Answer', text },
+              acceptedAnswer: { '@type': 'Answer', text: k === 1 ? s.faqStart : text },
             })),
           },
         ],
@@ -639,7 +662,7 @@ for (const code of ['es', 'en']) {
       <div class="vs-wrap">
         <form class="vs-brief-sheet" data-assess autocomplete="off">
           <div>
-            <span class="vs-mono vs-vermilion-text">${esc(a.title)}</span>
+            <span class="vs-mono vs-vermilion-text">${esc(s.subpages.toolsTitle)}</span>
             <div class="vs-field">
               <label for="vs-goal">${esc(a.goalLabel)}</label>
               <select id="vs-goal" name="goal">${options(a.goals)}</select>
