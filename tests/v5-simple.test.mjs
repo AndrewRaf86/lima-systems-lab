@@ -101,3 +101,66 @@ test('v5-simple Brisa Clara Dental demo remains strictly fictional, contactless,
     assert.deepEqual(external, [], f);
   }
 });
+
+test('v5-simple loads no third-party fonts or scripts, and every local asset reference exists', () => {
+  const files = new Set(walk(out).map((p) => p.slice(out.length)));
+  const css = ['site.css', 'demo.css'].map((f) => read(f)).join('\n');
+  for (const f of pages) {
+    const html = read(f);
+    assert.doesNotMatch(html, /googleapis|gstatic|<script[^>]*src="https?:/i, f);
+    const refs = [
+      ...html.matchAll(/(?:src|href)="(\/[^"#?]*\.(?:webp|woff2|svg|css|mjs))"/g),
+      ...html.matchAll(/srcset="([^"]+)"/g),
+    ].flatMap((m) => (m[1].includes(' ') ? m[1].split(',').map((x) => x.trim().split(' ')[0]) : [m[1]]));
+    for (const ref of refs) assert.ok(files.has(ref), `${f} references missing ${ref}`);
+  }
+  assert.doesNotMatch(css, /googleapis|gstatic|@import/);
+  for (const m of css.matchAll(/url\((\/[^)]+)\)/g)) assert.ok(files.has(m[1]), `css references missing ${m[1]}`);
+});
+
+test('v5-simple services pages keep four categories and the full capability list in both languages', () => {
+  const need = {
+    'servicios/index.html': ['Sitio web y Google', 'WhatsApp y automatización', 'IA práctica y capacitación', 'Software y soporte técnico',
+      'Tiendas en línea', 'Auditoría digital', 'Consultoría e implementación de IA', 'Capacitación en IA para personas y equipos', 'Análisis de datos', 'Software y aplicaciones a medida', 'Soporte tecnológico continuo'],
+    'en/services/index.html': ['Websites &amp; Google visibility', 'WhatsApp &amp; automation', 'Practical AI &amp; training', 'Custom software &amp; support',
+      'Online stores', 'Digital business audit', 'AI consulting and implementation', 'AI training for individuals and teams', 'Data analysis', 'Custom software and applications', 'Ongoing technology support'],
+  };
+  for (const [f, list] of Object.entries(need)) {
+    const html = read(f);
+    assert.equal((html.match(/<details class="vs-ledger-row"/g) || []).length, 4, f);
+    for (const t of list) assert.ok(html.includes(t), `${f} missing ${t}`);
+    assert.doesNotMatch(html, /\bS\/\s?\d|\$\s?\d/, f);
+  }
+  // home cards deep-link to the matching category
+  for (const f of ['index.html', 'en/index.html']) {
+    const ids = [...read(f).matchAll(/class="vs-way-card" href="[^"]*#cat-([a-z]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids, ['web', 'whatsapp', 'ia', 'software'], f);
+  }
+});
+
+test('v5-simple labels the AI-generated photographs and keeps the fictional clinic marked', () => {
+  const need = { es: /generad[ao]s? con IA/, en: /AI-generated/ };
+  for (const [f, lang] of [['dental/index.html', 'es'], ['dental/demo/index.html', 'es'], ['en/dental/index.html', 'en'], ['en/dental/demo/index.html', 'en']]) {
+    assert.match(read(f), need[lang], f);
+  }
+  for (const f of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
+    assert.match(read(f), /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(read(f), /bc-photo-note/);
+  }
+  for (const f of ['index.html', 'en/index.html']) assert.match(read(f), /<figcaption>(Imagen ilustrativa|Illustrative image)<\/figcaption>/);
+});
+
+test('v5-simple publish build: sitemap lists the 12 public pages and the demo stays noindex', () => {
+  const pub = mkdtempSync(join(tmpdir(), 'lima-v5pub-'));
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: pub, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
+  const sitemap = readFileSync(join(pub, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 12);
+  assert.ok(locs.every((u) => u.startsWith('https://limasystems.digital/')));
+  assert.ok(!locs.some((u) => u.includes('/demo/')));
+  assert.match(readFileSync(join(pub, 'robots.txt'), 'utf8'), /Allow: \//);
+  assert.match(readFileSync(join(pub, 'index.html'), 'utf8'), /content="index, follow, max-image-preview:large"/);
+  for (const d of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
+    assert.match(readFileSync(join(pub, d), 'utf8'), /content="noindex, nofollow"/);
+  }
+});

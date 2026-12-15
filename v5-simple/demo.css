@@ -1,3 +1,6 @@
+@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 /* Brisa Clara Dental — Modern Clinical Editorial Stylesheet (Zero AI-Slop)
    Pure clinical white (#FFFFFF), glacier tint (#F4F6F6), deep calm teal-navy (#0E2C30),
    crisp hairline rules (#D8E0E0). Optical Newsreader serif + clean Inter sans.
@@ -432,3 +435,10 @@ h3 { font: 600 19px/1.3 var(--font-sans); margin: 0; color: var(--ink); }
   .bc-lang a { min-width: 34px; min-height: 38px; font-size: 12px; }
   .bc-menu-btn { width: 40px; height: 40px; }
 }
+
+/* V5 refinements: honest labelling of AI-generated photography */
+.bc-photo-note { position: absolute; left: 0; bottom: 0; margin: 0; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: #fff; background: rgba(14, 44, 48, 0.82); }
+.bc-hero-bleed { position: relative; }
+/* Readability: avoid one-word last lines */
+p, li { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
