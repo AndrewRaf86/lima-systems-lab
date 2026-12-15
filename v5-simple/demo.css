@@ -442,3 +442,4 @@ h3 { font: 600 19px/1.3 var(--font-sans); margin: 0; color: var(--ink); }
 /* Readability: avoid one-word last lines */
 p, li { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+.bc-privacy-note { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }

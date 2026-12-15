@@ -157,6 +157,7 @@ for (const code of ['es', 'en']) {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
+  <meta property="og:image" content="${esc(site.origin)}/assets/dental-suite.webp">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">
@@ -363,6 +364,12 @@ for (const code of ['es', 'en']) {
   <title>${esc(clinic.name)} | ${esc(d.demoLabel)}</title>
   <meta name="description" content="${esc(d.privacy)}">
   <meta name="robots" content="${esc(site.robots)}">
+  <meta property="og:title" content="${esc(clinic.name)} | ${esc(d.demoLabel)}">
+  <meta property="og:description" content="${esc(d.privacy)}">
+  <meta property="og:url" content="${esc(site.origin + demo)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(site.name)}">
+  <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
   <link rel="canonical" href="${esc(site.origin + demo)}">
   <link rel="alternate" hreflang="es-PE" href="${esc(site.origin + esDemo)}">
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enDemo)}">
@@ -515,6 +522,7 @@ for (const code of ['es', 'en']) {
   <footer class="bc-footer">
     <div class="bc-wrap bc-footer-inner">
       <span>${esc(clinic.name)} · ${esc(d.demoLabel)}</span>
+      <span class="bc-privacy-note">${esc(i.privacy[0])}</span>
       <a href="${esc(landing)}">← ${esc(d.returnText)}</a>
     </div>
   </footer>

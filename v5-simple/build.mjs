@@ -91,6 +91,9 @@ save(
   mark.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#B82A14')
 );
 
+// Production serves the favicon at /mark.svg today; keep that URL alive after migration.
+save('mark.svg', mark.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#B82A14'));
+
 const routeMap = {
   es: {
     home: '/',
@@ -178,6 +181,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
+  <meta property="og:image" content="${esc(site.origin)}/assets/miraflores-coast.webp">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">
@@ -292,7 +296,7 @@ for (const code of ['es', 'en']) {
             <p class="vs-hero-body">${esc(s.hero.subtitle)}</p>
             <div class="vs-actions">
               <a class="vs-btn vs-btn--black vs-btn--lg" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>${esc(s.hero.primaryCta)}</span></a>
-              <a class="vs-btn vs-btn--line vs-btn--lg" href="#ways">${esc(s.hero.secondaryCta)}</a>
+              <a class="vs-btn vs-btn--line vs-btn--lg" href="#services">${esc(s.hero.secondaryCta)}</a>
             </div>
             <p class="vs-reassurance">${esc(s.hero.reassurance)}</p>
           </div>
@@ -304,7 +308,7 @@ for (const code of ['es', 'en']) {
       </div>
     </section>
 
-    <section class="vs-section vs-section--tint" id="ways">
+    <section class="vs-section vs-section--tint" id="services">
       <div class="vs-wrap">
         <div class="vs-head-row">
           <div>

@@ -20,18 +20,36 @@ npm test
 ```
 Preview builds are `noindex, nofollow`. `LIMA_PUBLISH=1` makes the 12 public pages indexable; the demo stays noindex either way.
 
-## Migration to production (needs Andrew's approval)
-1. Tag the current production commit (`rollback-before-v5-<date>`) and note its Vercel deployment id.
-2. New branch from `main`; merge this branch.
-3. Point `scripts/build-site.mjs` at `v5-simple/build.mjs` with `LIMA_PUBLISH=1` (it currently imports `inteligente/build.mjs`). Keep `inteligente/` in the repo for rollback.
-4. `vercel.json`: `/auditoria` and `/en/audit` should go to `/servicios/` and `/en/services/` (V5 has no `#services` section). Leave `/insights` as a clean 404.
-5. Verify locally: `npm test`, `check.cjs`, Lighthouse on a publish build, sitemap (12 URLs), canonical and hreflang pairs, robots.
-6. PR, merge, let Vercel deploy `main`, then fetch the live URLs and confirm contacts, noindex on the demo and 404 on private paths.
-7. In Google Search Console, resubmit `sitemap.xml` and inspect `/`, `/servicios/` and `/en/`.
+## Migration to production (needs Andrew's approval; nothing below has been done)
+Dry run: a publish build of V5 was compared with the current production build. Every production URL exists in V5 with the same canonical, hreflang pairs, robots rule and `<html lang>`; every sitemap URL is kept (4 of 4, plus 8 new); `robots.txt` is byte-identical; `/mark.svg` still resolves; the demo pages stay `noindex`. `tests/v5-simple.test.mjs` re-checks all of this on every run.
 
-Rollback: promote the previous Vercel deployment (instant), then `git revert` the merge on `main`.
+**Before**
+1. Andrew approves, and decides the items in `docs/V5-ASSET-AUDIT.md` (hero image, portrait, Dreamglade screenshot).
+2. Tag production: `git tag rollback-before-v5-<date> bc3bee5` and `git push origin rollback-before-v5-<date>`. Production deployment to restore: `dpl_A1QAyWxSRj27vrtZhyqtVHpmJaVg`.
 
-URLs kept: `/`, `/en/`, `/dental/`, `/en/dental/`, `/dental/demo/`, `/en/dental/demo/`. New: `/servicios/`, `/proyectos/`, `/nosotros/`, `/herramientas/` and `/en/services/`, `/en/work/`, `/en/about/`, `/en/tools/`.
+**Change (one small PR from this branch, after approval)**
+3. `scripts/build-site.mjs`: replace `await import('../inteligente/build.mjs')` with `await import('../v5-simple/build.mjs')`, and update the two comments and the final log line. `LIMA_PUBLISH=1` is already set there. Keep `inteligente/` in the repo for rollback.
+4. `vercel.json` needs no change. `/auditoria` and `/en/audit` redirect to `/#services` and `/en/#services`, and V5 now has that anchor on both home pages (covered by a test). `/insights` stays a clean 404.
+5. Nothing else in `vercel.json` or the Vercel project changes: no DNS, no domain, no environment variables.
 
-## Analytics (not installed)
-Recommended: one cookieless, privacy-friendly counter (Vercel Web Analytics, since the site is already there, or Plausible) loaded only after approval. Track outcomes, not people: WhatsApp link clicks (by page and by button), email and phone clicks, assessment result viewed, message copied, language switch, dental demo opened. Add `data-track` attributes in the build and one small script; never send the text of a message or any form data. Clicks are not conversations, so ask "¿Cómo nos encontraste?" in the first WhatsApp reply and keep a simple tally. Google Search Console is free and shows how people find the site.
+**Verify before merging** (on the PR's Vercel preview, then locally)
+6. `npm test`; `npm run build`; `BASE=<local server on dist> node v5-simple/check.cjs`; Lighthouse on `/`, `/servicios/`, `/en/` and `/dental/`.
+7. Confirm in `dist/`: 12 URLs in `sitemap.xml`, `robots.txt` allows all, demo pages `noindex`, only `hello@limasystems.digital` and WhatsApp +51 964 312 984, no private paths, no third-party requests.
+
+**After merge** (Vercel deploys `main` by itself)
+8. Fetch the live URLs; check status 200, canonical, `noindex` on the demos, the `/auditoria` redirect, a 404 on `/insights/`, and the contact links.
+9. Follow `docs/V5-SEARCH-CONSOLE.md` to resubmit the sitemap.
+10. Known small change: the old social-preview images (`/assets/shop.webp`, `chair.webp`, `clinic.webp`) no longer exist. Pages now point to new images; platforms refresh their cache the next time a link is shared.
+
+**Rollback** (any of these, fastest first)
+- Vercel dashboard, Deployments, open `dpl_A1QAyWxSRj27vrtZhyqtVHpmJaVg`, "Promote to Production" (instant; no code change).
+- `git revert -m 1 <merge-commit>` on `main` and push; Vercel redeploys the old build.
+- Check out tag `rollback-before-v5-<date>` (or `rollback-before-cleanup-2026-12`) and redeploy it.
+After a rollback, re-check `/`, `/en/`, `/dental/`, `/sitemap.xml` and `/robots.txt`.
+
+URLs kept: `/`, `/en/`, `/dental/`, `/en/dental/`, `/dental/demo/`, `/en/dental/demo/`. New: `/servicios/`, `/proyectos/`, `/nosotros/`, `/herramientas/`, `/en/services/`, `/en/work/`, `/en/about/`, `/en/tools/`.
+
+## Related documents
+- `docs/V5-ASSET-AUDIT.md`: image origins, font licences, items needing approval.
+- `docs/V5-ANALYTICS-PLAN.md`: Vercel Web Analytics, Plausible and Google Analytics compared (nothing installed).
+- `docs/V5-SEARCH-CONSOLE.md`: Search Console and sitemap checklist.
