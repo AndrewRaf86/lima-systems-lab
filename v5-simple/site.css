@@ -354,6 +354,14 @@ a.vs-way-card:hover { transform: translateY(-2px); background: var(--bone); }
   .vs-four-grid { grid-template-columns: 1fr; }
   .vs-actions .vs-btn, .vs-founder-links .vs-btn { width: 100%; white-space: normal; text-align: center; }
   .vs-btn--full { white-space: normal; text-align: center; }
+  .vs-closing-meta a { overflow-wrap: anywhere; font-size: 18px; }
+}
+@media (max-width: 400px) {
+  .vs-header-inner { gap: 8px; }
+  .vs-brand { font-size: 15px; gap: 6px; letter-spacing: 0.05em; }
+  .vs-brand svg { width: 22px; height: 19px; }
+  .vs-lang a { min-width: 34px; min-height: 38px; font-size: 12px; }
+  .vs-menu-btn { width: 40px; height: 40px; }
 }
 
 /* Assessment result heading inside tools page */
