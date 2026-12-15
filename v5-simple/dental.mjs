@@ -1,6 +1,6 @@
-// Redesigned Dental Pages for v5-simple:
-// 1) /dental/ & /en/dental/ — Editorial commercial proposal page for dental clinics in Lima.
-// 2) /dental/demo/ & /en/dental/demo/ — Boutique fictional clinic demo (Brisa Clara Dental).
+// Redesigned Dental Pages for v5-simple (zero AI-slop tropes):
+// 1) /dental/ & /en/dental/ — Clean editorial proposal page for dental clinics in Lima.
+// 2) /dental/demo/ & /en/dental/demo/ — Realistic modern clinical boutique demo (Brisa Clara Dental).
 // Strictly reuses content/es.json, content/en.json, src/config/site.mjs, and directo/clinic.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,15 +27,16 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const mark = `<svg aria-hidden="true" width="28" height="24" viewBox="0 0 44 36" fill="currentColor"><path d="M0 33 13 3h8L8 33zm12 0L25 3h8L20 33zm12 0 7-16h8l-4 9h9l-3 7Z"/></svg>`;
-const chatIcon = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.3a10 10 0 1 1 3.2 3.2L2 22z"/><path fill="currentColor" stroke="none" d="M7.5 7.2q.9-.9 1.9-.4l1.3 2.8-1 1.5q1.1 2.2 3.4 3.2l1.5-1.3 2.8 1.4q0 3.5-4.2 2.2-5.7-2-6.3-7.4z"/></svg>`;
+const mark = `<svg aria-hidden="true" width="26" height="22" viewBox="0 0 44 36" fill="currentColor"><path d="M0 33 13 3h8L8 33zm12 0L25 3h8L20 33zm12 0 7-16h8l-4 9h9l-3 7Z"/></svg>`;
+const chatIcon = `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.3a10 10 0 1 1 3.2 3.2L2 22z"/><path fill="currentColor" stroke="none" d="M7.5 7.2q.9-.9 1.9-.4l1.3 2.8-1 1.5q1.1 2.2 3.4 3.2l1.5-1.3 2.8 1.4q0 3.5-4.2 2.2-5.7-2-6.3-7.4z"/></svg>`;
 const menuIcon = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
-const arrowRight = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
-const checkIcon = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-const minusIcon = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>`;
+const checkIcon = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+const minusIcon = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>`;
 
-const FONTS =
+const V5_FONTS =
   'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+const DEMO_FONTS =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
 
 const jsonLd = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -110,11 +111,10 @@ for (const code of ['es', 'en']) {
       <article class="vs-plan-card ${featured ? 'vs-plan-card--featured' : ''}" id="${esc(id)}">
         <div class="vs-plan-head">
           <div class="vs-plan-top-meta">
-            <span class="vs-mono ${featured ? 'vs-vermilion-bright' : 'vs-vermilion-text'}">0${k + 1}</span>
+            <span class="vs-plan-quote-tag">${esc(i.dental.quote)}</span>
             <span class="vs-plan-time">${esc(x.time)}</span>
           </div>
           <h3>${esc(name)}</h3>
-          <p class="vs-plan-quote">${esc(i.dental.quote)}</p>
           <p class="vs-plan-summary">${esc(summary)}</p>
           <p class="vs-plan-who">${esc(x.who)}</p>
         </div>
@@ -161,7 +161,7 @@ for (const code of ['es', 'en']) {
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${esc(FONTS)}">
+  <link rel="stylesheet" href="${esc(V5_FONTS)}">
   <link rel="stylesheet" href="/site.css">
   ${landingSchema}
   <script type="module" src="/nav.mjs"></script>
@@ -201,7 +201,7 @@ for (const code of ['es', 'en']) {
             <p class="vs-dental-lead">${esc(d.lead)}</p>
             <div class="vs-actions">
               <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
-              <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} ${arrowRight}</a>
+              <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} →</a>
             </div>
             <p class="vs-dental-note">${esc(d.demoNote)}</p>
           </div>
@@ -217,16 +217,12 @@ for (const code of ['es', 'en']) {
       <div class="vs-wrap">
         <div class="vs-dental-two-col">
           <div>
-            <span class="vs-mono vs-vermilion-text">01</span>
             <h2>${esc(d.problemTitle)}</h2>
             <ol class="vs-editorial-list">
-              ${d.problems
-                .map((t, idx) => `<li><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><span>${esc(t)}</span></li>`)
-                .join('')}
+              ${d.problems.map((t) => `<li><span>${esc(t)}</span></li>`).join('')}
             </ol>
           </div>
           <div class="vs-scope-card">
-            <span class="vs-mono vs-vermilion-text">02</span>
             <h2>${esc(d.scope)}</h2>
             <p class="vs-body-p">${esc(d.intro)}</p>
             <ol class="vs-scope-ol">
@@ -241,10 +237,9 @@ for (const code of ['es', 'en']) {
       <div class="vs-wrap">
         <div class="vs-head-row">
           <div>
-            <span class="vs-mono vs-vermilion-text">03 / ${esc(i.dental.quote)}</span>
             <h2>${esc(d.options)}</h2>
           </div>
-          <a class="vs-text-cta" href="${esc(demo)}">${esc(d.demo)} ${arrowRight}</a>
+          <a class="vs-text-cta" href="${esc(demo)}">${esc(d.demo)} →</a>
         </div>
         <div class="vs-plans-grid">${planCards}</div>
         <p class="vs-terms-note">${esc(i.dental.terms)}</p>
@@ -253,14 +248,12 @@ for (const code of ['es', 'en']) {
 
     <section class="vs-dark-band">
       <div class="vs-wrap">
-        <span class="vs-mono vs-vermilion-bright">04</span>
         <h2>${esc(d.stepsTitle)}</h2>
         <ol class="vs-dental-steps">
           ${d.steps
             .map(
-              ([title, body], idx) => `
+              ([title, body]) => `
             <li>
-              <span class="vs-mono vs-vermilion-bright">0${idx + 1}</span>
               <h3>${esc(title)}</h3>
               <p>${esc(body)}</p>
             </li>`
@@ -273,7 +266,6 @@ for (const code of ['es', 'en']) {
     <section class="vs-section vs-section--tint" id="quote">
       <div class="vs-wrap vs-dental-extras">
         <article class="vs-extra-box">
-          <span class="vs-mono vs-vermilion-text">${esc(i.dental.quote)}</span>
           <h2>${esc(d.quoteTitle)}</h2>
           <p class="vs-body-p">${esc(d.quoteBody)}</p>
           <div class="vs-actions">
@@ -282,7 +274,6 @@ for (const code of ['es', 'en']) {
         </article>
 
         <article class="vs-extra-box">
-          <span class="vs-mono vs-vermilion-text">${esc(i.dental.quote)}</span>
           <h2>${esc(d.support.title)}</h2>
           <p class="vs-body-p">${esc(i.dental.supportBody)}</p>
           <div class="vs-actions">
@@ -295,14 +286,12 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap vs-dental-limits-faq">
         <div>
-          <span class="vs-mono vs-vermilion-text">05</span>
           <h2>${esc(d.limitsTitle)}</h2>
           <ul class="vs-limits-ul">
             ${d.limits.map((t) => `<li>${esc(t)}</li>`).join('')}
           </ul>
         </div>
         <div id="faq">
-          <span class="vs-mono vs-vermilion-text">06</span>
           <h2>${esc(d.asksTitle)}</h2>
           <div class="vs-faq-list">
             ${asks
@@ -318,14 +307,13 @@ for (const code of ['es', 'en']) {
 
     <section class="vs-closing" id="contact">
       <div class="vs-wrap">
-        <span class="vs-mono vs-vermilion-bright">${esc(d.link)}</span>
         <h2 class="vs-closing-display">${esc(d.finalTitle)}</h2>
         <div class="vs-closing-grid">
           <div>
             <p class="vs-dark-lead">${esc(d.finalBody)}</p>
             <div class="vs-actions">
               <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
-              <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} ${arrowRight}</a>
+              <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} →</a>
             </div>
           </div>
           <div class="vs-closing-meta">
@@ -362,7 +350,8 @@ for (const code of ['es', 'en']) {
   save(landing.slice(1), landingHtml);
 
   // 2) FICTIONAL CLINIC DEMO (/dental/demo/ & /en/dental/demo/)
-  // Calm boutique dental clinic showcase — strictly fictional, contactless, noindex, no ratings, no external links.
+  // Clean clinical architectural design — ZERO SaaS numbering, ZERO rounded card clichés,
+  // full-bleed daylight photography, spotless responsive header, strictly contactless & fictional.
   const select = (name, label, values) =>
     `<label class="bc-field"><span>${esc(label)}</span><select name="${esc(name)}">${values
       .map((v) => `<option>${esc(v)}</option>`)
@@ -383,8 +372,9 @@ for (const code of ['es', 'en']) {
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${esc(FONTS)}">
+  <link rel="stylesheet" href="${esc(DEMO_FONTS)}">
   <link rel="stylesheet" href="/demo.css">
+  <script type="module" src="/nav.mjs"></script>
   <script type="module" src="/clinic.mjs"></script>
 </head>
 <body id="top">
@@ -393,93 +383,93 @@ for (const code of ['es', 'en']) {
 
   <header class="bc-header">
     <div class="bc-wrap bc-header-inner">
-      <a class="bc-brand" href="#top">
-        <span class="bc-dot" aria-hidden="true"></span>
-        <span>${esc(clinic.name)}</span>
-      </a>
-      <nav class="bc-nav" aria-label="${esc(d.servicesTitle)}">
+      <a class="bc-brand" href="#top">${esc(clinic.name)}</a>
+      <nav id="vs-nav" class="bc-nav" aria-label="${esc(d.servicesTitle)}">
         <a href="#services">${esc(d.servicesTitle)}</a>
-        <a href="#request">${esc(d.choose)}</a>
+        <a href="#how">${esc(d.howTitle)}</a>
         <a href="#faq">${esc(d.faq)}</a>
+        <a href="${esc(landing)}">← ${esc(d.returnText)}</a>
       </nav>
       <div class="bc-header-right">
         <div class="bc-lang" role="group" aria-label="${esc(c.nav.language)}">
           <a href="${esc(esDemo)}" lang="es" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
           <a href="${esc(enDemo)}" lang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
         </div>
-        <a class="bc-btn bc-btn--primary bc-hide-sm" href="#request">${esc(d.choose)}</a>
+        <button class="bc-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="bc-hero">
-      <div class="bc-wrap bc-hero-grid">
+      <div class="bc-hero-panel">
         <div class="bc-hero-copy">
-          <span class="bc-eyebrow">${esc(clinic.name)} · ${esc(d.where)} ${esc(clinic.district)}</span>
+          <p class="bc-place">${esc(d.where)} ${esc(clinic.district)}, Lima</p>
           <h1>${esc(d.demoTitle)}</h1>
           <p class="bc-hero-body">${esc(d.demoBody)}</p>
-          <div class="bc-actions">
-            <a class="bc-btn bc-btn--primary bc-btn--lg" href="#request">${esc(d.choose)} ↓</a>
-            <a class="bc-btn bc-btn--ghost bc-btn--lg" href="#services">${esc(d.servicesTitle)}</a>
+          <div class="bc-hero-actions">
+            <a class="bc-btn bc-btn--solid" href="#request">${esc(d.choose)}</a>
+            <a class="bc-link-underline" href="#services">${esc(d.servicesTitle)}</a>
           </div>
+          <dl class="bc-fact-row">
+            <div><dt>${esc(d.placeTitle)}</dt><dd>${esc(clinic.district)}, Lima</dd></div>
+            <div><dt>${esc(d.time)}</dt><dd>${esc(d.times.join(' / '))}</dd></div>
+          </dl>
         </div>
-        <figure class="bc-hero-photo">
-          <img src="/assets/brisa-clara-lounge.jpg" alt="${esc(d.clinicAlt)}" width="1200" height="900">
-        </figure>
       </div>
+      <figure class="bc-hero-bleed">
+        <img src="/assets/brisa-clara-lounge.jpg" alt="${esc(d.clinicAlt)}" width="1200" height="900">
+      </figure>
     </section>
 
-    <section class="bc-section bc-section--sand" id="services">
-      <div class="bc-wrap">
-        <span class="bc-eyebrow">01</span>
-        <h2>${esc(d.servicesTitle)}</h2>
-        <div class="bc-cards-grid">
+    <section class="bc-section" id="services">
+      <div class="bc-wrap bc-split-layout">
+        <div class="bc-split-sticky">
+          <h2>${esc(d.servicesTitle)}</h2>
+          <p class="bc-muted-lead">${esc(d.demoBody)}</p>
+        </div>
+        <ul class="bc-ruled-list">
           ${d.serviceList
             .map(
-              ([title, body], idx) => `
-            <article class="bc-card">
-              <span class="bc-num">0${idx + 1}</span>
+              ([title, body]) => `
+            <li>
               <h3>${esc(title)}</h3>
               <p>${esc(body)}</p>
-            </article>`
+            </li>`
             )
             .join('')}
-        </div>
+        </ul>
       </div>
     </section>
 
-    <section class="bc-section" id="request">
-      <div class="bc-wrap bc-request-grid">
-        <div>
-          <span class="bc-eyebrow">02</span>
+    <section class="bc-band-dark" id="request">
+      <div class="bc-wrap bc-request-layout">
+        <div class="bc-request-copy">
           <h2>${esc(d.choose)}</h2>
-          <p class="bc-lead">${esc(d.privacy)}</p>
+          <p>${esc(d.privacy)}</p>
         </div>
-        <form class="bc-form">
+        <form class="bc-slip">
           ${select('visit', d.visit, d.visits)}
           ${select('time', d.time, d.times)}
-          <button type="button" id="check" class="bc-btn bc-btn--primary bc-btn--lg bc-btn--full">${esc(d.check)}</button>
+          <button type="button" id="check" class="bc-btn bc-btn--solid bc-btn--full">${esc(d.check)}</button>
           <div id="preview" class="bc-preview" hidden>
             <h3>${esc(d.preview)}</h3>
             <p aria-live="polite"></p>
-            <button id="copy" type="button" class="bc-btn bc-btn--ghost">${esc(d.copy)}</button>
+            <button id="copy" type="button" class="bc-btn bc-btn--outline">${esc(d.copy)}</button>
             <div role="status" class="bc-status"></div>
           </div>
         </form>
       </div>
     </section>
 
-    <section class="bc-section bc-section--sage">
+    <section class="bc-section bc-section--tint" id="how">
       <div class="bc-wrap">
-        <span class="bc-eyebrow">03</span>
         <h2>${esc(d.howTitle)}</h2>
-        <ol class="bc-steps-grid">
+        <ol class="bc-steps-ruled">
           ${d.how
             .map(
-              ([title, body], idx) => `
+              ([title, body]) => `
             <li>
-              <span class="bc-step-num">0${idx + 1}</span>
               <h3>${esc(title)}</h3>
               <p>${esc(body)}</p>
             </li>`
@@ -491,23 +481,24 @@ for (const code of ['es', 'en']) {
 
     <section class="bc-section">
       <div class="bc-wrap">
-        <div class="bc-info-grid">
+        <div class="bc-details-grid">
           ${[
             [d.placeTitle, d.placeBody],
             [d.teamTitle, d.teamBody],
             [d.reviewsTitle, d.reviewsBody],
             [d.contactTitle, d.contactBody],
           ]
-            .map(([t, x]) => `<article class="bc-info-card"><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`)
+            .map(([t, x]) => `<article class="bc-detail-col"><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`)
             .join('')}
         </div>
       </div>
     </section>
 
-    <section class="bc-section bc-section--sand" id="faq">
-      <div class="bc-wrap bc-faq-wrap">
-        <span class="bc-eyebrow">04</span>
-        <h2>${esc(d.faq)}</h2>
+    <section class="bc-section bc-section--tint" id="faq">
+      <div class="bc-wrap bc-split-layout">
+        <div class="bc-split-sticky">
+          <h2>${esc(d.faq)}</h2>
+        </div>
         <div class="bc-faq-list">
           ${d.faqs
             .map(([q, a]) => `<details class="bc-faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
@@ -516,17 +507,17 @@ for (const code of ['es', 'en']) {
       </div>
     </section>
 
-    <section class="bc-return-band">
+    <section class="bc-return">
       <div class="bc-wrap bc-return-inner">
         <p>${esc(d.fictionalFoot)}</p>
-        <a class="bc-btn bc-btn--light bc-btn--lg" href="${esc(landing)}">← ${esc(d.returnText)}</a>
+        <a class="bc-btn bc-btn--outline" href="${esc(landing)}">← ${esc(d.returnText)}</a>
       </div>
     </section>
   </main>
 
   <footer class="bc-footer">
     <div class="bc-wrap bc-footer-inner">
-      <span>${esc(clinic.name)} · ${esc(d.demoLabel)}</span>
+      <span>${esc(clinic.name)} — ${esc(d.demoLabel)}</span>
       <a href="${esc(landing)}">← ${esc(d.returnText)}</a>
     </div>
   </footer>
@@ -536,4 +527,4 @@ for (const code of ['es', 'en']) {
   save(demo.slice(1), demoHtml);
 }
 
-console.log(`Built redesigned dental & Brisa Clara demo pages into ${out}/`);
+console.log(`Built clean editorial dental & Brisa Clara demo pages into ${out}/`);
