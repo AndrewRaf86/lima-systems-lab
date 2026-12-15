@@ -1,26 +1,10 @@
-import { cp, mkdir, rm } from "node:fs/promises";
-import { resolve } from "node:path";
-
-const root = resolve(import.meta.dirname, "..");
-const out = resolve(root, "dist");
-const entries = [
-  "index.html",
-  "favicon.svg",
-  "site.webmanifest",
-  "og.png",
-  "robots.txt",
-  "sitemap.xml",
-  "en",
-  "auditoria",
-  "insights",
-  "esteros",
-  "assets",
-  "concepts",
-];
-
-await rm(out, { recursive: true, force: true });
-await mkdir(out, { recursive: true });
-for (const entry of entries) {
-  await cp(resolve(root, entry), resolve(out, entry), { recursive: true });
-}
-console.log(`Build complete: ${entries.length} public entries copied to dist/.`);
+// Production build: Lima Inteligente as the site root in dist/, indexable, with sitemap.
+// This clears dist, so do not run it while the local preview servers serve dist/inteligente,
+// dist/editorial or dist/directo. For a local, noindex build somewhere else use
+// LIMA_OUT=<folder> node inteligente/build.mjs
+import {rm} from 'node:fs/promises'
+await rm('dist',{recursive:true,force:true})
+process.env.LIMA_OUT='dist'
+process.env.LIMA_PUBLISH='1'
+await import('../inteligente/build.mjs')
+console.log('Build complete: Lima Inteligente (production, indexable) written to dist/.')

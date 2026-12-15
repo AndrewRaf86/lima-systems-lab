@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760">
+<defs>
+<pattern id="grid" width="210" height="159" patternUnits="userSpaceOnUse">
+<path stroke="#2c4645" stroke-width="1.7" fill="none" d="M1 1H209V158H1ZM31 0V159M60 0V159M89 0V159M125 0V159M165 0V159M0 45H210M0 110H210M89 78H210"/>
+<path fill="#203e37" d="M92 48h30v27H92zM3 112h25v43H3z"/>
+</pattern>
+<pattern id="roads" href="#grid" patternTransform="rotate(-27)"/>
+<pattern id="east" href="#grid" patternTransform="rotate(15)"/>
+<pattern id="south" href="#grid" patternTransform="rotate(-8)"/>
+</defs>
+<path fill="url(#roads)" d="M0 0H960V760H0z"/>
+<path id="e" fill="#101e21" d="M344 0l212 143 244 425 160-75V0Z"/>
+<use href="#e" fill="none"/>
+<path fill="url(#east)" d="M344 0l212 143 244 425 160-75V0Z"/>
+<path fill="#111f21" d="M0 480 420 265 960 400V760H0Z"/>
+<path fill="url(#south)" d="M0 480 420 265 960 400V760H0Z"/>
+<g fill="none" stroke="#456361" stroke-width="4"><path d="M344 0l212 143 120 207M0 480 420 265 960 400M0 196l400-204M185 0l163 305M556 143l-500 255M419 266 575 149 826 0M554 146 960 255M755 0 650 323"/></g>
+<path stroke="#92f7ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9" fill="none" d="m960 255-256-69-20 75-77-21-51-97"/>
+<g transform="translate(556 143)" fill="#a1ffc4" stroke="#93fbb5">
+<circle r="119" opacity=".17" fill-opacity=".23"/><circle r="84" opacity=".34" fill-opacity=".19"/><circle r="48" opacity=".5" fill-opacity=".27"/>
+<ellipse rx="17" ry="6" fill="none"/><path d="M0-6Q-30-38-30-52a30 30 0 0 1 60 0Q30-38 0-6" stroke="none"/><circle cy="-53" r="11" fill="#112022" stroke="none"/></g>
+</svg>

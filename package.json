@@ -1,14 +1,13 @@
 {
-  "name": "mission-stack-site",
+  "name": "lima-systems-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Mission Stack production website",
+  "description": "Lima Systems website (Lima Inteligente), local preview",
   "scripts": {
-    "lint": "node scripts/site-check.mjs lint",
     "build": "node scripts/build-site.mjs",
-    "test": "node --test tests/site.test.mjs",
-    "check:routes": "node scripts/site-check.mjs routes"
-    ,"check:esteros": "node scripts/esteros-check.mjs"
-    ,"check:concepts": "node scripts/concepts-check.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "check:inteligente": "node inteligente/check.cjs",
+    "check:esteros": "node scripts/esteros-check.mjs",
+    "check:concepts": "node scripts/concepts-check.mjs"
   }
 }
