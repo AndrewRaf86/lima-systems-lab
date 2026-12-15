@@ -1,413 +1,1206 @@
 {
-  "lang":"es-PE",
-  "title":"Lima Systems | Consultoría de IA, páginas web y WhatsApp en Perú",
-  "description":"Revisamos cómo te encuentran en internet, mejoramos las consultas por WhatsApp y enseñamos a tu equipo a usar la IA en tareas concretas.",
-  "nav":{"skip":"Ir al contenido","home":"Inicio","menu":"Menú","close":"Cerrar","language":"Idioma","services":"Servicios","demo":"Prueba un ejemplo","work":"Proyectos","pricing":"Precios","about":"Quiénes somos","faq":"Preguntas frecuentes","contact":"Contacto","privacy":"Privacidad","complaints":"Libro de Reclamaciones Virtual","top":"Volver arriba"},
-  "heroes":{
-    "editorial":{"title": "Más tiempo para", "accent": "tus clientes.", "body": "Mejoramos tu web, ordenamos las consultas por WhatsApp y enseñamos a tu equipo a usar la IA en las tareas de cada día.", "label": "Consultoría tecnológica en Lima, Perú", "location": "Centro Histórico de Lima", "method": "Cómo trabajamos", "tools": "Herramientas", "inquiry": "Una consulta por WhatsApp", "assessment": "Evaluación gratuita", "first": "La primera consulta", "cafe": "Persona tomando un pedido en una cafetería", "promise": "Si tu página ya funciona bien, te lo decimos.", "try": "Ver ejemplo", "dreamglade": "Una segunda forma de contacto evita que una falla en el celular corte la consulta.", "atlas": "Mostrar las opciones antes de abrir el chat le da al viajero un punto de partida.", "preview": "Vista del sitio de", "review": "Revisar mi presencia en internet", "cta": "Conversar por WhatsApp"},
-    "inteligente":{"title":"Tecnología e IA","accent":"que tu negocio sí usa.","location":"Lima, Perú","body":"Lima Systems es una empresa de tecnología con base en Lima. Creamos sitios web, automatizamos tareas, desarrollamos software y enseñamos a usar la IA, para negocios, profesionales y personas.","cta":"Contar mi caso","explore":"Ver servicios","sample":"Pregunta de ejemplo","customize":"Personalizar","copy":"Copiar pregunta","journey":"De la búsqueda al primer mensaje","how":"Prueba cómo cambiaría una consulta si tu cliente pudiera indicar lo que necesita antes de escribirte.","draft":"Preparar una consulta","choose":"Elige un servicio para ver qué incluye.","alt":"Una persona atendiendo en una cafetería","assessment":"Evaluación gratuita","label":"Tecnología, IA y software","hint":"Respuestas predefinidas. Tú decides si escribes.","chat":"Hablar por WhatsApp","change":"Probar con otro rubro"},
-    "directo":{
-  "title": "Que te encuentren.",
-  "accent": "Que te escriban.",
-  "location": "Lima, Perú",
-  "body": "Mejoramos tu web y tu presencia en Google para que sea fácil pedirte una cotización, reservar y recibir una respuesta por WhatsApp.",
-  "cta": "Pedir revisión gratis",
-  "book": "Agendar una llamada",
-  "alt": "Atención en la barra de una cafetería",
-  "sample": "Ejemplo de consulta",
-  "bubble": "Hola, ¿tienen mesa para cuatro este sábado a las 8 p. m.?",
-  "improve": "¿Qué quieres mejorar?",
-  "how": "Cómo funciona",
-  "free": "Revisión gratuita",
-  "pitch": "Una consulta, vista desde el celular de tu cliente.",
-  "scope": "Envíanos el enlace de tu web, Google Maps o Instagram y dinos qué servicio quieres vender. Revisamos un recorrido y te señalamos una mejora concreta, sin costo ni compromiso.",
-  "paid": "Si hace falta profundizar, te cotizamos un diagnóstico por separado. Incluye capturas, tres prioridades y un plan escrito. Tú decides si lo implementamos.",
-  "call": "Pedir una llamada",
-  "schedule": "Elige una fecha y una hora de Lima. Te confirmaremos la disponibilidad por WhatsApp.",
-  "date": "Fecha preferida",
-  "time": "Hora de Lima",
-  "suggest": "Proponer horario",
-  "pending": "La cita queda pendiente hasta que la confirmemos.",
-  "projects": "Dos formas de facilitar una reserva",
-  "dreamglade": "En algunos celulares, el visitante tenía dificultades para iniciar su solicitud de reserva.",
-  "atlas": "Antes de consultar por un recorrido, el viajero necesita saber quién lo guiará y qué puede visitar.",
-  "demo": "De «¿precio?» a una cotización",
-  "explain": "Prueba con datos ficticios. Tu equipo sigue a cargo de confirmar el precio y la disponibilidad.",
-  "more": "¿Quieres comprobarlo por tu cuenta?",
-  "services": "Servicios para tu negocio",
-  "tell": "Cuéntanos qué necesitas",
-  "partner": "¿Trabajas con otras empresas?",
-  "partners": "Colaboramos con contadores, agencias y diseñadores que necesitan apoyo técnico para sus clientes. Acordamos el alcance y quién atiende al cliente antes de empezar.",
-  "refer": "Conversar sobre una colaboración",
-  "invalid": "Tu horario ya pasó. Elige una fecha y hora futuras en Lima.",
-  "change": "Cambiar ejemplo",
-  "after": "¿Y después de la revisión?",
-  "label": "Consultoría para negocios",
-  "options": "Revisar opciones",
-  "help": "Cómo te ayudamos",
-  "chat": "Hablar por WhatsApp",
-  "restaurant": "Ejemplo para un restaurante",
-  "audit": "Pedir el diagnóstico de pago",
-  "solutions": [
-    [
-      "web",
-      "Crear o renovar mi web",
-      "Una página rápida para el celular, con servicios, ubicación y un botón de reserva que probamos contigo. Si tu web actual sirve, la conservamos."
-    ],
-    [
-      "improve",
-      "Aparecer en búsquedas locales",
-      "Revisamos tu Perfil de Empresa, los horarios y los servicios que Google Maps y las herramientas de IA pueden leer. Trabajamos el posicionamiento local sin prometer puestos."
-    ],
-    [
-      "system",
-      "Cotizar y dar seguimiento",
-      "Configuramos WhatsApp Business, plantillas y un registro sencillo para distinguir entre consultas, cotizaciones y reservas."
-    ],
-    [
-      "english",
-      "Atender a clientes internacionales",
-      "Adaptamos tu web y tus respuestas al inglés. Por ejemplo, un hotel puede explicar el traslado, las tarifas y las condiciones antes de recibir la reserva."
-    ],
-    [
-      "automation",
-      "Ahorrar trabajo manual",
-      "Conectamos formularios, agendas y hojas de cálculo. Si tus herramientas no resuelven el problema, evaluamos software a medida."
-    ],
-    [
-      "training",
-      "Usar IA con mi equipo",
-      "Implementamos una tarea concreta, como preparar borradores de respuestas, y enseñamos a verificar la información antes de enviarla."
-    ],
-    [
-      "support",
-      "Mantener mi web al día",
-      "Con un plan mensual opcional revisamos enlaces, formularios y reservas. Acordamos qué corregir, qué herramientas mantener y qué reportar."
-    ]
-  ]
-}
+  "lang": "es-PE",
+  "title": "Lima Systems | Consultoría de IA, páginas web y WhatsApp en Perú",
+  "description": "Revisamos cómo te encuentran en internet, mejoramos las consultas por WhatsApp y enseñamos a tu equipo a usar la IA en tareas concretas.",
+  "nav": {
+    "skip": "Ir al contenido",
+    "home": "Inicio",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "language": "Idioma",
+    "services": "Servicios",
+    "demo": "Prueba un ejemplo",
+    "work": "Proyectos",
+    "pricing": "Precios",
+    "about": "Quiénes somos",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "complaints": "Libro de Reclamaciones Virtual",
+    "top": "Volver arriba"
   },
-  "pillarsTitle":"¿Dónde se queda la consulta?",
-  "pillars":{
-    "find":{"title":"Que te encuentren","body":"Comparamos lo que dicen tu web, Google Maps y tu Perfil de Empresa. Corregimos datos y explicamos tus servicios en español e inglés para que el cliente pueda elegir."},
-    "contact":{"title":"Que te contacten","body":"Revisamos tu web desde el celular. Simplificamos el pedido de citas y cotizaciones por WhatsApp y dejamos claro quién responde y cuándo hacer seguimiento."},
-    "work":{"title":"Que trabajes mejor","body":"Vemos qué tareas repites y qué herramientas ya tienes. Conectamos procesos, desarrollamos software a medida cuando hace falta y capacitamos a tu equipo."}
-  },
-  "education":{"title":"De la recomendación de un amigo al buscador","body":"Alguien te recomienda. Tu cliente mira tus reseñas en Google Maps, ve tu trabajo en Instagram y compara opciones. También puede preguntarle a ChatGPT o Gemini quién atiende cerca un sábado.","example":"Si tu web dice que abres el sábado y tu ficha dice que cierras, ¿con cuál se queda? Revisamos esos detalles y comprobamos que los buscadores puedan leer tu página.","limit":"En tu propia web decides qué información publicar. Las herramientas de IA pueden usar otras fuentes y sus respuestas varían. Nadie puede garantizar una recomendación."},
-  "process":["Revisamos contigo un caso real.","Corregimos primero lo que dificulta la atención.","Probamos el cambio y enseñamos a tu equipo a usarlo."],
-  "about":{"title":"Sobre Lima Systems","body":"Trabajamos en español e inglés con negocios de Lima, del resto del Perú, de Sudamérica y de Estados Unidos. Empezamos por una tarea que tu equipo conoce bien y probamos juntos la mejora.","training":"En el taller practicamos con ejemplos ficticios. La IA puede preparar una respuesta, pero una persona revisa los datos, confirma el precio y decide si la envía."},
-  "work":{"title":"Proyectos en Perú","visit":"Visitar el sitio","dreamglade":{"name":"Dreamglade","body":"Para consultar por un retiro cerca de Iquitos, el visitante puede abrir su correo desde un enlace directo. Si su celular no abre la aplicación, tiene a la vista la dirección para copiarla."},"atlas":{"name":"Atlas Private Journeys","body":"Quien busca un guía privado en Lima puede conocer a Fidel, explorar opciones en Miraflores y Barranco y conversar por WhatsApp para organizar el recorrido."}},
-  "pricing":{"title":"¿Por dónde empezar?","more":"Otros servicios","from":"Desde","monthlyFrom":"Desde","month":"al mes","quote":"A cotizar","pending":"Pendiente de aprobación","credit":"Si contratas la implementación acordada dentro de {days} días, descontamos el {percent}% del diagnóstico.","scope":"Antes de empezar, te detallamos el alcance, el precio final, los servicios de terceros y las renovaciones."},
-  "offers":{
-    "diagnostic":["Diagnóstico digital e IA","Revisamos tu web, Google, las consultas en buscadores con IA y el contacto por WhatsApp. Recibes tres mejoras en orden de prioridad y un plan por escrito."],
-    "improve":["Google y WhatsApp","Ordenamos la información de tu negocio y el primer mensaje para que sea más fácil cotizar."],
-    "web":["Página web profesional","Una página para presentar tu servicio y recibir consultas desde el celular."],
-    "system":["Consultas y seguimiento","Conectamos tu web con el registro de solicitudes y los recordatorios para tu equipo."],
-    "training":["Taller práctico de IA","Aprende con tu equipo a preparar respuestas y revisar borradores sin compartir datos privados."],
-    "automation":["Automatización de procesos","Conectamos formularios y hojas de cálculo para evitar que copies el mismo pedido dos veces."],
-    "support":["Soporte mensual opcional","Acordamos qué revisar, qué actualizar y con qué frecuencia."],
-    "custom":["Software a medida","Diseñamos una herramienta para el proceso que tus programas actuales no resuelven."]
-  },
-  "faq":[["¿Necesito otra web?","Primero probamos la que tienes. A veces basta con aclarar un servicio o corregir un enlace."],["¿Quién responde por WhatsApp?","Tu equipo mantiene el control. Podemos preparar mensajes sin instalar un bot."],["¿Cuánto demora?","Tras revisar el alcance, acordamos contigo un plazo antes de empezar."],["¿Cómo se paga?","La propuesta detalla el total, las condiciones de pago y el comprobante aplicable."],["¿Atienden en inglés?","Sí. Podemos trabajar en español o inglés y cotizar el contenido en ambos idiomas."]],
-  "contact":{"title":"¿Qué te gustaría resolver?","body":"Cuéntanos qué pasa hoy cuando un cliente te escribe.","whatsapp":"Escribir por WhatsApp","call":"Llamar","email":"Enviar correo","notice":"Se abrirá un borrador. Tú decides si lo envías."},
-  "privacy":["Los ejemplos se preparan en tu navegador. Usa datos ficticios. Al copiar, el texto pasa al portapapeles de tu dispositivo.","Al abrir WhatsApp, compartes el texto del enlace con ese servicio. Revisa el mensaje antes de continuar."],
-    "dental":{
-  "link": "Para clínicas dentales",
-  "title": "Del mapa a la cita dental.",
-  "body": "Ayudamos a clínicas de Lima a mostrar sus servicios y recibir solicitudes de cita claras por WhatsApp. Empezamos con lo que ve una persona al buscarte desde su celular.",
-  "alt": "Consultorio dental ilustrativo",
-  "demo": "Ver clínica de ejemplo",
-  "free": "Pedir revisión gratis",
-  "intro": "Comparte el enlace público de tu clínica. Revisamos un servicio y te mostramos una mejora. Sin acceso a tus cuentas ni datos de pacientes.",
-  "options": "Tres formas de empezar",
-  "terms": "Los importes son propuestas para revisión interna. Antes de contratar, te daremos el total final con impuestos aplicables y cualquier costo de terceros o renovación.",
-  "back": "Volver a Lima Systems",
-  "talk": "Consultar por este plan",
-  "demoLabel": "Clínica ficticia · Simulación sin envíos",
-  "demoTitle": "Tu próxima cita, paso a paso.",
-  "demoBody": "Elige el motivo de tu visita y el turno que prefieres. Recepción tendría que confirmar la fecha y la hora.",
-  "choose": "Preparar mi solicitud",
-  "visit": "Tipo de visita",
-  "time": "Turno preferido",
-  "check": "Ver mensaje",
-  "preview": "Así quedaría tu mensaje",
-  "copy": "Copiar ejemplo",
-  "copied": "Ejemplo copiado",
-  "privacy": "Usa solo los ejemplos. Aquí no se envían datos ni se reservan citas.",
-  "where": "Consultorio de ejemplo en",
-  "faq": "Antes de tu visita",
-  "returnText": "Volver a la propuesta",
-  "clinicAlt": "Sillón dental de ejemplo",
-  "scope": "Qué revisamos contigo",
-  "example": "Una solicitud de cita más clara",
-  "packages": [
-    [
-      "Diagnóstico digital",
-      "Una sede y un servicio. Revisamos Google Maps, la web o el perfil social y el acceso a WhatsApp desde el celular. Recibes capturas y tres acciones priorizadas. La implementación se cotiza aparte."
-    ],
-    [
-      "Web y consultas",
-      "Una página en español, nueva o mejorada, con servicios, ubicación, SEO local y solicitud de cita por WhatsApp. Incluye prueba con recepción y registro sencillo de consultas."
-    ],
-    [
-      "Atención bilingüe",
-      "El plan anterior en español e inglés, hasta tres páginas por idioma, preguntas frecuentes para visitantes internacionales, respuestas modelo y capacitación de recepción."
-    ]
-  ],
-  "visits": [
-    "Primera consulta",
-    "Limpieza dental",
-    "Control de ortodoncia",
-    "Consulta infantil"
-  ],
-  "times": [
-    "Mañana",
-    "Tarde"
-  ],
-  "template": "Hola, quisiera solicitar una cita en {district}. Motivo: {visit}. Turno: {time}. ¿Podrían confirmarme los horarios disponibles?",
-  "faqs": [
-    [
-      "¿Ya tengo una cita?",
-      "No. En una clínica real, recepción debe confirmar la fecha y la hora."
-    ],
-    [
-      "¿Qué datos debo enviar?",
-      "Para este ejemplo basta con elegir el tipo de visita y el turno. No compartas información médica."
-    ],
-    [
-      "¿Esta clínica existe?",
-      "No. Es un ejemplo ficticio de Lima Systems. No tiene teléfono, pacientes ni reseñas."
-    ]
-  ],
-  "checks": [
-    "¿Coinciden los horarios y el distrito en Google y en tu web?",
-    "¿Se entiende qué servicios ofrecen y cómo pedir una cita?",
-    "¿Recepción distingue una solicitud de una cita confirmada?"
-  ],
-  "lead": "Una persona de Lima revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
-  "demoNote": "Clínica ficticia: sin teléfono, sin reseñas y sin envío de datos.",
-  "problemTitle": "Dónde se pierde una cita",
-  "problems": [
-    "Alguien te encuentra en Google Maps, pero no hay una página con tus servicios, tu sede y tus horarios.",
-    "El botón de contacto abre un chat vacío. Recepción debe preguntar sede, tratamiento y turno antes de poder ayudar.",
-    "Una solicitud se toma por una cita confirmada. La persona llega sin que nadie haya acordado fecha y hora."
-  ],
-  "stepsTitle": "Cómo trabajamos",
-  "steps": [
-    [
-      "Nos envías un enlace",
-      "Tu ficha de Google Maps, tu web o tu perfil social, y el servicio que quieres promover. No necesitamos contraseñas."
-    ],
-    [
-      "Revisión gratuita",
-      "Probamos un recorrido desde el celular y te señalamos una mejora concreta, sin costo ni compromiso."
-    ],
-    [
-      "Eliges el siguiente paso",
-      "Un diagnóstico escrito o, si ya sabes qué corregir, una cotización directa."
-    ],
-    [
-      "Lo probamos con recepción",
-      "Antes de entregar, simulamos solicitudes con datos ficticios para comprobar que el mensaje llega claro."
-    ]
-  ],
-  "quoteTitle": "¿Ya sabes qué falta?",
-  "quoteBody": "Si no tienes web propia, el botón de WhatsApp no abre un mensaje útil o los horarios no coinciden, no necesitas pagar un diagnóstico. Cuéntanos qué ves y te enviamos una cotización directa con el alcance por escrito.",
-  "quoteCta": "Pedir cotización directa",
-  "includeLabel": "Incluye",
-  "excludeLabel": "No incluye",
-  "timeLabel": "Plazo estimado",
-  "credit": "Crédito propuesto: si contratas «Web y consultas» dentro de 30 días, el diagnóstico se descuenta. Pendiente de aprobación.",
-  "deliver": [
-    {
-      "who": "Para quien no sabe por dónde empezar o quiere una segunda opinión.",
-      "yes": [
-        "Una sede y un servicio principal, revisados desde el celular: Google Maps, web o perfil social y acceso a WhatsApp.",
-        "Comparación con tres clínicas cercanas, usando solo información pública.",
-        "Informe escrito de dos páginas con capturas fechadas y tres acciones priorizadas.",
-        "Borradores listos: texto para tu ficha de Google, mensaje de WhatsApp y respuesta tipo para recepción.",
-        "Llamada de 30 minutos para explicar el informe."
-      ],
-      "no": [
-        "Implementación de los cambios.",
-        "Acceso o cambios en tus cuentas.",
-        "Más de una sede.",
-        "Revisión legal o de normas de publicidad en salud.",
-        "Promesas de posición en Google o de número de pacientes."
-      ],
-      "time": "Unos 5 días hábiles desde que recibimos el enlace y tus respuestas."
+  "heroes": {
+    "editorial": {
+      "title": "Más tiempo para",
+      "accent": "tus clientes.",
+      "body": "Mejoramos tu web, ordenamos las consultas por WhatsApp y enseñamos a tu equipo a usar la IA en las tareas de cada día.",
+      "label": "Consultoría tecnológica en Lima, Perú",
+      "location": "Centro Histórico de Lima",
+      "method": "Cómo trabajamos",
+      "tools": "Herramientas",
+      "inquiry": "Una consulta por WhatsApp",
+      "assessment": "Evaluación gratuita",
+      "first": "La primera consulta",
+      "cafe": "Persona tomando un pedido en una cafetería",
+      "promise": "Si tu página ya funciona bien, te lo decimos.",
+      "try": "Ver ejemplo",
+      "dreamglade": "Una segunda forma de contacto evita que una falla en el celular corte la consulta.",
+      "atlas": "Mostrar las opciones antes de abrir el chat le da al viajero un punto de partida.",
+      "preview": "Vista del sitio de",
+      "review": "Revisar mi presencia en internet",
+      "cta": "Conversar por WhatsApp"
     },
-    {
-      "who": "Para clínicas sin web propia o con una página que no genera solicitudes claras.",
-      "yes": [
-        "Una página en español pensada para el celular, con servicios, sede, horarios, preguntas frecuentes y mapa enlazado.",
-        "Botón de WhatsApp con mensaje prellenado: sede, tipo de visita y turno. La persona lo revisa antes de enviarlo.",
-        "SEO local básico: título, descripción y datos estructurados creados solo con información que la clínica verifica.",
-        "Revisión de tu Perfil de Empresa en Google, con textos y enlaces recomendados.",
-        "Prueba con recepción usando cinco solicitudes ficticias y una hoja sencilla para registrar consultas.",
-        "Una ronda de cambios y 30 días para corregir errores nuestros."
-      ],
-      "no": [
-        "Logotipo, fotografía profesional o redacción extensa.",
-        "Agenda en línea, pagos o historias clínicas.",
-        "Anuncios pagados o gestión de redes sociales.",
-        "Versión en inglés (está en el plan bilingüe).",
-        "Dominio y hosting de terceros: los pagas directamente y quedan a tu nombre.",
-        "Garantía de posición en Google o de número de pacientes."
-      ],
-      "time": "De 2 a 3 semanas desde que recibimos textos y fotos."
+    "inteligente": {
+      "title": "Tecnología e IA",
+      "accent": "que tu negocio sí usa.",
+      "location": "Lima, Perú",
+      "body": "Lima Systems es una empresa de tecnología con base en Lima. Creamos sitios web, automatizamos tareas, desarrollamos software y enseñamos a usar la IA, para negocios, profesionales y personas.",
+      "cta": "Contar mi caso",
+      "explore": "Ver servicios",
+      "sample": "Pregunta de ejemplo",
+      "customize": "Personalizar",
+      "copy": "Copiar pregunta",
+      "journey": "De la búsqueda al primer mensaje",
+      "how": "Prueba cómo cambiaría una consulta si tu cliente pudiera indicar lo que necesita antes de escribirte.",
+      "draft": "Preparar una consulta",
+      "choose": "Elige un servicio para ver qué incluye.",
+      "alt": "Una persona atendiendo en una cafetería",
+      "assessment": "Evaluación gratuita",
+      "label": "Tecnología, IA y software",
+      "hint": "Respuestas predefinidas. Tú decides si escribes.",
+      "chat": "Hablar por WhatsApp",
+      "change": "Probar con otro rubro"
     },
-    {
-      "who": "Para clínicas que atienden a visitantes o residentes que escriben en inglés.",
-      "yes": [
-        "Lo incluido en «Web y consultas», en español e inglés, hasta tres páginas por idioma.",
-        "Preguntas frecuentes para pacientes internacionales, con datos que la clínica confirma.",
-        "Plantillas de respuesta en español e inglés para recepción.",
-        "Dos sesiones de 45 minutos con recepción para practicar solicitudes y respuestas.",
-        "Textos de tu ficha de Google también en inglés.",
-        "Dos rondas de cambios y un resumen escrito de las consultas registradas durante 60 días."
-      ],
-      "no": [
-        "Traducción de documentos clínicos o formularios de consentimiento.",
-        "Servicio de intérprete.",
-        "Revisión legal o de normas de publicidad en salud.",
-        "Anuncios, reservas en línea o manejo de datos de pacientes.",
-        "Garantía de resultados."
-      ],
-      "time": "De 4 a 6 semanas desde que recibimos textos y fotos."
+    "directo": {
+      "title": "Que te encuentren.",
+      "accent": "Que te escriban.",
+      "location": "Lima, Perú",
+      "body": "Mejoramos tu web y tu presencia en Google para que sea fácil pedirte una cotización, reservar y recibir una respuesta por WhatsApp.",
+      "cta": "Pedir revisión gratis",
+      "book": "Agendar una llamada",
+      "alt": "Atención en la barra de una cafetería",
+      "sample": "Ejemplo de consulta",
+      "bubble": "Hola, ¿tienen mesa para cuatro este sábado a las 8 p. m.?",
+      "improve": "¿Qué quieres mejorar?",
+      "how": "Cómo funciona",
+      "free": "Revisión gratuita",
+      "pitch": "Una consulta, vista desde el celular de tu cliente.",
+      "scope": "Envíanos el enlace de tu web, Google Maps o Instagram y dinos qué servicio quieres vender. Revisamos un recorrido y te señalamos una mejora concreta, sin costo ni compromiso.",
+      "paid": "Si hace falta profundizar, te cotizamos un diagnóstico por separado. Incluye capturas, tres prioridades y un plan escrito. Tú decides si lo implementamos.",
+      "call": "Pedir una llamada",
+      "schedule": "Elige una fecha y una hora de Lima. Te confirmaremos la disponibilidad por WhatsApp.",
+      "date": "Fecha preferida",
+      "time": "Hora de Lima",
+      "suggest": "Proponer horario",
+      "pending": "La cita queda pendiente hasta que la confirmemos.",
+      "projects": "Dos formas de facilitar una reserva",
+      "dreamglade": "En algunos celulares, el visitante tenía dificultades para iniciar su solicitud de reserva.",
+      "atlas": "Antes de consultar por un recorrido, el viajero necesita saber quién lo guiará y qué puede visitar.",
+      "demo": "De «¿precio?» a una cotización",
+      "explain": "Prueba con datos ficticios. Tu equipo sigue a cargo de confirmar el precio y la disponibilidad.",
+      "more": "¿Quieres comprobarlo por tu cuenta?",
+      "services": "Servicios para tu negocio",
+      "tell": "Cuéntanos qué necesitas",
+      "partner": "¿Trabajas con otras empresas?",
+      "partners": "Colaboramos con contadores, agencias y diseñadores que necesitan apoyo técnico para sus clientes. Acordamos el alcance y quién atiende al cliente antes de empezar.",
+      "refer": "Conversar sobre una colaboración",
+      "invalid": "Tu horario ya pasó. Elige una fecha y hora futuras en Lima.",
+      "change": "Cambiar ejemplo",
+      "after": "¿Y después de la revisión?",
+      "label": "Consultoría para negocios",
+      "options": "Revisar opciones",
+      "help": "Cómo te ayudamos",
+      "chat": "Hablar por WhatsApp",
+      "restaurant": "Ejemplo para un restaurante",
+      "audit": "Pedir el diagnóstico de pago",
+      "solutions": [
+        [
+          "web",
+          "Crear o renovar mi web",
+          "Una página rápida para el celular, con servicios, ubicación y un botón de reserva que probamos contigo. Si tu web actual sirve, la conservamos."
+        ],
+        [
+          "improve",
+          "Aparecer en búsquedas locales",
+          "Revisamos tu Perfil de Empresa, los horarios y los servicios que Google Maps y las herramientas de IA pueden leer. Trabajamos el posicionamiento local sin prometer puestos."
+        ],
+        [
+          "system",
+          "Cotizar y dar seguimiento",
+          "Configuramos WhatsApp Business, plantillas y un registro sencillo para distinguir entre consultas, cotizaciones y reservas."
+        ],
+        [
+          "english",
+          "Atender a clientes internacionales",
+          "Adaptamos tu web y tus respuestas al inglés. Por ejemplo, un hotel puede explicar el traslado, las tarifas y las condiciones antes de recibir la reserva."
+        ],
+        [
+          "automation",
+          "Ahorrar trabajo manual",
+          "Conectamos formularios, agendas y hojas de cálculo. Si tus herramientas no resuelven el problema, evaluamos software a medida."
+        ],
+        [
+          "training",
+          "Usar IA con mi equipo",
+          "Implementamos una tarea concreta, como preparar borradores de respuestas, y enseñamos a verificar la información antes de enviarla."
+        ],
+        [
+          "support",
+          "Mantener mi web al día",
+          "Con un plan mensual opcional revisamos enlaces, formularios y reservas. Acordamos qué corregir, qué herramientas mantener y qué reportar."
+        ]
+      ]
     }
+  },
+  "pillarsTitle": "¿Dónde se queda la consulta?",
+  "pillars": {
+    "find": {
+      "title": "Que te encuentren",
+      "body": "Comparamos lo que dicen tu web, Google Maps y tu Perfil de Empresa. Corregimos datos y explicamos tus servicios en español e inglés para que el cliente pueda elegir."
+    },
+    "contact": {
+      "title": "Que te contacten",
+      "body": "Revisamos tu web desde el celular. Simplificamos el pedido de citas y cotizaciones por WhatsApp y dejamos claro quién responde y cuándo hacer seguimiento."
+    },
+    "work": {
+      "title": "Que trabajes mejor",
+      "body": "Vemos qué tareas repites y qué herramientas ya tienes. Conectamos procesos, desarrollamos software a medida cuando hace falta y capacitamos a tu equipo."
+    }
+  },
+  "education": {
+    "title": "De la recomendación de un amigo al buscador",
+    "body": "Alguien te recomienda. Tu cliente mira tus reseñas en Google Maps, ve tu trabajo en Instagram y compara opciones. También puede preguntarle a ChatGPT o Gemini quién atiende cerca un sábado.",
+    "example": "Si tu web dice que abres el sábado y tu ficha dice que cierras, ¿con cuál se queda? Revisamos esos detalles y comprobamos que los buscadores puedan leer tu página.",
+    "limit": "En tu propia web decides qué información publicar. Las herramientas de IA pueden usar otras fuentes y sus respuestas varían. Nadie puede garantizar una recomendación."
+  },
+  "process": [
+    "Revisamos contigo un caso real.",
+    "Corregimos primero lo que dificulta la atención.",
+    "Probamos el cambio y enseñamos a tu equipo a usarlo."
   ],
-  "support": {
-    "title": "Soporte mensual opcional",
-    "body": "Una vez al mes revisamos enlaces, horarios y el recorrido de WhatsApp, y hacemos hasta dos cambios pequeños. No incluye páginas nuevas. Tarifa propuesta, pendiente de aprobación.",
+  "about": {
+    "title": "Sobre Lima Systems",
+    "body": "Trabajamos en español e inglés con negocios de Lima, del resto del Perú, de Sudamérica y de Estados Unidos. Empezamos por una tarea que tu equipo conoce bien y probamos juntos la mejora.",
+    "training": "En el taller practicamos con ejemplos ficticios. La IA puede preparar una respuesta, pero una persona revisa los datos, confirma el precio y decide si la envía."
+  },
+  "work": {
+    "title": "Proyectos en Perú",
+    "visit": "Visitar el sitio",
+    "dreamglade": {
+      "name": "Dreamglade",
+      "body": "Para consultar por un retiro cerca de Iquitos, el visitante puede abrir su correo desde un enlace directo. Si su celular no abre la aplicación, tiene a la vista la dirección para copiarla."
+    },
+    "atlas": {
+      "name": "Atlas Private Journeys",
+      "body": "Quien busca un guía privado en Lima puede conocer a Fidel, explorar opciones en Miraflores y Barranco y conversar por WhatsApp para organizar el recorrido."
+    }
+  },
+  "pricing": {
+    "title": "¿Por dónde empezar?",
+    "more": "Otros servicios",
+    "from": "Desde",
+    "monthlyFrom": "Desde",
     "month": "al mes",
-    "cta": "Consultar por soporte"
+    "quote": "A cotizar",
+    "pending": "Pendiente de aprobación",
+    "credit": "Si contratas la implementación acordada dentro de {days} días, descontamos el {percent}% del diagnóstico.",
+    "scope": "Antes de empezar, te detallamos el alcance, el precio final, los servicios de terceros y las renovaciones."
   },
-  "limitsTitle": "Lo que no prometemos",
-  "limits": [
-    "No prometemos una posición en Google ni un número de pacientes nuevos.",
-    "No pedimos ni guardamos datos de pacientes ni información médica.",
-    "No damos asesoría legal. Las normas de publicidad en salud las confirmas con tu asesor.",
-    "No enviamos mensajes en tu nombre ni automatizamos respuestas sin tu aprobación."
-  ],
-  "asksTitle": "Preguntas frecuentes",
-  "asks": [
+  "offers": {
+    "diagnostic": [
+      "Diagnóstico digital e IA",
+      "Revisamos tu web, Google, las consultas en buscadores con IA y el contacto por WhatsApp. Recibes tres mejoras en orden de prioridad y un plan por escrito."
+    ],
+    "improve": [
+      "Google y WhatsApp",
+      "Ordenamos la información de tu negocio y el primer mensaje para que sea más fácil cotizar."
+    ],
+    "web": [
+      "Página web profesional",
+      "Una página para presentar tu servicio y recibir consultas desde el celular."
+    ],
+    "system": [
+      "Consultas y seguimiento",
+      "Conectamos tu web con el registro de solicitudes y los recordatorios para tu equipo."
+    ],
+    "training": [
+      "Taller práctico de IA",
+      "Aprende con tu equipo a preparar respuestas y revisar borradores sin compartir datos privados."
+    ],
+    "automation": [
+      "Automatización de procesos",
+      "Conectamos formularios y hojas de cálculo para evitar que copies el mismo pedido dos veces."
+    ],
+    "support": [
+      "Soporte mensual opcional",
+      "Acordamos qué revisar, qué actualizar y con qué frecuencia."
+    ],
+    "custom": [
+      "Software a medida",
+      "Diseñamos una herramienta para el proceso que tus programas actuales no resuelven."
+    ]
+  },
+  "faq": [
     [
-      "¿Cuánto cuesta?",
-      "Los importes son propuestas pendientes de aprobación. Antes de contratar te damos por escrito el alcance, el total con impuestos aplicables y los costos de terceros, como dominio y hosting."
+      "¿Necesito otra web?",
+      "Primero probamos la que tienes. A veces basta con aclarar un servicio o corregir un enlace."
     ],
     [
-      "¿Necesitan mis contraseñas?",
-      "No. Trabajamos con enlaces públicos. Si algo requiere tu cuenta, lo hace la persona autorizada de la clínica mientras la acompañamos."
+      "¿Quién responde por WhatsApp?",
+      "Tu equipo mantiene el control. Podemos preparar mensajes sin instalar un bot."
     ],
     [
-      "Ya tengo una página o un Instagram. ¿Me sirve?",
-      "Sí. Si lo que tienes funciona, lo conservamos y te lo decimos. Podemos concentrarnos en el paso de WhatsApp o en tu ficha de Google."
+      "¿Cuánto demora?",
+      "Tras revisar el alcance, acordamos contigo un plazo antes de empezar."
     ],
     [
-      "¿Quién responde los mensajes?",
-      "Tu recepción. Nosotros preparamos el texto y la prueba, pero no atendemos a tus pacientes."
+      "¿Cómo se paga?",
+      "La propuesta detalla el total, las condiciones de pago y el comprobante aplicable."
     ],
     [
-      "¿Pueden ayudar con pacientes que escriben en inglés?",
-      "Sí, con el plan bilingüe. Tu equipo confirma qué idiomas atiende y en qué horarios."
-    ],
-    [
-      "¿Qué es la clínica de ejemplo?",
-      "Es ficticia. No tiene teléfono, reseñas ni pacientes. Sirve para mostrar cómo se vería una solicitud de cita."
+      "¿Atienden en inglés?",
+      "Sí. Podemos trabajar en español o inglés y cotizar el contenido en ambos idiomas."
     ]
   ],
-  "finalTitle": "Empieza con una revisión gratuita.",
-  "finalBody": "Envíanos el enlace de tu clínica y el servicio que quieres promover. Te respondemos con una mejora concreta. No tienes que contratar nada.",
-  "servicesTitle": "Servicios",
-  "serviceList": [
-    [
+  "contact": {
+    "title": "¿Qué te gustaría resolver?",
+    "body": "Cuéntanos qué pasa hoy cuando un cliente te escribe.",
+    "whatsapp": "Escribir por WhatsApp",
+    "call": "Llamar",
+    "email": "Enviar correo",
+    "notice": "Se abrirá un borrador. Tú decides si lo envías."
+  },
+  "privacy": [
+    "Los ejemplos se preparan en tu navegador. Usa datos ficticios. Al copiar, el texto pasa al portapapeles de tu dispositivo.",
+    "Al abrir WhatsApp, compartes el texto del enlace con ese servicio. Revisa el mensaje antes de continuar."
+  ],
+  "dental": {
+    "link": "Para clínicas dentales",
+    "title": "Del mapa a la cita dental.",
+    "body": "Ayudamos a clínicas de Lima a mostrar sus servicios y recibir solicitudes de cita claras por WhatsApp. Empezamos con lo que ve una persona al buscarte desde su celular.",
+    "alt": "Consultorio dental ilustrativo",
+    "demo": "Ver clínica de ejemplo",
+    "free": "Pedir revisión gratis",
+    "intro": "Comparte el enlace público de tu clínica. Revisamos un servicio y te mostramos una mejora. Sin acceso a tus cuentas ni datos de pacientes.",
+    "options": "Tres formas de empezar",
+    "terms": "Los importes son propuestas para revisión interna. Antes de contratar, te daremos el total final con impuestos aplicables y cualquier costo de terceros o renovación.",
+    "back": "Volver a Lima Systems",
+    "talk": "Consultar por este plan",
+    "demoLabel": "Clínica ficticia · Simulación sin envíos",
+    "demoTitle": "Tu próxima cita, paso a paso.",
+    "demoBody": "Elige el motivo de tu visita y el turno que prefieres. Recepción tendría que confirmar la fecha y la hora.",
+    "choose": "Preparar mi solicitud",
+    "visit": "Tipo de visita",
+    "time": "Turno preferido",
+    "check": "Ver mensaje",
+    "preview": "Así quedaría tu mensaje",
+    "copy": "Copiar ejemplo",
+    "copied": "Ejemplo copiado",
+    "privacy": "Usa solo los ejemplos. Aquí no se envían datos ni se reservan citas.",
+    "where": "Consultorio de ejemplo en",
+    "faq": "Antes de tu visita",
+    "returnText": "Volver a la propuesta",
+    "clinicAlt": "Sillón dental de ejemplo",
+    "scope": "Qué revisamos contigo",
+    "example": "Una solicitud de cita más clara",
+    "packages": [
+      [
+        "Diagnóstico digital",
+        "Una sede y un servicio. Revisamos Google Maps, la web o el perfil social y el acceso a WhatsApp desde el celular. Recibes capturas y tres acciones priorizadas. La implementación se cotiza aparte."
+      ],
+      [
+        "Web y consultas",
+        "Una página en español, nueva o mejorada, con servicios, ubicación, SEO local y solicitud de cita por WhatsApp. Incluye prueba con recepción y registro sencillo de consultas."
+      ],
+      [
+        "Atención bilingüe",
+        "El plan anterior en español e inglés, hasta tres páginas por idioma, preguntas frecuentes para visitantes internacionales, respuestas modelo y capacitación de recepción."
+      ]
+    ],
+    "visits": [
       "Primera consulta",
-      "Una conversación inicial para conocer lo que necesitas. El diagnóstico lo realiza el odontólogo en consulta."
-    ],
-    [
       "Limpieza dental",
-      "Cita de control y limpieza. Recepción te indica la duración y cómo prepararte."
-    ],
-    [
       "Control de ortodoncia",
-      "Seguimiento para quienes ya están en tratamiento. Ten a mano la información de tu última visita."
+      "Consulta infantil"
     ],
-    [
-      "Consulta infantil",
-      "Una visita pensada para los más pequeños. Pregunta por el horario más tranquilo."
-    ]
-  ],
-  "howTitle": "Cómo pedir tu cita",
-  "how": [
-    [
-      "Elige el motivo y el turno",
-      "Solo dos opciones. No hace falta contar tu historial."
+    "times": [
+      "Mañana",
+      "Tarde"
     ],
-    [
-      "Revisa el mensaje",
-      "Verás el texto antes de copiarlo o enviarlo."
+    "template": "Hola, quisiera solicitar una cita en {district}. Motivo: {visit}. Turno: {time}. ¿Podrían confirmarme los horarios disponibles?",
+    "faqs": [
+      [
+        "¿Ya tengo una cita?",
+        "No. En una clínica real, recepción debe confirmar la fecha y la hora."
+      ],
+      [
+        "¿Qué datos debo enviar?",
+        "Para este ejemplo basta con elegir el tipo de visita y el turno. No compartas información médica."
+      ],
+      [
+        "¿Esta clínica existe?",
+        "No. Es un ejemplo ficticio de Lima Systems. No tiene teléfono, pacientes ni reseñas."
+      ]
     ],
-    [
-      "Recepción confirma",
-      "La fecha y la hora quedan acordadas solo cuando recepción responde."
-    ]
-  ],
-  "placeTitle": "Sede y horario de ejemplo",
-  "placeBody": "Dirección ficticia en Surco, Lima. Horario de ejemplo: lunes a viernes, de 9:00 a 18:00. En una clínica real, aquí se mostrarían datos verificados por la propia clínica.",
-  "teamTitle": "Equipo",
-  "teamBody": "Espacio reservado para presentar a los profesionales. Sus nombres y datos profesionales los aporta y verifica la clínica. Esta demostración no inventa ninguno.",
-  "reviewsTitle": "Opiniones de pacientes",
-  "reviewsBody": "Aquí aparecerían opiniones reales, con permiso de quienes las escribieron. Esta demostración no incluye calificaciones ni testimonios.",
-  "contactTitle": "Contacto",
-  "contactBody": "En una clínica real, este espacio mostraría su WhatsApp y su teléfono. En esta demostración no hay ningún canal activo y no se envía nada.",
-  "fictionalFoot": "Clínica ficticia preparada por Lima Systems para mostrar un ejemplo. No existe ni atiende pacientes."
-},
-  "inteligente":{"title":"Lima Systems | Tecnología, IA, automatización y software para negocios y personas","description":"Empresa de tecnología en Lima. Sitios web, automatización, software a medida y capacitación en IA para negocios, profesionales y personas.","nav":{"services":"Servicios","industries":"Rubros","work":"Proyectos","pricing":"Cómo cotizamos","about":"Nosotros","faq":"Preguntas","contact":"Contacto","top":"Volver arriba","home":"Inicio"},"servicesTitle":"Qué hacemos","servicesIntro":"Seis áreas de trabajo. En cada una verás qué obtienes y cómo empezar.","context":"Para ubicarnos: según el Sondeo de Adopción Digital 2025 de <a href=\"https://www.movistar.com.pe/65-de-pymes-planea-integrar-inteligencia-artificial-para-fortalecer-sus-operaciones\">Movistar Empresas</a>, el 73 % de las pymes encuestadas dice no saber por dónde empezar su digitalización. Y según <a href=\"https://www.gob.pe/institucion/produce/noticias/1419753-las-mype-que-se-digitializan-tienen-el-potencial-de-incrementar-sus-ventas-hasta-en-un-25\">PRODUCE</a>, solo cerca del 7 % de las mype vende por internet. Por eso empezamos por lo simple y útil.","exampleLabel":"Por ejemplo","services":[{"title":"Que te encuentren y te elijan","body":"Tu web y tu presencia en Google son lo primero que ve un cliente nuevo.","items":[["Desarrollo y mejora de sitios web","Páginas claras y rápidas en el celular, nuevas o mejoradas."],["Tiendas en línea y páginas de aterrizaje","Para vender productos o promocionar un servicio o una campaña."],["Visibilidad en Google y en línea","Datos correctos en Google, textos claros y una web que los buscadores puedan leer."]],"example":"una agencia de viajes con su oferta en dos idiomas, o una tienda con catálogo y pedidos por WhatsApp.","cta":"Cotizar una web"},{"title":"Más clientes y mejor atención","body":"Conseguir consultas es la mitad del trabajo. La otra mitad es responderlas bien.","items":[["Captación de clientes y manejo de consultas","Formularios, enlaces y un registro sencillo para que ninguna consulta se pierda."],["WhatsApp y comunicación con clientes","Mensajes claros, respuestas modelo y una persona responsable de cada consulta, sin depender de un bot."]],"example":"una inmobiliaria que da seguimiento a cada interesado, o un gimnasio que responde rápido sobre planes y horarios.","cta":"Mejorar mi atención"},{"title":"Menos trabajo repetido","body":"Las tareas que hoy se hacen a mano pueden hacerse solas o en la mitad del tiempo.","items":[["Automatización de procesos","Conectamos formularios, hojas de cálculo, correos y avisos."],["Análisis de datos y reportes","Tus cifras en reportes simples para decidir con información y no solo con intuición."]],"example":"una constructora que registra sus cotizaciones y ve qué está pendiente, o un restaurante con un reporte semanal de pedidos.","cta":"Simplificar una tarea"},{"title":"Herramientas hechas para ti","body":"Cuando ningún programa del mercado encaja con tu forma de trabajar, se puede construir uno simple.","items":[["Software y aplicaciones a medida","Aplicaciones web o móviles sencillas, empezando por lo esencial."],["Asistentes de IA especializados","Asistentes que responden con la información de tu negocio. Es un servicio nuevo: empezamos con un caso pequeño y siempre lo supervisa una persona."]],"example":"un panel para revisar oportunidades desde el celular, o un asistente interno que consulta tus manuales.","cta":"Evaluar una herramienta"},{"title":"IA que se entiende y se usa","body":"La IA ayuda cuando se sabe para qué usarla. Te ayudamos a encontrarlo.","items":[["Consultoría e implementación de IA","Vemos dónde te ahorra tiempo, lo probamos y te ayudamos a ponerlo en marcha."],["Capacitación en IA para personas y equipos","Talleres prácticos con ejemplos de tu rubro, para profesionales, docentes, equipos y empresas."]],"example":"una academia que aprende a preparar materiales con IA, o un estudio profesional que aprende a revisar sus borradores.","cta":"Consultar por capacitación"},{"title":"Saber por dónde empezar y mantenerlo","body":"Si no sabes qué mejorar primero, empezamos por revisar lo que ya tienes.","items":[["Auditoría digital del negocio","Revisión de tu web, Google, WhatsApp y herramientas, con prioridades por escrito."],["Soporte tecnológico continuo","Mantenimiento, cambios y consultas cada mes, con lo acordado por escrito."]],"example":"un profesional independiente que quiere ordenar su presencia en línea, o una empresa que necesita apoyo de tecnología externo.","cta":"Pedir una auditoría"}],"assess":{"title":"Evaluación rápida","goalLabel":"¿Qué quieres lograr?","audienceLabel":"¿Para quién es?","resultLabel":"Lo que te recomendamos","stepsLabel":"Primer paso","note":"Es una guía con respuestas predefinidas, no un análisis hecho con IA. No revisa tu negocio.","send":"Escribir por WhatsApp","copy":"Copiar mensaje","copied":"Mensaje copiado","fallback":"Selecciona el texto y cópialo manualmente.","message":"Hola, quiero conversar con Lima Systems. Me interesa: {goal}. Es para: {audience}.","goals":{"start":{"label":"No sé por dónde empezar","phrase":"saber por dónde empezar","title":"Empezar por una auditoría digital","body":"Es lo más común, y está bien. Revisamos lo que ya tienes (web, Google, WhatsApp, herramientas) y te decimos qué mejorar primero y por qué.","steps":["Nos cuentas qué hace tu negocio o qué quieres lograr.","Revisamos lo que ya tienes funcionando.","Recibes prioridades claras y un plan por escrito."]},"customers":{"label":"Conseguir más clientes","phrase":"conseguir más clientes","title":"Que te encuentren y te escriban con facilidad","body":"Primero, que tu información en Google y tu web digan lo mismo y que escribirte por WhatsApp sea sencillo. Después, ordenar las consultas para no perder ninguna.","steps":["Revisamos cómo apareces hoy en Google y en tu web.","Corregimos lo que frena las consultas.","Ordenamos el seguimiento de cada persona que escribe."]},"website":{"label":"Mejorar mi web o tienda","phrase":"una mejor web o tienda en línea","title":"Una web clara y rápida en el celular","body":"Una buena web explica en pocos segundos qué haces, a quién ayudas y cómo contactarte. Si vendes productos, la tienda debe ser igual de simple.","steps":["Definimos qué debe lograr: consultas, ventas o reservas.","Creamos o mejoramos las páginas y las probamos en celular.","Revisamos cómo se usa y la ajustamos."]},"automation":{"label":"Automatizar tareas","phrase":"ahorrar tiempo con automatización","title":"Menos copiar y pegar, más tiempo para tu trabajo","body":"Si repites la misma tarea todos los días (pedidos, reportes, recordatorios), probablemente se puede simplificar sin cambiar las herramientas que usas.","steps":["Anotamos la tarea y cuánto tiempo toma hoy.","Conectamos las herramientas que ya usas.","Lo probamos con tu equipo antes de dejarlo funcionando."]},"training":{"label":"Aprender a usar la IA","phrase":"aprender a usar la IA","title":"Usar la IA con criterio, en tus propias tareas","body":"Capacitamos a personas y equipos con ejemplos de su trabajo: qué pedirle a la IA, cómo revisar lo que responde y qué datos no compartir.","steps":["Conversamos sobre tu trabajo y tu nivel actual.","Practicamos con casos de tu rubro, sin datos privados.","Te dejamos guías y ejercicios para seguir por tu cuenta."]},"software":{"label":"Crear un software o app","phrase":"crear un software o una aplicación","title":"Una herramienta hecha para tu proceso","body":"Cuando ningún programa del mercado se ajusta a tu forma de trabajar, se puede construir algo simple, empezando por lo esencial.","steps":["Definimos el problema y el alcance por escrito.","Construimos una primera versión pequeña.","La probamos contigo y decidimos qué agregar."]}},"audiences":{"business":{"label":"Mi negocio","phrase":"mi negocio","note":"Trabajamos con negocios de cualquier rubro y tamaño."},"team":{"label":"Mi empresa o equipo","phrase":"mi empresa o equipo","note":"Podemos preparar una propuesta formal para tu empresa, con alcance y plazo por escrito."},"self":{"label":"Yo, como independiente","phrase":"mí, como profesional o independiente","note":"También trabajamos con personas: profesionales, emprendedores y quien quiera aprender."}}},"industriesTitle":"Para cualquier rubro","industriesIntro":"Ejemplos de lo que podemos hacer en cada sector. No son casos de clientes.","industries":[["Turismo","Una página en dos idiomas con las experiencias claras y un botón de WhatsApp para consultar fechas."],["Salud y bienestar","Citas que llegan por WhatsApp con el motivo y el turno ya indicados."],["Restaurantes y cafés","La carta al día en Google y en la web, y reservas o pedidos por WhatsApp sin repetir datos."],["Comercio y tiendas","Un catálogo o tienda en línea y pedidos ordenados, con los medios de pago que ya usas."],["Construcción e industria","Registro de consultas y cotizaciones con seguimiento, y reportes simples de lo pendiente."],["Inmobiliarias","Fichas de propiedades claras y respuesta ordenada a cada interesado."],["Servicios profesionales","Una web que explique tu servicio y tu forma de trabajo, con una manera simple de agendar una llamada."],["Gimnasios y deporte","Planes y horarios claros, inscripción por WhatsApp y recordatorios."],["Educación y academias","Páginas de cursos con inscripción y respuestas a preguntas frecuentes, y capacitación en IA para docentes."],["Emprendedores y startups","Una primera web, un prototipo o una automatización para probar tu idea sin gastar de más."]],"industriesDental":{"text":"Para clínicas dentales preparamos una propuesta y una demostración con una clínica ficticia.","link":"Ver el recurso para clínicas dentales"},"about":{"title":"Sobre Lima Systems","body":"Somos una empresa de tecnología con base en Lima. Creamos sitios web, automatizaciones y software, y enseñamos a usar la inteligencia artificial con criterio. Trabajamos en español e inglés con negocios, profesionales y personas de Perú y de otros países.","process":["Escuchamos tu caso y revisamos lo que ya tienes.","Proponemos primero lo que más ayuda, con alcance y plazo por escrito.","Probamos contigo, lo dejamos funcionando y enseñamos a tu equipo a usarlo."],"principles":"Explicamos cada paso en palabras simples. Una persona siempre revisa lo que hace la IA. Y si tu caso no necesita tecnología nueva, te lo decimos."},"work":{"title":"Proyectos y demostraciones","intro":"Dos sitios publicados, una herramienta interna de una empresa y una demostración ficticia.","visit":"Ver el sitio","tags":{"live":"Sitio publicado","internal":"Herramienta interna","demo":"Demostración ficticia"},"rigging":{"name":"Master Lifting & Rigging","body":"Herramienta interna de Master Lifting & Rigging, una empresa de rigging de Nueva York. El equipo revisa desde el celular oportunidades de obra de Nueva York y Nueva Jersey y marca cada una como interesa, no interesa o para más tarde. Es privada: se entra con usuario y clave."},"demo":{"name":"Brisa Clara Dental","body":"Una clínica de ejemplo en Surco para mostrar cómo se elige una visita y se prepara el mensaje de WhatsApp. No es un cliente real: no tiene teléfono, calificaciones ni datos de pacientes.","visit":"Ver la demostración","resource":"Ver la propuesta para clínicas dentales"},"dreamglade":{"name":"Dreamglade","body":"Sitio de un retiro en grupos pequeños, de hasta diez personas, cerca de Iquitos. Explica la preparación, qué esperar y las preguntas frecuentes. Para consultar, un botón abre el correo; si el celular no lo abre, la dirección queda a la vista para copiarla."},"atlas":{"name":"Atlas Private Journeys","body":"Sitio de Fidel, guía privado en Lima. Muestra un día de ejemplo por Miraflores y Barranco que el viajero puede ajustar, y un botón para escribirle por WhatsApp. Está en español, inglés y portugués."}},"pricing":{"title":"Cómo cotizamos","intro":"Cada proyecto se cotiza según lo que necesita. No publicamos precios fijos: primero entendemos tu caso y luego te enviamos una propuesta por escrito.","steps":["Nos cuentas qué necesitas, por WhatsApp o por correo.","Revisamos tu caso y, si hace falta, proponemos empezar con una auditoría.","Recibes una propuesta con el alcance, el plazo, el precio total y lo que no incluye.","Empezamos solo cuando la apruebas."],"people":{"title":"Si eres una persona o un profesional","body":"Talleres y capacitaciones de IA, una web personal o un portafolio, y acompañamiento para dar los primeros pasos."},"companies":{"title":"Si eres una empresa o un equipo","body":"Capacitación para varias personas, automatización, software y soporte continuo, con propuesta formal, alcance y plazos por escrito."},"cta":"Solicitar una cotización"},"faq":[["¿Trabajan solo con cierto tipo de negocio?","No. Trabajamos con negocios de cualquier rubro, profesionales independientes, emprendedores y personas que quieren aprender a usar la IA. Preparamos recursos por rubro, como el de clínicas dentales, pero el servicio no se limita a ellos."],["No sé por dónde empezar. ¿Qué hago?","Usa la evaluación rápida de arriba o escríbenos. Empezamos revisando lo que ya tienes y te decimos qué mejorar primero."],["¿Necesito saber de inteligencia artificial?","No. Te explicamos cada paso con palabras simples. Lo importante es que recibas más consultas y pierdas menos tiempo, no el nombre de la herramienta."],["¿Cuánto cuesta y cuánto demora?","Cada proyecto se cotiza según lo que necesita. Antes de empezar te enviamos por escrito el alcance, el plazo y el precio total, con el comprobante que corresponda."],["¿Quién responde por WhatsApp?","Tu equipo mantiene el control. Podemos preparar mensajes y respuestas modelo sin instalar un bot."],["¿Trabajan con clientes de fuera de Lima o del extranjero?","Sí. Trabajamos a distancia, en español o en inglés, con clientes de Perú y de otros países. Las reuniones son por videollamada o por WhatsApp."],["¿Qué pasa con mis datos?","No necesitamos contraseñas ni datos privados de tus clientes para empezar. Si un proyecto los requiere, lo acordamos por escrito antes."]],"contact":{"title":"Cuéntanos qué necesitas","body":"Escríbenos por WhatsApp o por correo. Atendemos a negocios, equipos y personas. Si no sabes por dónde empezar, dinos qué quieres lograr y lo vemos juntos."},"dentalTitle":"Web y consultas por WhatsApp para clínicas dentales en Lima | Lima Systems","dental":{"quote":"A cotizar","terms":"Cada propuesta se cotiza según tu caso. Antes de contratar recibes por escrito el alcance, el plazo, el precio total con los impuestos que correspondan y cualquier costo de terceros o renovación.","supportBody":"Una vez al mes revisamos enlaces, horarios y el recorrido de WhatsApp, y hacemos hasta dos cambios pequeños. No incluye páginas nuevas. Se cotiza según tu caso.","costAnswer":"Cada propuesta se cotiza según tu caso. Antes de contratar te damos por escrito el alcance, el plazo, el total con impuestos aplicables y cualquier costo de terceros o renovación.","resource":"Recurso para clínicas dentales","backHome":"Ver todos los servicios de Lima Systems"},"privacy":["Esta página no guarda ni envía lo que eliges. Al copiar un mensaje, el texto pasa al portapapeles de tu dispositivo.","Al abrir WhatsApp, compartes el texto del enlace con ese servicio. Revisa el mensaje antes de continuar."]},
-  "messages":{
-  "general": "Hola, quiero conversar con Lima Systems sobre mi negocio.",
-  "quote": "Hola, quisiera solicitar una cotización. Les cuento qué necesito: ",
-  "diagnostic": "Hola, me interesa un diagnóstico de mi web y WhatsApp.",
-  "visibility": "Hola, quisiera revisar cómo encuentran mi negocio en Google y en búsquedas con IA.",
-  "improve": "Hola, necesito mejorar mi perfil de Google y mis consultas por WhatsApp.",
-  "web": "Hola, quisiera cotizar una página web para mi negocio.",
-  "system": "Hola, quiero organizar las consultas de mi web y hacerles seguimiento.",
-  "training": "Hola, quisiera información sobre un taller de IA para mi equipo.",
-  "automation": "Hola, quiero simplificar una tarea repetitiva en mi negocio.",
-  "support": "Hola, quisiera consultar por soporte mensual.",
-  "custom": "Hola, quiero evaluar una herramienta a medida.",
-  "free": "Hola, quiero una revisión gratuita de mi negocio. Les comparto mi enlace y el servicio que quiero mejorar.",
-  "english": "Hola, quisiera atender a mis clientes en inglés.",
-  "partner": "Hola, quisiera conversar sobre una colaboración técnica.",
-  "booking": "Hola, quisiera coordinar una llamada el {date} a las {time} (hora de Lima). ¿Me confirman si es posible?",
-  "freeDental": "Hola, quisiera una revisión gratuita del recorrido para pedir cita en mi clínica dental.",
-  "auditDental": "Hola, me interesa el diagnóstico digital para mi clínica dental.",
-  "launchDental": "Hola, quisiera mejorar la web y las consultas de mi clínica dental.",
-  "globalDental": "Hola, quisiera una propuesta bilingüe para mi clínica dental.",
- "quoteDental":"Hola, ya sé qué necesito corregir en la web o en las consultas de mi clínica dental y quisiera una cotización directa.",
- "supportDental":"Hola, quisiera consultar por el soporte mensual para la web de mi clínica dental."
-},
-  "demo":{"title":"Prueba con un ejemplo","before":"Antes","after":"Después","vague":"Hola, ¿precio?","confirm":"¿Me podrían confirmar el precio y la disponibilidad?","copy":"Copiar","copied":"Texto copiado","fallback":"Selecciona el texto y cópialo manualmente.","edit":"Editar texto","reset":"Empezar de nuevo","generate":"Preparar mensaje","sector":"Rubro","note":"Demostración con datos ficticios. No envía mensajes ni guarda tus respuestas.","contact":"Consultar sobre esta mejora"},
-  "search":{"title":"¿Qué preguntaría un cliente?","district":"Distrito","service":"Servicio","business":"Nombre del negocio (opcional)","generate":"Preparar pregunta","open":"¿Quién ofrece {what} en {where}? ¿Puedo consultar por WhatsApp?","named":"¿Qué información hay sobre {name} en {where}? Me interesa este servicio: {what}.","note":"Es una pregunta de ejemplo para probar en un buscador. Aquí no se muestran resultados reales."},
-  "industries":{
-    "tourism":{"name":"Turismo","district":"Lima","service":"recorridos con guía en inglés","intro":"Hola, quisiera cotizar un recorrido guiado.","fields":["date","people","language"]},
-    "transport":{"query":"¿Quién ofrece {what} a {where}? ¿Puedo cotizar por WhatsApp?","name":"Traslados de aeropuerto","district":"San Isidro","service":"traslados desde el aeropuerto","intro":"Hola, quisiera cotizar un traslado desde el aeropuerto Jorge Chávez.","fields":["date","time","flight","people","destination","note"]},
-    "dental":{"name":"Odontología","district":"Miraflores","service":"implantes dentales con citas por WhatsApp","intro":"Hola, quisiera consultar por una cita dental.","fields":["date","time","area"]},
-    "beauty":{"name":"Belleza y estética","district":"San Borja","service":"peinados para eventos","intro":"Hola, quisiera reservar una sesión de peinado.","fields":["date","time","people"]},
-    "food":{"name":"Restaurantes","district":"Barranco","service":"reservas para grupos","intro":"Hola, quisiera separar una mesa.","fields":["date","time","people"]},
-    "professional":{"name":"Servicios profesionales","district":"San Isidro","service":"asesoría para empresas","intro":"Hola, quisiera coordinar una reunión de asesoría.","fields":["date","mode","language"]},
-    "fitness":{"name":"Gimnasios","district":"Surco","service":"clases para principiantes","intro":"Hola, quisiera probar una clase para principiantes.","fields":["date","time"]}
+    "checks": [
+      "¿Coinciden los horarios y el distrito en Google y en tu web?",
+      "¿Se entiende qué servicios ofrecen y cómo pedir una cita?",
+      "¿Recepción distingue una solicitud de una cita confirmada?"
+    ],
+    "lead": "Una persona de Lima revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
+    "demoNote": "Clínica ficticia: sin teléfono, sin reseñas y sin envío de datos.",
+    "problemTitle": "Dónde se pierde una cita",
+    "problems": [
+      "Alguien te encuentra en Google Maps, pero no hay una página con tus servicios, tu sede y tus horarios.",
+      "El botón de contacto abre un chat vacío. Recepción debe preguntar sede, tratamiento y turno antes de poder ayudar.",
+      "Una solicitud se toma por una cita confirmada. La persona llega sin que nadie haya acordado fecha y hora."
+    ],
+    "stepsTitle": "Cómo trabajamos",
+    "steps": [
+      [
+        "Nos envías un enlace",
+        "Tu ficha de Google Maps, tu web o tu perfil social, y el servicio que quieres promover. No necesitamos contraseñas."
+      ],
+      [
+        "Revisión gratuita",
+        "Probamos un recorrido desde el celular y te señalamos una mejora concreta, sin costo ni compromiso."
+      ],
+      [
+        "Eliges el siguiente paso",
+        "Un diagnóstico escrito o, si ya sabes qué corregir, una cotización directa."
+      ],
+      [
+        "Lo probamos con recepción",
+        "Antes de entregar, simulamos solicitudes con datos ficticios para comprobar que el mensaje llega claro."
+      ]
+    ],
+    "quoteTitle": "¿Ya sabes qué falta?",
+    "quoteBody": "Si no tienes web propia, el botón de WhatsApp no abre un mensaje útil o los horarios no coinciden, no necesitas pagar un diagnóstico. Cuéntanos qué ves y te enviamos una cotización directa con el alcance por escrito.",
+    "quoteCta": "Pedir cotización directa",
+    "includeLabel": "Incluye",
+    "excludeLabel": "No incluye",
+    "timeLabel": "Plazo estimado",
+    "credit": "Crédito propuesto: si contratas «Web y consultas» dentro de 30 días, el diagnóstico se descuenta. Pendiente de aprobación.",
+    "deliver": [
+      {
+        "who": "Para quien no sabe por dónde empezar o quiere una segunda opinión.",
+        "yes": [
+          "Una sede y un servicio principal, revisados desde el celular: Google Maps, web o perfil social y acceso a WhatsApp.",
+          "Comparación con tres clínicas cercanas, usando solo información pública.",
+          "Informe escrito de dos páginas con capturas fechadas y tres acciones priorizadas.",
+          "Borradores listos: texto para tu ficha de Google, mensaje de WhatsApp y respuesta tipo para recepción.",
+          "Llamada de 30 minutos para explicar el informe."
+        ],
+        "no": [
+          "Implementación de los cambios.",
+          "Acceso o cambios en tus cuentas.",
+          "Más de una sede.",
+          "Revisión legal o de normas de publicidad en salud.",
+          "Promesas de posición en Google o de número de pacientes."
+        ],
+        "time": "Unos 5 días hábiles desde que recibimos el enlace y tus respuestas."
+      },
+      {
+        "who": "Para clínicas sin web propia o con una página que no genera solicitudes claras.",
+        "yes": [
+          "Una página en español pensada para el celular, con servicios, sede, horarios, preguntas frecuentes y mapa enlazado.",
+          "Botón de WhatsApp con mensaje prellenado: sede, tipo de visita y turno. La persona lo revisa antes de enviarlo.",
+          "SEO local básico: título, descripción y datos estructurados creados solo con información que la clínica verifica.",
+          "Revisión de tu Perfil de Empresa en Google, con textos y enlaces recomendados.",
+          "Prueba con recepción usando cinco solicitudes ficticias y una hoja sencilla para registrar consultas.",
+          "Una ronda de cambios y 30 días para corregir errores nuestros."
+        ],
+        "no": [
+          "Logotipo, fotografía profesional o redacción extensa.",
+          "Agenda en línea, pagos o historias clínicas.",
+          "Anuncios pagados o gestión de redes sociales.",
+          "Versión en inglés (está en el plan bilingüe).",
+          "Dominio y hosting de terceros: los pagas directamente y quedan a tu nombre.",
+          "Garantía de posición en Google o de número de pacientes."
+        ],
+        "time": "De 2 a 3 semanas desde que recibimos textos y fotos."
+      },
+      {
+        "who": "Para clínicas que atienden a visitantes o residentes que escriben en inglés.",
+        "yes": [
+          "Lo incluido en «Web y consultas», en español e inglés, hasta tres páginas por idioma.",
+          "Preguntas frecuentes para pacientes internacionales, con datos que la clínica confirma.",
+          "Plantillas de respuesta en español e inglés para recepción.",
+          "Dos sesiones de 45 minutos con recepción para practicar solicitudes y respuestas.",
+          "Textos de tu ficha de Google también en inglés.",
+          "Dos rondas de cambios y un resumen escrito de las consultas registradas durante 60 días."
+        ],
+        "no": [
+          "Traducción de documentos clínicos o formularios de consentimiento.",
+          "Servicio de intérprete.",
+          "Revisión legal o de normas de publicidad en salud.",
+          "Anuncios, reservas en línea o manejo de datos de pacientes.",
+          "Garantía de resultados."
+        ],
+        "time": "De 4 a 6 semanas desde que recibimos textos y fotos."
+      }
+    ],
+    "support": {
+      "title": "Soporte mensual opcional",
+      "body": "Una vez al mes revisamos enlaces, horarios y el recorrido de WhatsApp, y hacemos hasta dos cambios pequeños. No incluye páginas nuevas. Tarifa propuesta, pendiente de aprobación.",
+      "month": "al mes",
+      "cta": "Consultar por soporte"
+    },
+    "limitsTitle": "Lo que no prometemos",
+    "limits": [
+      "No prometemos una posición en Google ni un número de pacientes nuevos.",
+      "No pedimos ni guardamos datos de pacientes ni información médica.",
+      "No damos asesoría legal. Las normas de publicidad en salud las confirmas con tu asesor.",
+      "No enviamos mensajes en tu nombre ni automatizamos respuestas sin tu aprobación."
+    ],
+    "asksTitle": "Preguntas frecuentes",
+    "asks": [
+      [
+        "¿Cuánto cuesta?",
+        "Los importes son propuestas pendientes de aprobación. Antes de contratar te damos por escrito el alcance, el total con impuestos aplicables y los costos de terceros, como dominio y hosting."
+      ],
+      [
+        "¿Necesitan mis contraseñas?",
+        "No. Trabajamos con enlaces públicos. Si algo requiere tu cuenta, lo hace la persona autorizada de la clínica mientras la acompañamos."
+      ],
+      [
+        "Ya tengo una página o un Instagram. ¿Me sirve?",
+        "Sí. Si lo que tienes funciona, lo conservamos y te lo decimos. Podemos concentrarnos en el paso de WhatsApp o en tu ficha de Google."
+      ],
+      [
+        "¿Quién responde los mensajes?",
+        "Tu recepción. Nosotros preparamos el texto y la prueba, pero no atendemos a tus pacientes."
+      ],
+      [
+        "¿Pueden ayudar con pacientes que escriben en inglés?",
+        "Sí, con el plan bilingüe. Tu equipo confirma qué idiomas atiende y en qué horarios."
+      ],
+      [
+        "¿Qué es la clínica de ejemplo?",
+        "Es ficticia. No tiene teléfono, reseñas ni pacientes. Sirve para mostrar cómo se vería una solicitud de cita."
+      ]
+    ],
+    "finalTitle": "Empieza con una revisión gratuita.",
+    "finalBody": "Envíanos el enlace de tu clínica y el servicio que quieres promover. Te respondemos con una mejora concreta. No tienes que contratar nada.",
+    "servicesTitle": "Servicios",
+    "serviceList": [
+      [
+        "Primera consulta",
+        "Una conversación inicial para conocer lo que necesitas. El diagnóstico lo realiza el odontólogo en consulta."
+      ],
+      [
+        "Limpieza dental",
+        "Cita de control y limpieza. Recepción te indica la duración y cómo prepararte."
+      ],
+      [
+        "Control de ortodoncia",
+        "Seguimiento para quienes ya están en tratamiento. Ten a mano la información de tu última visita."
+      ],
+      [
+        "Consulta infantil",
+        "Una visita pensada para los más pequeños. Pregunta por el horario más tranquilo."
+      ]
+    ],
+    "howTitle": "Cómo pedir tu cita",
+    "how": [
+      [
+        "Elige el motivo y el turno",
+        "Solo dos opciones. No hace falta contar tu historial."
+      ],
+      [
+        "Revisa el mensaje",
+        "Verás el texto antes de copiarlo o enviarlo."
+      ],
+      [
+        "Recepción confirma",
+        "La fecha y la hora quedan acordadas solo cuando recepción responde."
+      ]
+    ],
+    "placeTitle": "Sede y horario de ejemplo",
+    "placeBody": "Dirección ficticia en Surco, Lima. Horario de ejemplo: lunes a viernes, de 9:00 a 18:00. En una clínica real, aquí se mostrarían datos verificados por la propia clínica.",
+    "teamTitle": "Equipo",
+    "teamBody": "Espacio reservado para presentar a los profesionales. Sus nombres y datos profesionales los aporta y verifica la clínica. Esta demostración no inventa ninguno.",
+    "reviewsTitle": "Opiniones de pacientes",
+    "reviewsBody": "Aquí aparecerían opiniones reales, con permiso de quienes las escribieron. Esta demostración no incluye calificaciones ni testimonios.",
+    "contactTitle": "Contacto",
+    "contactBody": "En una clínica real, este espacio mostraría su WhatsApp y su teléfono. En esta demostración no hay ningún canal activo y no se envía nada.",
+    "fictionalFoot": "Clínica ficticia preparada por Lima Systems para mostrar un ejemplo. No existe ni atiende pacientes."
   },
-  "fields":{"date":{"label":"Fecha","sample":"18 de enero"},"time":{"label":"Hora","sample":"10 a. m."},"flight":{"label":"Vuelo de ejemplo","sample":"DEMO 123"},"people":{"label":"Personas","sample":"2"},"destination":{"label":"Destino","sample":"San Isidro"},"note":{"label":"Comentarios (opcional)","sample":"Dos maletas"},"language":{"label":"Idioma","sample":"Inglés"},"area":{"label":"Sede","sample":"Miraflores"},"mode":{"label":"Modalidad","sample":"Videollamada"}},
-  "survey":{"title":"¿Qué podrías mejorar con inteligencia artificial?","yes":"Sí","no":"No","skip":"No aplica","rule":"Cada sí genera una sugerencia. Las demás respuestas no suman puntos ni generan recomendaciones.","results":"Ver sugerencias","none":"No identificamos una prioridad con estas respuestas.","review":"Revisar resumen","approve":"He revisado el resumen y quiero abrirlo en WhatsApp.","next":"Continuar","back":"Atrás","incomplete":"Responde las preguntas pendientes."},
-  "questions":{
-    "find":{"q":"¿Te preguntan por servicios que ya no ofreces?","topic":"Información en internet","reason":"Puede haber datos antiguos.","action":"Compara tu web con Google Maps y corrige las diferencias."},
-    "inquiry":{"q":"¿Tienes que pedir los mismos datos en cada conversación?","topic":"Consultas","reason":"El primer mensaje puede llegar sin contexto.","action":"Ofrece un mensaje editable con los datos mínimos."},
-    "admin":{"q":"¿Redactas a diario respuestas muy parecidas?","topic":"Respuestas frecuentes","reason":"Hay texto que puedes reutilizar.","action":"Prepara borradores con IA usando ejemplos ficticios y revísalos antes de enviarlos."},
-    "quote":{"q":"¿Demoras en cotizar porque falta información?","topic":"Cotizaciones","reason":"Una solicitud incompleta exige más mensajes.","action":"Pide el servicio, la cantidad y la fecha antes de preparar el precio."},
-    "booking":{"q":"¿Se te cruzan las reservas?","topic":"Reservas","reason":"Puede haber más de una agenda.","action":"Centraliza las reservas en un calendario y confirma cada horario."},
-    "sheets":{"q":"¿Copias pedidos a mano a una hoja de cálculo?","topic":"Registro de pedidos","reason":"Repites el ingreso de datos.","action":"Prueba un formulario conectado a tu hoja con pedidos ficticios."},
-    "team":{"q":"¿Tu equipo duda sobre qué datos puede usar con IA?","topic":"Capacitación","reason":"Faltan criterios compartidos.","action":"Acuerden qué información excluir y quién revisa cada respuesta."},
-    "follow":{"q":"¿Quedan cotizaciones sin seguimiento?","topic":"Seguimiento","reason":"Puede faltar un responsable.","action":"Asigna a cada cotización una persona y una fecha de seguimiento."}
+  "inteligente": {
+    "title": "Lima Systems | Tecnología, IA, automatización y software para negocios y personas",
+    "description": "Empresa de tecnología en Lima. Sitios web, automatización, software a medida y capacitación en IA para negocios, profesionales y personas.",
+    "nav": {
+      "services": "Servicios",
+      "industries": "Rubros",
+      "work": "Proyectos",
+      "pricing": "Cómo cotizamos",
+      "about": "Nosotros",
+      "faq": "Preguntas",
+      "contact": "Contacto",
+      "top": "Volver arriba",
+      "home": "Inicio"
+    },
+    "servicesTitle": "Qué hacemos",
+    "servicesIntro": "Seis áreas de trabajo. En cada una verás qué obtienes y cómo empezar.",
+    "context": "Para ubicarnos: según el Sondeo de Adopción Digital 2025 de <a href=\"https://www.movistar.com.pe/65-de-pymes-planea-integrar-inteligencia-artificial-para-fortalecer-sus-operaciones\">Movistar Empresas</a>, el 73 % de las pymes encuestadas dice no saber por dónde empezar su digitalización. Y según <a href=\"https://www.gob.pe/institucion/produce/noticias/1419753-las-mype-que-se-digitializan-tienen-el-potencial-de-incrementar-sus-ventas-hasta-en-un-25\">PRODUCE</a>, solo cerca del 7 % de las mype vende por internet. Por eso empezamos por lo simple y útil.",
+    "exampleLabel": "Por ejemplo",
+    "services": [
+      {
+        "title": "Que te encuentren y te elijan",
+        "body": "Tu web y tu presencia en Google son lo primero que ve un cliente nuevo.",
+        "items": [
+          [
+            "Desarrollo y mejora de sitios web",
+            "Páginas claras y rápidas en el celular, nuevas o mejoradas."
+          ],
+          [
+            "Tiendas en línea y páginas de aterrizaje",
+            "Para vender productos o promocionar un servicio o una campaña."
+          ],
+          [
+            "Visibilidad en Google y en línea",
+            "Datos correctos en Google, textos claros y una web que los buscadores puedan leer."
+          ]
+        ],
+        "example": "una agencia de viajes con su oferta en dos idiomas, o una tienda con catálogo y pedidos por WhatsApp.",
+        "cta": "Cotizar una web"
+      },
+      {
+        "title": "Más clientes y mejor atención",
+        "body": "Conseguir consultas es la mitad del trabajo. La otra mitad es responderlas bien.",
+        "items": [
+          [
+            "Captación de clientes y manejo de consultas",
+            "Formularios, enlaces y un registro sencillo para que ninguna consulta se pierda."
+          ],
+          [
+            "WhatsApp y comunicación con clientes",
+            "Mensajes claros, respuestas modelo y una persona responsable de cada consulta, sin depender de un bot."
+          ]
+        ],
+        "example": "una inmobiliaria que da seguimiento a cada interesado, o un gimnasio que responde rápido sobre planes y horarios.",
+        "cta": "Mejorar mi atención"
+      },
+      {
+        "title": "Menos trabajo repetido",
+        "body": "Las tareas que hoy se hacen a mano pueden hacerse solas o en la mitad del tiempo.",
+        "items": [
+          [
+            "Automatización de procesos",
+            "Conectamos formularios, hojas de cálculo, correos y avisos."
+          ],
+          [
+            "Análisis de datos y reportes",
+            "Tus cifras en reportes simples para decidir con información y no solo con intuición."
+          ]
+        ],
+        "example": "una constructora que registra sus cotizaciones y ve qué está pendiente, o un restaurante con un reporte semanal de pedidos.",
+        "cta": "Simplificar una tarea"
+      },
+      {
+        "title": "Herramientas hechas para ti",
+        "body": "Cuando ningún programa del mercado encaja con tu forma de trabajar, se puede construir uno simple.",
+        "items": [
+          [
+            "Software y aplicaciones a medida",
+            "Aplicaciones web o móviles sencillas, empezando por lo esencial."
+          ],
+          [
+            "Asistentes de IA especializados",
+            "Asistentes que responden con la información de tu negocio. Es un servicio nuevo: empezamos con un caso pequeño y siempre lo supervisa una persona."
+          ]
+        ],
+        "example": "un panel para revisar oportunidades desde el celular, o un asistente interno que consulta tus manuales.",
+        "cta": "Evaluar una herramienta"
+      },
+      {
+        "title": "IA que se entiende y se usa",
+        "body": "La IA ayuda cuando se sabe para qué usarla. Te ayudamos a encontrarlo.",
+        "items": [
+          [
+            "Consultoría e implementación de IA",
+            "Vemos dónde te ahorra tiempo, lo probamos y te ayudamos a ponerlo en marcha."
+          ],
+          [
+            "Capacitación en IA para personas y equipos",
+            "Talleres prácticos con ejemplos de tu rubro, para profesionales, docentes, equipos y empresas."
+          ]
+        ],
+        "example": "una academia que aprende a preparar materiales con IA, o un estudio profesional que aprende a revisar sus borradores.",
+        "cta": "Consultar por capacitación"
+      },
+      {
+        "title": "Saber por dónde empezar y mantenerlo",
+        "body": "Si no sabes qué mejorar primero, empezamos por revisar lo que ya tienes.",
+        "items": [
+          [
+            "Auditoría digital del negocio",
+            "Revisión de tu web, Google, WhatsApp y herramientas, con prioridades por escrito."
+          ],
+          [
+            "Soporte tecnológico continuo",
+            "Mantenimiento, cambios y consultas cada mes, con lo acordado por escrito."
+          ]
+        ],
+        "example": "un profesional independiente que quiere ordenar su presencia en línea, o una empresa que necesita apoyo de tecnología externo.",
+        "cta": "Pedir una auditoría"
+      }
+    ],
+    "assess": {
+      "title": "Evaluación rápida",
+      "goalLabel": "¿Qué quieres lograr?",
+      "audienceLabel": "¿Para quién es?",
+      "resultLabel": "Lo que te recomendamos",
+      "stepsLabel": "Primer paso",
+      "note": "Es una guía con respuestas predefinidas, no un análisis hecho con IA. No revisa tu negocio.",
+      "send": "Escribir por WhatsApp",
+      "copy": "Copiar mensaje",
+      "copied": "Mensaje copiado",
+      "fallback": "Selecciona el texto y cópialo manualmente.",
+      "message": "Hola, quiero conversar con Lima Systems. Me interesa: {goal}. Es para: {audience}.",
+      "goals": {
+        "start": {
+          "label": "No sé por dónde empezar",
+          "phrase": "saber por dónde empezar",
+          "title": "Empezar por una auditoría digital",
+          "body": "Es lo más común, y está bien. Revisamos lo que ya tienes (web, Google, WhatsApp, herramientas) y te decimos qué mejorar primero y por qué.",
+          "steps": [
+            "Nos cuentas qué hace tu negocio o qué quieres lograr.",
+            "Revisamos lo que ya tienes funcionando.",
+            "Recibes prioridades claras y un plan por escrito."
+          ]
+        },
+        "customers": {
+          "label": "Conseguir más clientes",
+          "phrase": "conseguir más clientes",
+          "title": "Que te encuentren y te escriban con facilidad",
+          "body": "Primero, que tu información en Google y tu web digan lo mismo y que escribirte por WhatsApp sea sencillo. Después, ordenar las consultas para no perder ninguna.",
+          "steps": [
+            "Revisamos cómo apareces hoy en Google y en tu web.",
+            "Corregimos lo que frena las consultas.",
+            "Ordenamos el seguimiento de cada persona que escribe."
+          ]
+        },
+        "website": {
+          "label": "Mejorar mi web o tienda",
+          "phrase": "una mejor web o tienda en línea",
+          "title": "Una web clara y rápida en el celular",
+          "body": "Una buena web explica en pocos segundos qué haces, a quién ayudas y cómo contactarte. Si vendes productos, la tienda debe ser igual de simple.",
+          "steps": [
+            "Definimos qué debe lograr: consultas, ventas o reservas.",
+            "Creamos o mejoramos las páginas y las probamos en celular.",
+            "Revisamos cómo se usa y la ajustamos."
+          ]
+        },
+        "automation": {
+          "label": "Automatizar tareas",
+          "phrase": "ahorrar tiempo con automatización",
+          "title": "Menos copiar y pegar, más tiempo para tu trabajo",
+          "body": "Si repites la misma tarea todos los días (pedidos, reportes, recordatorios), probablemente se puede simplificar sin cambiar las herramientas que usas.",
+          "steps": [
+            "Anotamos la tarea y cuánto tiempo toma hoy.",
+            "Conectamos las herramientas que ya usas.",
+            "Lo probamos con tu equipo antes de dejarlo funcionando."
+          ]
+        },
+        "training": {
+          "label": "Aprender a usar la IA",
+          "phrase": "aprender a usar la IA",
+          "title": "Usar la IA con criterio, en tus propias tareas",
+          "body": "Capacitamos a personas y equipos con ejemplos de su trabajo: qué pedirle a la IA, cómo revisar lo que responde y qué datos no compartir.",
+          "steps": [
+            "Conversamos sobre tu trabajo y tu nivel actual.",
+            "Practicamos con casos de tu rubro, sin datos privados.",
+            "Te dejamos guías y ejercicios para seguir por tu cuenta."
+          ]
+        },
+        "software": {
+          "label": "Crear un software o app",
+          "phrase": "crear un software o una aplicación",
+          "title": "Una herramienta hecha para tu proceso",
+          "body": "Cuando ningún programa del mercado se ajusta a tu forma de trabajar, se puede construir algo simple, empezando por lo esencial.",
+          "steps": [
+            "Definimos el problema y el alcance por escrito.",
+            "Construimos una primera versión pequeña.",
+            "La probamos contigo y decidimos qué agregar."
+          ]
+        }
+      },
+      "audiences": {
+        "business": {
+          "label": "Mi negocio",
+          "phrase": "mi negocio",
+          "note": "Trabajamos con negocios de cualquier rubro y tamaño."
+        },
+        "team": {
+          "label": "Mi empresa o equipo",
+          "phrase": "mi empresa o equipo",
+          "note": "Podemos preparar una propuesta formal para tu empresa, con alcance y plazo por escrito."
+        },
+        "self": {
+          "label": "Yo, como independiente",
+          "phrase": "mí, como profesional o independiente",
+          "note": "También trabajamos con personas: profesionales, emprendedores y quien quiera aprender."
+        }
+      }
+    },
+    "industriesTitle": "Para cualquier rubro",
+    "industriesIntro": "Ejemplos de lo que podemos hacer en cada sector. No son casos de clientes.",
+    "industries": [
+      [
+        "Turismo",
+        "Una página en dos idiomas con las experiencias claras y un botón de WhatsApp para consultar fechas."
+      ],
+      [
+        "Salud y bienestar",
+        "Citas que llegan por WhatsApp con el motivo y el turno ya indicados."
+      ],
+      [
+        "Restaurantes y cafés",
+        "La carta al día en Google y en la web, y reservas o pedidos por WhatsApp sin repetir datos."
+      ],
+      [
+        "Comercio y tiendas",
+        "Un catálogo o tienda en línea y pedidos ordenados, con los medios de pago que ya usas."
+      ],
+      [
+        "Construcción e industria",
+        "Registro de consultas y cotizaciones con seguimiento, y reportes simples de lo pendiente."
+      ],
+      [
+        "Inmobiliarias",
+        "Fichas de propiedades claras y respuesta ordenada a cada interesado."
+      ],
+      [
+        "Servicios profesionales",
+        "Una web que explique tu servicio y tu forma de trabajo, con una manera simple de agendar una llamada."
+      ],
+      [
+        "Gimnasios y deporte",
+        "Planes y horarios claros, inscripción por WhatsApp y recordatorios."
+      ],
+      [
+        "Educación y academias",
+        "Páginas de cursos con inscripción y respuestas a preguntas frecuentes, y capacitación en IA para docentes."
+      ],
+      [
+        "Emprendedores y startups",
+        "Una primera web, un prototipo o una automatización para probar tu idea sin gastar de más."
+      ]
+    ],
+    "industriesDental": {
+      "text": "Para clínicas dentales preparamos una propuesta y una demostración con una clínica ficticia.",
+      "link": "Ver el recurso para clínicas dentales"
+    },
+    "about": {
+      "title": "Sobre Lima Systems",
+      "body": "Somos una empresa de tecnología con base en Lima. Creamos sitios web, automatizaciones y software, y enseñamos a usar la inteligencia artificial con criterio. Trabajamos en español e inglés con negocios, profesionales y personas de Perú y de otros países.",
+      "process": [
+        "Escuchamos tu caso y revisamos lo que ya tienes.",
+        "Proponemos primero lo que más ayuda, con alcance y plazo por escrito.",
+        "Probamos contigo, lo dejamos funcionando y enseñamos a tu equipo a usarlo."
+      ],
+      "principles": "Explicamos cada paso en palabras simples. Una persona siempre revisa lo que hace la IA. Y si tu caso no necesita tecnología nueva, te lo decimos."
+    },
+    "work": {
+      "title": "Proyectos y demostraciones",
+      "intro": "Dos sitios publicados, una herramienta interna de una empresa y una demostración ficticia.",
+      "visit": "Ver el sitio",
+      "tags": {
+        "live": "Sitio publicado",
+        "internal": "Herramienta interna",
+        "demo": "Demostración ficticia"
+      },
+      "rigging": {
+        "name": "Master Lifting & Rigging",
+        "body": "Herramienta interna de Master Lifting & Rigging, una empresa de rigging de Nueva York. El equipo revisa desde el celular oportunidades de obra de Nueva York y Nueva Jersey y marca cada una como interesa, no interesa o para más tarde. Es privada: se entra con usuario y clave."
+      },
+      "demo": {
+        "name": "Brisa Clara Dental",
+        "body": "Una clínica de ejemplo en Surco para mostrar cómo se elige una visita y se prepara el mensaje de WhatsApp. No es un cliente real: no tiene teléfono, calificaciones ni datos de pacientes.",
+        "visit": "Ver la demostración",
+        "resource": "Ver la propuesta para clínicas dentales"
+      },
+      "dreamglade": {
+        "name": "Dreamglade",
+        "body": "Sitio de un retiro en grupos pequeños, de hasta diez personas, cerca de Iquitos. Explica la preparación, qué esperar y las preguntas frecuentes. Para consultar, un botón abre el correo; si el celular no lo abre, la dirección queda a la vista para copiarla."
+      },
+      "atlas": {
+        "name": "Atlas Private Journeys",
+        "body": "Sitio de Fidel, guía privado en Lima. Muestra un día de ejemplo por Miraflores y Barranco que el viajero puede ajustar, y un botón para escribirle por WhatsApp. Está en español, inglés y portugués."
+      }
+    },
+    "pricing": {
+      "title": "Cómo cotizamos",
+      "intro": "Cada proyecto se cotiza según lo que necesita. No publicamos precios fijos: primero entendemos tu caso y luego te enviamos una propuesta por escrito.",
+      "steps": [
+        "Nos cuentas qué necesitas, por WhatsApp o por correo.",
+        "Revisamos tu caso y, si hace falta, proponemos empezar con una auditoría.",
+        "Recibes una propuesta con el alcance, el plazo, el precio total y lo que no incluye.",
+        "Empezamos solo cuando la apruebas."
+      ],
+      "people": {
+        "title": "Si eres una persona o un profesional",
+        "body": "Talleres y capacitaciones de IA, una web personal o un portafolio, y acompañamiento para dar los primeros pasos."
+      },
+      "companies": {
+        "title": "Si eres una empresa o un equipo",
+        "body": "Capacitación para varias personas, automatización, software y soporte continuo, con propuesta formal, alcance y plazos por escrito."
+      },
+      "cta": "Solicitar una cotización"
+    },
+    "faq": [
+      [
+        "¿Trabajan solo con cierto tipo de negocio?",
+        "No. Trabajamos con negocios de cualquier rubro, profesionales independientes, emprendedores y personas que quieren aprender a usar la IA. Preparamos recursos por rubro, como el de clínicas dentales, pero el servicio no se limita a ellos."
+      ],
+      [
+        "No sé por dónde empezar. ¿Qué hago?",
+        "Usa la evaluación rápida de arriba o escríbenos. Empezamos revisando lo que ya tienes y te decimos qué mejorar primero."
+      ],
+      [
+        "¿Necesito saber de inteligencia artificial?",
+        "No. Te explicamos cada paso con palabras simples. Lo importante es que recibas más consultas y pierdas menos tiempo, no el nombre de la herramienta."
+      ],
+      [
+        "¿Cuánto cuesta y cuánto demora?",
+        "Cada proyecto se cotiza según lo que necesita. Antes de empezar te enviamos por escrito el alcance, el plazo y el precio total, con el comprobante que corresponda."
+      ],
+      [
+        "¿Quién responde por WhatsApp?",
+        "Tu equipo mantiene el control. Podemos preparar mensajes y respuestas modelo sin instalar un bot."
+      ],
+      [
+        "¿Trabajan con clientes de fuera de Lima o del extranjero?",
+        "Sí. Trabajamos a distancia, en español o en inglés, con clientes de Perú y de otros países. Las reuniones son por videollamada o por WhatsApp."
+      ],
+      [
+        "¿Qué pasa con mis datos?",
+        "No necesitamos contraseñas ni datos privados de tus clientes para empezar. Si un proyecto los requiere, lo acordamos por escrito antes."
+      ]
+    ],
+    "contact": {
+      "title": "Cuéntanos qué necesitas",
+      "body": "Escríbenos por WhatsApp o por correo. Atendemos a negocios, equipos y personas. Si no sabes por dónde empezar, dinos qué quieres lograr y lo vemos juntos."
+    },
+    "dentalTitle": "Web y consultas por WhatsApp para clínicas dentales en Lima | Lima Systems",
+    "dental": {
+      "quote": "A cotizar",
+      "terms": "Cada propuesta se cotiza según tu caso. Antes de contratar recibes por escrito el alcance, el plazo, el precio total con los impuestos que correspondan y cualquier costo de terceros o renovación.",
+      "supportBody": "Una vez al mes revisamos enlaces, horarios y el recorrido de WhatsApp, y hacemos hasta dos cambios pequeños. No incluye páginas nuevas. Se cotiza según tu caso.",
+      "costAnswer": "Cada propuesta se cotiza según tu caso. Antes de contratar te damos por escrito el alcance, el plazo, el total con impuestos aplicables y cualquier costo de terceros o renovación.",
+      "resource": "Recurso para clínicas dentales",
+      "backHome": "Ver todos los servicios de Lima Systems"
+    },
+    "privacy": [
+      "Esta página no guarda ni envía lo que eliges. Al copiar un mensaje, el texto pasa al portapapeles de tu dispositivo.",
+      "Al abrir WhatsApp, compartes el texto del enlace con ese servicio. Revisa el mensaje antes de continuar."
+    ]
+  },
+  "messages": {
+    "general": "Hola, quiero conversar con Lima Systems sobre mi negocio.",
+    "quote": "Hola, quisiera solicitar una cotización. Les cuento qué necesito: ",
+    "diagnostic": "Hola, me interesa un diagnóstico de mi web y WhatsApp.",
+    "visibility": "Hola, quisiera revisar cómo encuentran mi negocio en Google y en búsquedas con IA.",
+    "improve": "Hola, necesito mejorar mi perfil de Google y mis consultas por WhatsApp.",
+    "web": "Hola, quisiera cotizar una página web para mi negocio.",
+    "system": "Hola, quiero organizar las consultas de mi web y hacerles seguimiento.",
+    "training": "Hola, quisiera información sobre un taller de IA para mi equipo.",
+    "automation": "Hola, quiero simplificar una tarea repetitiva en mi negocio.",
+    "support": "Hola, quisiera consultar por soporte mensual.",
+    "custom": "Hola, quiero evaluar una herramienta a medida.",
+    "free": "Hola, quiero una revisión gratuita de mi negocio. Les comparto mi enlace y el servicio que quiero mejorar.",
+    "english": "Hola, quisiera atender a mis clientes en inglés.",
+    "partner": "Hola, quisiera conversar sobre una colaboración técnica.",
+    "booking": "Hola, quisiera coordinar una llamada el {date} a las {time} (hora de Lima). ¿Me confirman si es posible?",
+    "freeDental": "Hola, quisiera una revisión gratuita del recorrido para pedir cita en mi clínica dental.",
+    "auditDental": "Hola, me interesa el diagnóstico digital para mi clínica dental.",
+    "launchDental": "Hola, quisiera mejorar la web y las consultas de mi clínica dental.",
+    "globalDental": "Hola, quisiera una propuesta bilingüe para mi clínica dental.",
+    "quoteDental": "Hola, ya sé qué necesito corregir en la web o en las consultas de mi clínica dental y quisiera una cotización directa.",
+    "supportDental": "Hola, quisiera consultar por el soporte mensual para la web de mi clínica dental."
+  },
+  "demo": {
+    "title": "Prueba con un ejemplo",
+    "before": "Antes",
+    "after": "Después",
+    "vague": "Hola, ¿precio?",
+    "confirm": "¿Me podrían confirmar el precio y la disponibilidad?",
+    "copy": "Copiar",
+    "copied": "Texto copiado",
+    "fallback": "Selecciona el texto y cópialo manualmente.",
+    "edit": "Editar texto",
+    "reset": "Empezar de nuevo",
+    "generate": "Preparar mensaje",
+    "sector": "Rubro",
+    "note": "Demostración con datos ficticios. No envía mensajes ni guarda tus respuestas.",
+    "contact": "Consultar sobre esta mejora"
+  },
+  "search": {
+    "title": "¿Qué preguntaría un cliente?",
+    "district": "Distrito",
+    "service": "Servicio",
+    "business": "Nombre del negocio (opcional)",
+    "generate": "Preparar pregunta",
+    "open": "¿Quién ofrece {what} en {where}? ¿Puedo consultar por WhatsApp?",
+    "named": "¿Qué información hay sobre {name} en {where}? Me interesa este servicio: {what}.",
+    "note": "Es una pregunta de ejemplo para probar en un buscador. Aquí no se muestran resultados reales."
+  },
+  "industries": {
+    "tourism": {
+      "name": "Turismo",
+      "district": "Lima",
+      "service": "recorridos con guía en inglés",
+      "intro": "Hola, quisiera cotizar un recorrido guiado.",
+      "fields": [
+        "date",
+        "people",
+        "language"
+      ]
+    },
+    "transport": {
+      "query": "¿Quién ofrece {what} a {where}? ¿Puedo cotizar por WhatsApp?",
+      "name": "Traslados de aeropuerto",
+      "district": "San Isidro",
+      "service": "traslados desde el aeropuerto",
+      "intro": "Hola, quisiera cotizar un traslado desde el aeropuerto Jorge Chávez.",
+      "fields": [
+        "date",
+        "time",
+        "flight",
+        "people",
+        "destination",
+        "note"
+      ]
+    },
+    "dental": {
+      "name": "Odontología",
+      "district": "Miraflores",
+      "service": "implantes dentales con citas por WhatsApp",
+      "intro": "Hola, quisiera consultar por una cita dental.",
+      "fields": [
+        "date",
+        "time",
+        "area"
+      ]
+    },
+    "beauty": {
+      "name": "Belleza y estética",
+      "district": "San Borja",
+      "service": "peinados para eventos",
+      "intro": "Hola, quisiera reservar una sesión de peinado.",
+      "fields": [
+        "date",
+        "time",
+        "people"
+      ]
+    },
+    "food": {
+      "name": "Restaurantes",
+      "district": "Barranco",
+      "service": "reservas para grupos",
+      "intro": "Hola, quisiera separar una mesa.",
+      "fields": [
+        "date",
+        "time",
+        "people"
+      ]
+    },
+    "professional": {
+      "name": "Servicios profesionales",
+      "district": "San Isidro",
+      "service": "asesoría para empresas",
+      "intro": "Hola, quisiera coordinar una reunión de asesoría.",
+      "fields": [
+        "date",
+        "mode",
+        "language"
+      ]
+    },
+    "fitness": {
+      "name": "Gimnasios",
+      "district": "Surco",
+      "service": "clases para principiantes",
+      "intro": "Hola, quisiera probar una clase para principiantes.",
+      "fields": [
+        "date",
+        "time"
+      ]
+    }
+  },
+  "fields": {
+    "date": {
+      "label": "Fecha",
+      "sample": "18 de enero"
+    },
+    "time": {
+      "label": "Hora",
+      "sample": "10 a. m."
+    },
+    "flight": {
+      "label": "Vuelo de ejemplo",
+      "sample": "DEMO 123"
+    },
+    "people": {
+      "label": "Personas",
+      "sample": "2"
+    },
+    "destination": {
+      "label": "Destino",
+      "sample": "San Isidro"
+    },
+    "note": {
+      "label": "Comentarios (opcional)",
+      "sample": "Dos maletas"
+    },
+    "language": {
+      "label": "Idioma",
+      "sample": "Inglés"
+    },
+    "area": {
+      "label": "Sede",
+      "sample": "Miraflores"
+    },
+    "mode": {
+      "label": "Modalidad",
+      "sample": "Videollamada"
+    }
+  },
+  "survey": {
+    "title": "¿Qué podrías mejorar con inteligencia artificial?",
+    "yes": "Sí",
+    "no": "No",
+    "skip": "No aplica",
+    "rule": "Cada sí genera una sugerencia. Las demás respuestas no suman puntos ni generan recomendaciones.",
+    "results": "Ver sugerencias",
+    "none": "No identificamos una prioridad con estas respuestas.",
+    "review": "Revisar resumen",
+    "approve": "He revisado el resumen y quiero abrirlo en WhatsApp.",
+    "next": "Continuar",
+    "back": "Atrás",
+    "incomplete": "Responde las preguntas pendientes."
+  },
+  "questions": {
+    "find": {
+      "q": "¿Te preguntan por servicios que ya no ofreces?",
+      "topic": "Información en internet",
+      "reason": "Puede haber datos antiguos.",
+      "action": "Compara tu web con Google Maps y corrige las diferencias."
+    },
+    "inquiry": {
+      "q": "¿Tienes que pedir los mismos datos en cada conversación?",
+      "topic": "Consultas",
+      "reason": "El primer mensaje puede llegar sin contexto.",
+      "action": "Ofrece un mensaje editable con los datos mínimos."
+    },
+    "admin": {
+      "q": "¿Redactas a diario respuestas muy parecidas?",
+      "topic": "Respuestas frecuentes",
+      "reason": "Hay texto que puedes reutilizar.",
+      "action": "Prepara borradores con IA usando ejemplos ficticios y revísalos antes de enviarlos."
+    },
+    "quote": {
+      "q": "¿Demoras en cotizar porque falta información?",
+      "topic": "Cotizaciones",
+      "reason": "Una solicitud incompleta exige más mensajes.",
+      "action": "Pide el servicio, la cantidad y la fecha antes de preparar el precio."
+    },
+    "booking": {
+      "q": "¿Se te cruzan las reservas?",
+      "topic": "Reservas",
+      "reason": "Puede haber más de una agenda.",
+      "action": "Centraliza las reservas en un calendario y confirma cada horario."
+    },
+    "sheets": {
+      "q": "¿Copias pedidos a mano a una hoja de cálculo?",
+      "topic": "Registro de pedidos",
+      "reason": "Repites el ingreso de datos.",
+      "action": "Prueba un formulario conectado a tu hoja con pedidos ficticios."
+    },
+    "team": {
+      "q": "¿Tu equipo duda sobre qué datos puede usar con IA?",
+      "topic": "Capacitación",
+      "reason": "Faltan criterios compartidos.",
+      "action": "Acuerden qué información excluir y quién revisa cada respuesta."
+    },
+    "follow": {
+      "q": "¿Quedan cotizaciones sin seguimiento?",
+      "topic": "Seguimiento",
+      "reason": "Puede faltar un responsable.",
+      "action": "Asigna a cada cotización una persona y una fecha de seguimiento."
+    }
+  },
+  "v5Simple": {
+    "metaTitle": "Lima Systems | Web, WhatsApp e IA práctica para negocios en Lima, Perú",
+    "metaDescription": "Ayudamos a negocios pequeños, empresas y profesionales en Lima a tener una web clara, ordenar WhatsApp, automatizar tareas y usar IA sin enredos técnicos.",
+    "nav": {
+      "services": "Servicios",
+      "work": "Proyectos",
+      "about": "Nosotros",
+      "tools": "Diagnóstico",
+      "contact": "Contacto",
+      "whatsapp": "WhatsApp",
+      "backHome": "Volver al inicio"
+    },
+    "hero": {
+      "eyebrow": "Miraflores, Lima · Negocios en Perú y el exterior",
+      "title": "Web, WhatsApp e IA práctica para hacer crecer tu negocio.",
+      "subtitle": "Ayudamos a negocios pequeños, empresas en crecimiento y profesionales en Lima a verse bien en Google, atender mejor por WhatsApp y ahorrar horas cada semana, en español claro y sin enredos técnicos.",
+      "primaryCta": "Escribir por WhatsApp",
+      "secondaryCta": "Ver qué hacemos",
+      "reassurance": "Cotización por escrito antes de empezar · Trato directo en Lima · Español e inglés",
+      "photoAlt": "Espacio luminoso frente a la costa de Miraflores, Lima"
+    },
+    "fourWays": {
+      "eyebrow": "En qué te ayudamos",
+      "title": "Cuatro formas simples de mejorar tu negocio",
+      "moreCta": "Ver todos los servicios en detalle",
+      "cards": [
+        {
+          "num": "01",
+          "title": "Sitio web y Google",
+          "body": "Una página rápida, fácil de leer en celular y pensada para que tus clientes te encuentren y escriban sin dudas."
+        },
+        {
+          "num": "02",
+          "title": "WhatsApp y automatización",
+          "body": "Ordenamos tus consultas por WhatsApp y reducimos tareas manuales repetitivas sin perder el trato humano."
+        },
+        {
+          "num": "03",
+          "title": "IA práctica y capacitación",
+          "body": "Sesiones paso a paso para ti o tu equipo, y asistentes útiles configurados sobre tu propia información."
+        },
+        {
+          "num": "04",
+          "title": "Software y soporte técnico",
+          "body": "Herramientas simples a medida cuando Excel ya no alcanza, reportes claros y acompañamiento confiable."
+        }
+      ]
+    },
+    "proof": {
+      "eyebrow": "Trabajo real",
+      "title": "Proyectos reales que puedes revisar",
+      "moreCta": "Ver todos los proyectos y la demostración"
+    },
+    "founder": {
+      "eyebrow": "Trato directo en Lima",
+      "title": "Hablas directo con quien construye tu solución.",
+      "body": "Lima Systems está en Miraflores y es liderado por Andrew Rafaniello. No necesitas saber de programación ni de inteligencia artificial: te explicamos cada opción en palabras simples y te damos una cotización clara antes de empezar.",
+      "caption": "Andrew Rafaniello · Miraflores, Lima",
+      "aboutCta": "Cómo trabajamos y preguntas frecuentes",
+      "toolCta": "¿No sabes por dónde empezar? Diagnóstico rápido"
+    },
+    "closing": {
+      "eyebrow": "Conversemos sin compromiso",
+      "title": "Cuéntanos qué necesita tu negocio.",
+      "body": "Escríbenos por WhatsApp en dos líneas. Te respondemos directamente desde Lima con una orientación clara."
+    },
+    "subpages": {
+      "servicesTitle": "Todos nuestros servicios",
+      "servicesSubtitle": "Capacidades prácticas organizadas con claridad. Empieza solo con lo que tu negocio necesita hoy.",
+      "workTitle": "Proyectos y demostración",
+      "workSubtitle": "Dos sitios publicados, una herramienta interna privada y una demostración ficticia, separados con transparencia.",
+      "aboutTitle": "Sobre Lima Systems y cómo trabajamos",
+      "aboutSubtitle": "Proceso paso a paso, cotización transparente y respuestas directas antes de empezar.",
+      "toolsTitle": "Diagnóstico rápido",
+      "toolsSubtitle": "Elige tu objetivo y tu perfil para ver un primer paso sugerido y preparar un mensaje para WhatsApp."
+    },
+    "footer": {
+      "location": "Miraflores, Lima, Perú",
+      "callLabel": "Teléfono / WhatsApp",
+      "emailLabel": "Correo",
+      "locationLabel": "Ubicación"
+    }
   }
 }
