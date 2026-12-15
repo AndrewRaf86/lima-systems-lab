@@ -21,7 +21,7 @@ export function page({c,code,title,description,route,alternate,body,scripts=[],h
  <title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="${robots}">
  <link rel="canonical" href="${url}">${alternates}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:locale" content="${code==='es'?'es_PE':'en_US'}"><meta property="og:image" content="${site.origin}/assets/shop.webp">
- ${head}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css">${scripts.map(s=>`<script type="module" src="${s}"></script>`).join('')}</head>
+ ${head}<link rel="icon" href="/mark.svg"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">${scripts.map(s=>`<script type="module" src="${s}"></script>`).join('')}</head>
  <body id="top"><a href="#main" class="skip">${c.nav.skip}</a>
  ${body.before||''}<header>${logo}
  <div class="lang" role="group" aria-label="${c.nav.language}">${Object.keys(site.paths).map(l=>`<a lang="${l}" ${code===l?'aria-current="page"':''} href="${alternate(l)}">${l.toUpperCase()}</a>`).join('')}</div>
@@ -29,5 +29,5 @@ export function page({c,code,title,description,route,alternate,body,scripts=[],h
  <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="${c.nav.menu}">☰</button>
  <nav id="menu">${links(menu)}</nav></header>
  <main id="main">${body.main}</main>
- <footer>${logo}${links([[home+'#services',n.services],[home+'#work',n.work],[home+'#pricing',n.pricing],['#top',n.top]])}${extraFooter}${site.complaintsUrl?`<a href="${site.complaintsUrl}">${c.nav.complaints}</a>`:''}<details><summary>${c.nav.privacy}</summary>${paragraphs(c.privacy)}</details></footer></body></html>`
+ <footer>${logo}${links([[home+'#services',n.services],[home+'#work',n.work],[home+'#pricing',n.pricing],['#top',n.top]])}${extraFooter}${site.complaintsUrl?`<a href="${site.complaintsUrl}">${c.nav.complaints}</a>`:''}<details><summary>${c.nav.privacy}</summary>${paragraphs((c.inteligente.privacy||c.privacy))}</details></footer></body></html>`
 }
