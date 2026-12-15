@@ -2,7 +2,7 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
-const base='http://127.0.0.1:8175'
+const base=process.env.BASE||'http://127.0.0.1:8175'
 async function test(browser,lang,width){
  const {site,emailLink}=await import('../src/config/site.mjs')
  const c=JSON.parse(readFileSync('content/'+lang+'.json')), i=c.inteligente, a=i.assess
@@ -28,9 +28,9 @@ async function test(browser,lang,width){
  assert.equal(await p.locator('[href^="tel:"]').first().getAttribute('href'),'tel:+51964312984')
  assert.equal(await p.locator('.step').count(),6)
  assert.equal(await p.locator('.industries li').count(),10)
- assert.equal(await p.locator('#work article').count(),6)
+ assert.equal(await p.locator('#work article').count(),4)
  const body=await p.locator('body').innerText()
- assert(!/aeropuerto|airport|traslado|transfer|taxi|S\/\s?\d|mission|jess[i]ca/i.test(body),'inherited text or price')
+ assert(!/aeropuerto|airport|traslado|transfer|taxi|S\/\s?\d|mission[\s_-]*stack|jess[i]ca|jarvis|\bpulse\b|experiment/i.test(body),'inherited text, removed project or price')
  for(const href of await p.locator('a[href*="wa.me"]').evaluateAll(a=>a.map(x=>x.href))){
   assert(href.startsWith('https://wa.me/51964312984?text='))
   const text=new URL(href).searchParams.get('text')
@@ -51,7 +51,7 @@ async function test(browser,lang,width){
  for(const [goal,g] of Object.entries(a.goals)) for(const [aud,u] of Object.entries(a.audiences)){
   await form.locator('[name=goal]').selectOption(goal)
   await form.locator('[name=audience]').selectOption(aud)
-  assert.equal(await form.locator('.result h3').textContent(),g.title)
+  assert.equal(await form.locator('.result h2').textContent(),g.title)
   assert.equal(await form.locator('.result ol li').count(),3)
   assert.equal(await form.locator('.result .fine').textContent(),u.note)
   const text=new URL(await form.locator('[data-send]').getAttribute('href')).searchParams.get('text')
