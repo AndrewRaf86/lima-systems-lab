@@ -90,10 +90,20 @@ test('eight transparent rules, all combinations and no stale approval',()=>{
     }
   }
 })
+// Unfinished-work markers. TODO/FIXME/TBD/XXX are matched in capitals only, so the Spanish word "todo" is not flagged.
+// Lowercase still counts when it is written as a comment marker ("// todo", "# todo") or a bracketed note ("[pending]").
+const unfinishedCaps=/\b(?:TODO|FIXME|TBD|XXX)\b/
+const unfinishedLower=/(?:\/\/|\/\*|#)\s*(?:todo|fixme|tbd)\b|\[(?:todo|tbd|fixme|insert[^\]]*|pending)\]/i
+const hasUnfinished=text=>unfinishedCaps.test(text)||unfinishedLower.test(text)
+test('unfinished-marker detector flags real placeholders but not the Spanish word todo',()=>{
+  for(const t of ['TODO','// todo: pricing','# TODO','FIXME later','TBD','[pending]','[insert price]','/* todo */','XXX','Precio: TBD','texto TODO aquí']) assert.ok(hasUnfinished(t),t)
+  for(const t of ['todo lo que incluye cada una','Todo el equipo','Con todo gusto','para todos','todo: sí','Empieza solo con lo que necesitas hoy.','todos nuestros servicios']) assert.ok(!hasUnfinished(t),t)
+})
 test('shared public source excludes obsolete branding, old numbers and placeholders',async()=>{
   for(const path of ['content/es.json','content/en.json','src/demos.mjs','src/config/site.mjs']){
     const s=await readFile(new URL('../'+path,import.meta.url),'utf8')
-    assert.doesNotMatch(s,/mission[\s_-]*stack|jess[i]ca|34[7]\D*520\D*6792|limasystems\.n[e]t|lorem ipsum|\bTODO\b|placeholder/i)
+    assert.doesNotMatch(s,/mission[\s_-]*stack|jess[i]ca|34[7]\D*520\D*6792|limasystems\.n[e]t|lorem ipsum|placeholder/i)
+    assert.ok(!hasUnfinished(s),path+' contains an unfinished-work marker')
     if(!path.endsWith('site.mjs')) assert.doesNotMatch(s,/@gmail|51964312984/)
   }
 })
