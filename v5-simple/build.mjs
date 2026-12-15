@@ -30,13 +30,17 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 mkdirSync(join(out, 'src/config'), { recursive: true });
 mkdirSync(join(out, 'content'), { recursive: true });
 
-// Assets & scripts (reuse existing repo photos + editorial Miraflores visual + shared demos/assess)
+// Assets & scripts (reuse existing repo photos + editorial Miraflores/dental visuals + shared demos/assess/clinic)
 cpSync('andrew-rafaniello-web-lima.jpg', join(out, 'assets/andrew-founder.jpg'));
 cpSync('proof-dreamglade.jpg', join(out, 'assets/proof-dreamglade.jpg'));
 cpSync('v5-simple/assets/miraflores-coast.jpg', join(out, 'assets/miraflores-coast.jpg'));
+cpSync('v5-simple/assets/dental-suite.jpg', join(out, 'assets/dental-suite.jpg'));
+cpSync('v5-simple/assets/brisa-clara-lounge.jpg', join(out, 'assets/brisa-clara-lounge.jpg'));
 cpSync('v5-simple/site.css', join(out, 'site.css'));
+cpSync('v5-simple/demo.css', join(out, 'demo.css'));
 cpSync('v5-simple/nav.mjs', join(out, 'nav.mjs'));
 cpSync('inteligente/assess.mjs', join(out, 'assess.mjs'));
+cpSync('directo/clinic.mjs', join(out, 'clinic.mjs'));
 cpSync('src/demos.mjs', join(out, 'src/demos.mjs'));
 
 // Public bundle only: never leak unpublished internal offers or pricing tables into built dist/
@@ -46,6 +50,7 @@ const pickPublic = (code) => {
     lang: c.lang,
     nav: c.nav,
     demo: { fallback: c.demo.fallback },
+    dental: { template: c.dental.template, copied: c.dental.copied },
     inteligente: { assess: c.inteligente.assess },
   };
 };
@@ -87,6 +92,7 @@ const routeMap = {
     work: '/proyectos/',
     about: '/nosotros/',
     tools: '/herramientas/',
+    dental: '/dental/',
   },
   en: {
     home: '/en/',
@@ -94,6 +100,7 @@ const routeMap = {
     work: '/en/work/',
     about: '/en/about/',
     tools: '/en/tools/',
+    dental: '/en/dental/',
   },
 };
 
@@ -103,11 +110,13 @@ const allIndexable = [
   routeMap.es.work,
   routeMap.es.about,
   routeMap.es.tools,
+  routeMap.es.dental,
   routeMap.en.home,
   routeMap.en.services,
   routeMap.en.work,
   routeMap.en.about,
   routeMap.en.tools,
+  routeMap.en.dental,
 ];
 
 if (publish) {
@@ -524,6 +533,8 @@ for (const code of ['es', 'en']) {
             </div>
             <div class="vs-archive-right">
               <p>${esc(w.demo.body)}</p>
+              <a class="vs-link-light" href="${esc(r.dental)}demo/">${esc(w.demo.visit)} ${arrowRight}</a>
+              <a class="vs-link-light" href="${esc(r.dental)}">${esc(w.demo.resource)} ${arrowRight}</a>
             </div>
           </article>
         </div>
@@ -672,4 +683,5 @@ for (const code of ['es', 'en']) {
   );
 }
 
-console.log(`Built Lima Systems v5-simple into ${out}/`);
+await import('./dental.mjs');
+console.log(`Built Lima Systems v5-simple (+ redesigned dental pages) into ${out}/`);

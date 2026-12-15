@@ -21,11 +21,15 @@ const pages = [
   'proyectos/index.html',
   'nosotros/index.html',
   'herramientas/index.html',
+  'dental/index.html',
+  'dental/demo/index.html',
   'en/index.html',
   'en/services/index.html',
   'en/work/index.html',
   'en/about/index.html',
   'en/tools/index.html',
+  'en/dental/index.html',
+  'en/dental/demo/index.html',
 ];
 
 before(() => {
@@ -35,7 +39,7 @@ before(() => {
   });
 });
 
-test('v5-simple builds all 10 bilingual routes with noindex, single h1, and valid metadata', () => {
+test('v5-simple builds all 14 bilingual routes with noindex, single h1, and valid metadata', () => {
   const titles = new Set();
   for (const f of pages) {
     const html = read(f);
@@ -83,5 +87,17 @@ test('v5-simple portfolio page shows only the four approved projects', () => {
     for (const name of ['Dreamglade', 'Atlas Private Journeys', 'Master Lifting &amp; Rigging', 'Brisa Clara Dental']) {
       assert.ok(html.includes(name), `${f} missing ${name}`);
     }
+  }
+});
+
+test('v5-simple Brisa Clara Dental demo remains strictly fictional, contactless, and rating-free', () => {
+  for (const f of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
+    const html = read(f);
+    assert.doesNotMatch(html, /wa\.me|tel:|mailto:|aggregateRating|ratingValue|application\/ld\+json/);
+    assert.ok(html.includes('class="notice"'), f);
+    const external = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((u) => /^https?:/.test(u));
+    assert.deepEqual(external, [], f);
   }
 });
