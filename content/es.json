@@ -804,7 +804,7 @@
       },
       "rigging": {
         "name": "Master Lifting & Rigging",
-        "body": "Herramienta interna de Master Lifting & Rigging, una empresa de rigging de Nueva York. El equipo revisa desde el celular oportunidades de obra de Nueva York y Nueva Jersey y marca cada una como interesa, no interesa o para más tarde. Es privada: se entra con usuario y clave."
+        "body": "Herramienta interna para Master Lifting & Rigging. El equipo revisa desde el celular oportunidades de obra y marca cada una como interesa, no interesa o para más tarde. Es privada: se entra con usuario y clave."
       },
       "demo": {
         "name": "Brisa Clara Dental",
@@ -1140,8 +1140,8 @@
       "primaryCta": "Escribir por WhatsApp",
       "secondaryCta": "Ver qué hacemos",
       "reassurance": "Cotización por escrito antes de empezar · Trato directo en Lima · Español e inglés",
-      "photoAlt": "Escritorio luminoso con un ventanal y vista al mar. Imagen ilustrativa.",
-      "photoCaption": "Imagen ilustrativa"
+      "photoAlt": "Escritorio luminoso con un ventanal y vista al mar. Imagen generada con IA.",
+      "photoCaption": "Imagen generada con IA"
     },
     "fourWays": {
       "eyebrow": "En qué te ayudamos",
@@ -1190,7 +1190,7 @@
     },
     "subpages": {
       "servicesTitle": "Todos nuestros servicios",
-      "servicesSubtitle": "Cuatro áreas de trabajo y lo que incluye cada una. Empieza solo con lo que necesitas hoy.",
+      "servicesSubtitle": "Cuatro áreas de trabajo y todo lo que incluye cada una. Empieza solo con lo que necesitas hoy.",
       "workTitle": "Proyectos y demostración",
       "workSubtitle": "Dos sitios publicados, una herramienta interna privada y una demostración ficticia, cada uno marcado como tal.",
       "aboutTitle": "Sobre Lima Systems y cómo trabajamos",

@@ -804,7 +804,7 @@
       },
       "rigging": {
         "name": "Master Lifting & Rigging",
-        "body": "Internal tool for Master Lifting & Rigging, a rigging company in New York. The team reviews construction opportunities in New York and New Jersey from a phone and marks each one as interested, not interested or later. It is private: access is by sign-in."
+        "body": "Internal tool for Master Lifting & Rigging. The team reviews construction opportunities from a phone and marks each one as interested, not interested or later. It is private: access is by sign-in."
       },
       "demo": {
         "name": "Brisa Clara Dental",
@@ -1140,8 +1140,8 @@
       "primaryCta": "Message on WhatsApp",
       "secondaryCta": "See what we do",
       "reassurance": "Written quote before starting · Direct contact in Lima · English & Spanish",
-      "photoAlt": "Bright desk by a large window overlooking the sea. Illustrative image.",
-      "photoCaption": "Illustrative image"
+      "photoAlt": "Bright desk by a large window overlooking the sea. AI-generated image.",
+      "photoCaption": "AI-generated image"
     },
     "fourWays": {
       "eyebrow": "How we help",

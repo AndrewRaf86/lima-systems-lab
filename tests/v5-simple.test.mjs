@@ -147,7 +147,7 @@ test('v5-simple labels the AI-generated photographs and keeps the fictional clin
     assert.match(read(f), /<meta name="robots" content="noindex, nofollow">/);
     assert.match(read(f), /bc-photo-note/);
   }
-  for (const f of ['index.html', 'en/index.html']) assert.match(read(f), /<figcaption>(Imagen ilustrativa|Illustrative image)<\/figcaption>/);
+  for (const f of ['index.html', 'en/index.html']) assert.match(read(f), /<figcaption>(Imagen generada con IA|AI-generated image)<\/figcaption>/);
 });
 
 test('v5-simple publish build: sitemap lists the 12 public pages and the demo stays noindex', () => {
@@ -162,5 +162,63 @@ test('v5-simple publish build: sitemap lists the 12 public pages and the demo st
   assert.match(readFileSync(join(pub, 'index.html'), 'utf8'), /content="index, follow, max-image-preview:large"/);
   for (const d of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
     assert.match(readFileSync(join(pub, d), 'utf8'), /content="noindex, nofollow"/);
+  }
+});
+
+test('migration safety: a publish build of v5-simple keeps every URL, canonical, hreflang and robots rule of the current site', () => {
+  const run = (script, dir) =>
+    execFileSync('node', [script], { env: { ...process.env, LIMA_OUT: dir, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
+  const prod = mkdtempSync(join(tmpdir(), 'lima-cur-'));
+  const next = mkdtempSync(join(tmpdir(), 'lima-v5mig-'));
+  run('inteligente/build.mjs', prod);
+  run('v5-simple/build.mjs', next);
+  const tag = (html, re) => (html.match(re) || [])[1];
+  const routes = walk(prod).filter((p) => p.endsWith('index.html')).map((p) => p.slice(prod.length));
+  assert.ok(routes.length >= 6);
+  for (const r of routes) {
+    const a = readFileSync(join(prod, r), 'utf8');
+    const b = readFileSync(join(next, r), 'utf8'); // throws if the URL disappears
+    for (const re of [/rel="canonical" href="([^"]*)"/, /name="robots" content="([^"]*)"/, /<html lang="([^"]*)"/]) {
+      assert.equal(tag(b, re), tag(a, re), `${r} ${re}`);
+    }
+    const hl = (h) => [...h.matchAll(/hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => m[1] + m[2]).sort();
+    assert.deepEqual(hl(b), hl(a), `${r} hreflang`);
+    assert.match(b, /property="og:title"/, r);
+  }
+  const locs = (d) => [...readFileSync(join(d, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const kept = new Set(locs(next));
+  for (const u of locs(prod)) assert.ok(kept.has(u), `sitemap lost ${u}`);
+  assert.equal(readFileSync(join(next, 'robots.txt'), 'utf8'), readFileSync(join(prod, 'robots.txt'), 'utf8'));
+  assert.ok(walk(next).some((p) => p.endsWith('/mark.svg') && !p.includes('/assets/')), 'root favicon URL /mark.svg must keep working');
+  // pages that link out to the home page must still be able to reach the existing redirects' targets
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  for (const { destination } of vercel.redirects) {
+    const path = destination.split('#')[0];
+    walk(next).some((p) => p.endsWith(join(path, 'index.html'))) || assert.fail(`redirect target missing: ${destination}`);
+  }
+});
+
+test('existing /auditoria and /en/audit redirects still land on a real #services anchor', () => {
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  for (const { destination } of vercel.redirects) {
+    const [path, hash] = destination.split('#');
+    const html = read((path === '/' ? '' : path.slice(1)) + 'index.html');
+    assert.ok(new RegExp(` id="${hash}"`).test(html), `${destination} has no #${hash} on the page`);
+  }
+});
+
+test('portfolio is exactly the four approved projects, with no retired projects or unverifiable locations', () => {
+  for (const f of ['proyectos/index.html', 'en/work/index.html']) {
+    const html = read(f);
+    const names = [...html.matchAll(/<h[23][^>]*>([^<]+)<\/h[23]>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    for (const n of ['Dreamglade', 'Atlas Private Journeys', 'Master Lifting & Rigging', 'Brisa Clara Dental']) {
+      assert.ok(names.includes(n), `${f} is missing ${n}`);
+    }
+    assert.equal(names.filter((n) => /dreamglade|atlas|master lifting|brisa clara/i.test(n)).length, 4, f);
+    assert.doesNotMatch(html, /jarvis|industry pulse|pulse|mission[\s_-]*stack/i, f);
+  }
+  // Master Lifting is private and its location is not independently verifiable: no geography anywhere in the public build.
+  for (const p of walk(out).filter(isText)) {
+    assert.doesNotMatch(readFileSync(p, 'utf8'), /new york|nueva york|new jersey|nueva jersey/i, p);
   }
 });
