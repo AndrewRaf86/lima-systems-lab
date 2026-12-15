@@ -1,6 +1,8 @@
 # Version 05 refinement (branch `v5-editorial-simple-refined`)
 
-Based on Antigravity's `v5-editorial-simple` at `bacfd21`. That branch is untouched. Nothing here is wired into `npm run build`, `vercel.json` or production.
+Based on Antigravity's `v5-editorial-simple` at `bacfd21`. That branch is untouched.
+
+**Status (2026-12-15): approved by Andrew and made the production site.** `scripts/build-site.mjs` now builds `v5-simple/` (indexable, `LIMA_PUBLISH=1`). The previous site, Lima Inteligente, is still in `inteligente/`. Rollback tags: `rollback-before-v5-2026-12-15` (the Lima Inteligente production commit `bc3bee5`), `rollback-before-inteligente-2026-12-14`, `rollback-before-cleanup-2026-12`. The migration steps below are kept as the record of what was done and how to undo it.
 
 ## What changed
 - Services page now follows the four public categories (Websites and Google, WhatsApp and automation, Practical AI and training, Custom software and support). All 13 capabilities are kept, the digital audit has its own call to action, and the industries list from Lima Inteligente is back.
@@ -25,7 +27,7 @@ Dry run: a publish build of V5 was compared with the current production build. E
 
 **Before**
 1. Andrew approves, and decides the items in `docs/V5-ASSET-AUDIT.md` (hero image, portrait, Dreamglade screenshot).
-2. Tag production: `git tag rollback-before-v5-<date> bc3bee5` and `git push origin rollback-before-v5-<date>`. Production deployment to restore: `dpl_A1QAyWxSRj27vrtZhyqtVHpmJaVg`.
+2. Tag production: `git tag rollback-before-v5-2026-12-15 bc3bee5` and `git push origin rollback-before-v5-2026-12-15` (done). Production deployment to restore: `dpl_A1QAyWxSRj27vrtZhyqtVHpmJaVg`.
 
 **Change (one small PR from this branch, after approval)**
 3. `scripts/build-site.mjs`: replace `await import('../inteligente/build.mjs')` with `await import('../v5-simple/build.mjs')`, and update the two comments and the final log line. `LIMA_PUBLISH=1` is already set there. Keep `inteligente/` in the repo for rollback.
@@ -44,7 +46,7 @@ Dry run: a publish build of V5 was compared with the current production build. E
 **Rollback** (any of these, fastest first)
 - Vercel dashboard, Deployments, open `dpl_A1QAyWxSRj27vrtZhyqtVHpmJaVg`, "Promote to Production" (instant; no code change).
 - `git revert -m 1 <merge-commit>` on `main` and push; Vercel redeploys the old build.
-- Check out tag `rollback-before-v5-<date>` (or `rollback-before-cleanup-2026-12`) and redeploy it.
+- Check out tag `rollback-before-v5-2026-12-15` (or `rollback-before-cleanup-2026-12`) and redeploy it.
 After a rollback, re-check `/`, `/en/`, `/dental/`, `/sitemap.xml` and `/robots.txt`.
 
 URLs kept: `/`, `/en/`, `/dental/`, `/en/dental/`, `/dental/demo/`, `/en/dental/demo/`. New: `/servicios/`, `/proyectos/`, `/nosotros/`, `/herramientas/`, `/en/services/`, `/en/work/`, `/en/about/`, `/en/tools/`.

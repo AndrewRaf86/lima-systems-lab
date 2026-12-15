@@ -25,4 +25,4 @@ node --test tests/*.test.mjs        # unit tests, no browser
 node inteligente/check.cjs          # browser checks, needs Playwright and axe-core, server on 8175
 ```
 
-`npm run build` writes Lima Inteligente to `dist/` and clears that folder first.
+`npm run build` writes Version 05 (Editorial Simple, `v5-simple/`) to `dist/` and clears that folder first. The previous site, Lima Inteligente, stays in `inteligente/` for rollback.
