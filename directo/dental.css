@@ -1,0 +1,43 @@
+header img{width:32px;height:32px;border-radius:0}
+.hero img{object-position:center 60%}
+h1{text-wrap:balance}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:44px 0}
+article{display:flex;flex-direction:column;align-items:flex-start;border-color:var(--blue)}
+article b{font-size:29px;color:var(--blue)}
+article small{font-size:16px}
+li+li{margin-top:16px}
+.clinic{--blue:#185653;--ink:#173b36;--bg:#faf7ee}
+.clinic h1,.clinic h2,.clinic .logo{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}
+.clinic h1{font-size:clamp(54px,6.3vw,100px);line-height:1}
+.clinic .hero img{border-radius:50% 50% 5% 5%;height:clamp(420px,41vw,725px);object-position:center 70%}
+.clinic .button,.clinic button{border-radius:40px}
+.clinic .button:hover,.clinic button:hover,.notice{background:var(--ink);color:white}
+.notice{text-align:center;padding:9px;font-size:15px}
+#request{background:#d9ebe3}
+h4{margin:20px 0 4px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+article ul,.limits{margin:0;padding-left:20px}
+article li+li,.limits li+li{margin-top:9px}
+article .who{font-weight:700;margin-bottom:0}
+article .time{margin:auto 0 22px;padding-top:18px}
+article .time b{font-size:inherit;color:inherit}
+.plans article>.button{margin-top:0}
+.lead{font-weight:650}
+.hero small{margin-top:14px;font-size:15px}
+.price{font-size:26px;color:var(--blue)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:38px 0 0}
+.steps li+li{margin-top:0}
+.steps li{border-top:1px solid var(--blue);padding-top:20px}
+.steps b{display:block;color:var(--blue);font-size:15px}
+.steps h3{font-size:24px;margin:6px 0 10px}
+.steps p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.cards article h3{font-size:25px;margin-bottom:10px}
+.cards article p{margin:0}
+.fine{flex-basis:100%;margin:0;font-size:15px}
+body{padding-bottom:0}
+@media(max-width:1180px){.cards,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:950px){.plans{grid-template-columns:1fr}}
+@media(max-width:620px){.cards,.steps{grid-template-columns:1fr}}
+@media(max-width:520px){.hero img,.clinic .hero img{height:310px}.clinic .logo{font-size:19px}.clinic h1{font-size:48px}header .logo svg{width:25px}footer{display:grid}}
+
+.clinic h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em}

@@ -1,16 +1,10 @@
 {
-  "name": "Mission Stack",
-  "short_name": "Mission Stack",
-  "description": "Connected customer systems for established home-service businesses.",
+  "name": "Lima Systems",
+  "short_name": "Lima Systems",
+  "description": "Web, auditorías, atención por WhatsApp, automatización y software a medida para negocios.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1154a1",
-  "theme_color": "#1154a1",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
+  "background_color": "#101e21",
+  "theme_color": "#101e21",
+  "icons": [{"src": "/mark.svg", "sizes": "any", "type": "image/svg+xml"}]
 }

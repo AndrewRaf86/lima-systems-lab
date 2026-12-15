@@ -5,3 +5,10 @@ dist/
 node_modules/
 data/raw_leads.csv
 data/leads_matrix.csv
+
+# Local reference material stays out of the public repository.
+/docs/evidence/
+/docs/research/
+/.session2/
+/.session3/
+/.session4/

@@ -2,5 +2,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {"source": "/auditoria", "destination": "/#services", "permanent": false},
+    {"source": "/auditoria/", "destination": "/#services", "permanent": false},
+    {"source": "/en/audit", "destination": "/en/#services", "permanent": false},
+    {"source": "/en/audit/", "destination": "/en/#services", "permanent": false},
+    {"source": "/insights/:path*", "destination": "/", "permanent": false}
+  ]
 }
