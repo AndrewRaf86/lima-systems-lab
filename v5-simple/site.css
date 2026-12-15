@@ -354,3 +354,142 @@ a.vs-way-card:hover { transform: translateY(-2px); background: var(--bone); }
 /* Assessment result heading inside tools page */
 .result h2 { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); margin: 10px 0 12px; }
 .result .fine { font-size: 15px; color: var(--ink-soft); margin: 0 0 16px; }
+
+/* Dental commercial landing page (/dental/ & /en/dental/) */
+.vs-dental-hero { padding: clamp(34px, 4.5vw, 60px) 0 clamp(56px, 6.5vw, 92px); }
+.vs-dental-hero-grid {
+  margin-top: clamp(28px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+.vs-display-dental {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.vs-dental-lead { color: var(--black); font-weight: 500; margin: 14px 0 0; max-width: 48ch; }
+.vs-dental-note { margin: 18px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 48ch; }
+.vs-dental-hero-media { margin: 0; }
+.vs-dental-hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--black);
+}
+
+.vs-dental-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 60px);
+  align-items: start;
+}
+.vs-editorial-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1.5px solid var(--black); }
+.vs-editorial-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
+}
+.vs-scope-card {
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  padding: clamp(24px, 3.5vw, 40px);
+}
+.vs-scope-ol { margin: 22px 0 0; padding-left: 22px; display: grid; gap: 12px; }
+.vs-scope-ol li { font-size: 17px; color: var(--black); }
+
+/* 3-Column Architectural Dental Plans */
+.vs-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.vs-plan-card {
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.vs-plan-card--featured {
+  background: var(--black);
+  color: var(--bone);
+}
+.vs-plan-card--featured h3,
+.vs-plan-card--featured h4,
+.vs-plan-card--featured .vs-plan-quote { color: #FFFFFF; }
+.vs-plan-card--featured .vs-plan-summary,
+.vs-plan-card--featured .vs-plan-who,
+.vs-plan-card--featured .vs-plan-time { color: #CFCAC2; }
+.vs-plan-top-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.vs-plan-time { font: 500 12px/1.2 var(--font-mono); color: var(--ink-soft); }
+.vs-plan-head h3 { margin: 12px 0 6px; font-size: 24px; }
+.vs-plan-quote { font: 400 32px/1.1 var(--font-editorial); margin: 0 0 12px; color: var(--vermilion); }
+.vs-plan-summary { margin: 0 0 10px; font-size: 16px; color: var(--ink-soft); }
+.vs-plan-who { margin: 0; font-size: 15px; color: var(--black); font-weight: 600; }
+
+.vs-plan-lists { display: grid; gap: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.vs-plan-card--featured .vs-plan-lists { border-top-color: var(--rule-dark); }
+.vs-plan-block h4 { font: 700 12px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px; }
+.vs-check-ul, .vs-minus-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.vs-check-ul li, .vs-minus-ul li { display: flex; gap: 10px; align-items: flex-start; }
+.vs-check-ul svg { flex: none; margin-top: 4px; color: var(--vermilion); }
+.vs-plan-card--featured .vs-check-ul svg { color: var(--vermilion-bright); }
+.vs-minus-ul svg { flex: none; margin-top: 4px; color: var(--ink-soft); }
+.vs-plan-block--muted { color: var(--ink-soft); }
+.vs-plan-card--featured .vs-plan-block--muted { color: #B8B2A8; }
+.vs-plan-foot { margin-top: auto; padding-top: 10px; }
+.vs-btn--full { width: 100%; }
+.vs-terms-note { margin: 28px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 70ch; }
+
+/* Dark 4-Step Dental Process */
+.vs-dental-steps {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.vs-dental-steps li {
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 22px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.vs-dental-steps p { margin: 0; font-size: 16px; color: #D2CDC5; }
+
+/* Extras, Limits & FAQ */
+.vs-dental-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vs-extra-box {
+  background: var(--white);
+  border: 1px solid var(--black);
+  padding: clamp(24px, 3.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+}
+.vs-extra-box .vs-actions { margin-top: auto; padding-top: 24px; }
+
+.vs-dental-limits-faq { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(28px, 5vw, 60px); align-items: start; }
+.vs-limits-ul { margin: 24px 0 0; padding-left: 20px; display: grid; gap: 14px; font-size: 17px; color: var(--ink-soft); }
+
+@media (max-width: 1080px) {
+  .vs-plans-grid { grid-template-columns: 1fr; }
+  .vs-dental-steps { grid-template-columns: repeat(2, 1fr); }
+  .vs-dental-hero-grid, .vs-dental-two-col, .vs-dental-extras, .vs-dental-limits-faq { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .vs-dental-steps { grid-template-columns: 1fr; }
+}
