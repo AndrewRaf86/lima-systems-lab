@@ -55,7 +55,7 @@ for(const code of ['es','en']){
  const first=a.goals.start, aud=a.audiences.business
  const message=a.message.replace('{goal}',first.phrase).replace('{audience}',aud.phrase)
  const services=i.services.map((s,k)=>`<div class="step"><h3>${s.title}</h3><div><p>${s.body}</p>
- <ul class="items">${s.items.map(([name,text,st])=>`<li><b>${name}${st?` <span class="tag">${i.statusLabels[st]}</span>`:''}</b><span>${text}</span></li>`).join('')}</ul>
+ <ul class="items">${s.items.map(([name,text])=>`<li><b>${name}</b><span>${text}</span></li>`).join('')}</ul>
  <p class="eg"><b>${i.exampleLabel}:</b> ${s.example}</p><p><a href="${whatsapp(c,intents[k])}">${s.cta} ↗</a></p></div></div>`).join('')
  const w=i.work, dentalPath=home+'dental/'
  const project=(name,tag,body,extra='',link='')=>`<article class="split"><div><h3>${name}</h3><span class="tag">${tag}</span></div><div><p>${body}</p>${extra}${link}</div></article>`
@@ -64,13 +64,13 @@ for(const code of ['es','en']){
  <section class="hero">
  <div class="intro"><span class="kicker">${h.label} &nbsp; / &nbsp; ${h.location}</span>
  <h1>${h.title} <span>${h.accent}</span></h1>
- <p>${h.body}</p><div class="actions">${button('general',h.cta)}<a href="#services">${h.explore} ↓</a></div></div>
+ <p>${h.body}</p><div class="actions">${button('general',h.cta)}<a href="#services">${h.explore}</a></div></div>
  <div class="scene">
  <form data-assess autocomplete="off">
  <div class="heading"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>${a.title}</div>
  <label class="selector"><span>${a.goalLabel}</span><select name="goal">${options(a.goals)}</select></label>
  <label class="selector"><span>${a.audienceLabel}</span><select name="audience">${options(a.audiences)}</select></label>
- <div class="result" role="status" aria-live="polite"><b>${a.resultLabel}</b><h3>${first.title}</h3><p>${first.body}</p><b>${a.stepsLabel}</b><ol>${first.steps.map(t=>`<li>${t}</li>`).join('')}</ol><p class="fine">${aud.note}</p></div>
+ <div class="result" role="status" aria-live="polite"><b>${a.resultLabel}</b><h2>${first.title}</h2><p>${first.body}</p><b>${a.stepsLabel}</b><ol>${first.steps.map(t=>`<li>${t}</li>`).join('')}</ol><p class="fine">${aud.note}</p></div>
  <div class="row"><a class="button" data-send href="${wa}?text=${encodeURIComponent(message)}">${chat}${a.send}</a><button type="button" data-copy>${a.copy}</button></div>
  <div role="status" data-copied></div>
  <p class="fine" style="grid-column:1/-1">${a.note}</p></form><small>${h.hint}</small></div>
@@ -78,13 +78,11 @@ for(const code of ['es','en']){
  <section id="services"><h2>${i.servicesTitle}</h2><p class="lead">${i.servicesIntro}</p><p class="source">${i.context}</p>${services}</section>
  <section id="industries" class="tint"><h2>${i.industriesTitle}</h2><p class="lead">${i.industriesIntro}</p>
  <ul class="industries">${i.industries.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>
- <p>${i.industriesDental.text} <a href="${dentalPath}">${i.industriesDental.link} →</a></p></section>
+ <p>${i.industriesDental.text} <a href="${dentalPath}">${i.industriesDental.link}&nbsp;→</a></p></section>
  <section id="work"><h2>${w.title}</h2><p class="lead">${w.intro}</p>
- ${Object.entries(site.projects).map(([k,href])=>project(c.work[k].name,w.tags.live,c.work[k].body,`<p>${c.heroes.editorial[k]}</p>`,`<a href="${href}">${w.visit} ↗</a>`)).join('')}
+ ${Object.entries(site.projects).map(([k,href])=>project(w[k].name,w.tags.live,w[k].body,'',`<a href="${href}">${w.visit} ↗</a>`)).join('')}
  ${project(w.rigging.name,w.tags.internal,w.rigging.body)}
- ${project(w.jarvis.name,w.tags.experimental,w.jarvis.body)}
- ${project(w.pulse.name,w.tags.content,w.pulse.body)}
- ${project(w.demo.name,w.tags.demo,w.demo.body,'',`<p><a href="${dentalPath}demo/">${w.demo.visit} →</a></p><p><a href="${dentalPath}">${w.demo.resource} →</a></p>`)}</section>
+ ${project(w.demo.name,w.tags.demo,w.demo.body,'',`<p><a href="${dentalPath}demo/">${w.demo.visit}&nbsp;→</a></p><p><a href="${dentalPath}">${w.demo.resource}&nbsp;→</a></p>`)}</section>
  <section id="about" class="split"><img src="/assets/shop.webp" alt="${h.alt}" loading="lazy">
  <div><h2>${i.about.title}</h2><p>${i.about.body}</p><ol>${i.about.process.map(t=>`<li>${t}</li>`).join('')}</ol><p>${i.about.principles}</p></div></section>
  <section class="split" id="pricing"><div><h2>${i.pricing.title}</h2><p>${i.pricing.intro}</p>${button('quote',i.pricing.cta)}</div>

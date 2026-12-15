@@ -7,7 +7,7 @@ const result=form.querySelector('.result'), send=form.querySelector('[data-send]
 const text=draft()
 function render(){
   const goal=a.goals[form.elements.goal.value], who=a.audiences[form.elements.audience.value]
-  result.querySelector('h3').textContent=goal.title
+  result.querySelector('h2').textContent=goal.title
   result.querySelector('p').textContent=goal.body
   result.querySelector('ol').replaceChildren(...goal.steps.map(t=>Object.assign(document.createElement('li'),{textContent:t})))
   result.querySelector('.fine').textContent=who.note

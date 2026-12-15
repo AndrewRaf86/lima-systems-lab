@@ -53,10 +53,32 @@ test('home page presents a general technology company, not a dental-first one',(
     assert((h.match(/dental/gi)||[]).length<=12,'dental stays a secondary resource')
     assert(h.includes(i.faq[0][0]))
     assert.equal((h.match(/class="step"/g)||[]).length,6)
-    assert.equal((h.match(/<article class="split">/g)||[]).length,6)
-    for(const p of ['DreamGlade|Dreamglade','Atlas Private Journeys','Master Lifting & Rigging','JARVIS','AI &amp; Industry Pulse|AI & Industry Pulse','Brisa Clara']) assert.match(h,new RegExp(p))
+    assert.equal((h.match(/<article class="split">/g)||[]).length,4,'four projects')
+    for(const p of ['DreamGlade|Dreamglade','Atlas Private Journeys','Master Lifting &amp; Rigging|Master Lifting & Rigging','Brisa Clara']) assert.match(h,new RegExp(p))
     assert.doesNotMatch(h,/aeropuerto|airport|traslado|transfer|taxi|<blockquote/i)
     assert.doesNotMatch(h,/\bS\/\s?\d/)
+  }
+})
+test('removed projects and process labels are gone from every built file',()=>{
+  for(const p of walk(out).filter(text)){
+    const t=readFileSync(p,'utf8')
+    assert.doesNotMatch(t,/jarvis|\bpulse\b|experiment|\bmission[\s_-]*stack|jess[i]ca/i,p)
+  }
+  for(const code of ['es','en']){
+    const i=content[code].inteligente
+    assert.deepEqual(Object.keys(i.work).sort(),['atlas','demo','dreamglade','intro','rigging','tags','title','visit'])
+    assert.deepEqual(Object.keys(i.work.tags).sort(),['demo','internal','live'])
+    assert(!i.statusLabels,'no status labels')
+    for(const s of i.services.flatMap(s=>s.items)) assert.equal(s.length,2,'no per-service tags')
+    assert.equal(i.faq.length,7)
+  }
+})
+test('hero links have no decorative arrows, and the project cards say what each site does',()=>{
+  for(const code of ['es','en']){
+    const h=read(pages[code][0]), i=content[code].inteligente
+    assert(h.includes(`href="#services">${content[code].heroes.inteligente.explore}</a>`))
+    for(const k of ['dreamglade','atlas','rigging','demo']) assert(h.includes(i.work[k].body),k)
+    assert.doesNotMatch(i.servicesIntro+i.work.intro,/—|–/)
   }
 })
 test('the quick assessment has six goals, three audiences and matching ES and EN content',()=>{

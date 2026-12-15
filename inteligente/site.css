@@ -191,7 +191,7 @@ footer summary{font-size:16px}
 .industries b{display:block;font-size:20px}
 .industries span{color:#3b514d}
 .scene .result,.scene .row{grid-column:1/-1}
-.result h3{font-size:clamp(22px,1.7vw,26px);letter-spacing:-.03em;margin:6px 0}
+.result h2{font-size:clamp(22px,1.7vw,26px);letter-spacing:-.03em;margin:6px 0}
 .result>b{font-size:14px;color:#225f4a;text-transform:uppercase;letter-spacing:.04em}
 .result ol{margin:4px 0 8px}
 .scene .fine,.result .fine{font-size:14px;color:#47605b;margin:6px 0 0}
@@ -199,3 +199,10 @@ footer summary{font-size:16px}
 .scene .row .button{background:var(--ink);color:#fff;padding:12px 18px;font-size:16px}
 .scene .row [data-copy]{background:transparent;color:var(--ink);border:1px solid #859b96}
 @media(max-width:920px){.industries{grid-template-columns:1fr}}
+
+/* Final cleanup: label sits above the select so long choices are not clipped; result title keeps the card width. */
+.selector{display:block;padding-top:8px}
+.selector span{display:block;font-size:14px}
+.selector select{width:100%;text-align:left}
+.result h2{max-width:none}
+.selector span{font-size:16px}
