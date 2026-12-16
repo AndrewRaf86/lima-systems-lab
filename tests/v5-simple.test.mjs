@@ -317,13 +317,16 @@ test('social sharing tags, branded 404 and no-address schema', () => {
   }
 });
 
-test('analytics is off by default and, when enabled, is cookieless, same-origin and event-only', () => {
-  assert.ok(!walk(out).some((p) => p.endsWith('analytics.mjs')));
-  for (const f of pages) assert.doesNotMatch(read(f), /analytics\.mjs|_vercel\/insights/, f);
-  const on = mkdtempSync(join(tmpdir(), 'lima-v5an-'));
-  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: on, LIMA_PUBLISH: '1', LIMA_ANALYTICS: '1' }, stdio: 'pipe' });
-  const script = readFileSync(join(on, 'analytics.mjs'), 'utf8');
-  assert.match(readFileSync(join(on, 'index.html'), 'utf8'), /<script type="module" src="\/analytics\.mjs"><\/script>/);
-  assert.doesNotMatch(script, /document\.cookie|localStorage|sessionStorage|https?:\/\/(?!wa\.me\/)/);
-  for (const name of ['whatsapp_click', 'email_click', 'phone_click', 'assessment_sent']) assert.ok(script.includes(name), name);
+test('GA4 only ships on public pages and waits for consent', () => {
+  const prod = mkdtempSync(join(tmpdir(), 'lima-prod-'));
+  execFileSync('node', ['v5-simple/build.mjs'], {env:{...process.env,LIMA_OUT:prod,LIMA_PUBLISH:'1'}});
+  for (const file of pages) {
+    const html = readFileSync(join(prod,file),'utf8');
+    assert.equal(html.includes('/analytics.mjs'), !file.includes('/demo/'),file);
+    assert.doesNotMatch(html,/andrew|rafaniello/i);
+  }
+  const js=readFileSync(join(prod,'analytics.mjs'),'utf8');
+  assert.match(js,/if .*choice.*yes.*start/);
+  assert.doesNotMatch(js,/form.elements|innerText|location.href|link_url/);
+  for(const key of ['whatsapp_click','email_click','assessment_complete','ai_referral']) assert.ok(js.includes(key));
 });
