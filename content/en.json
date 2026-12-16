@@ -337,7 +337,7 @@
       "Are services and appointment steps easy to find?",
       "Can reception tell a request from a confirmed appointment?"
     ],
-    "lead": "A person in Lima reviews your case. No access to your accounts and no patient data.",
+    "lead": "The team in Lima reviews your case. No access to your accounts and no patient data.",
     "demoNote": "Fictional clinic: no phone, no reviews and no data sent.",
     "problemTitle": "Where an appointment gets lost",
     "problems": [
@@ -1178,9 +1178,9 @@
     },
     "founder": {
       "eyebrow": "Direct contact in Lima",
-      "title": "You speak directly with the person building your solution.",
-      "body": "Lima Systems is based in Miraflores and led by Andrew Rafaniello. You do not need technical or AI background: we explain every option in plain words and send a written quote before work begins.",
-      "caption": "Andrew Rafaniello · Miraflores, Lima",
+      "title": "You speak directly with the team building your solution.",
+      "body": "Lima Systems is based in Miraflores, Lima. You do not need technical or AI background: we explain every option in plain words and send a written quote before work begins.",
+      "photoAlt": "Work table with a laptop, a plant and afternoon light beside a large window. AI-generated image.",
       "aboutCta": "How we work & FAQ",
       "toolCta": "Not sure where to start? Quick assessment"
     },

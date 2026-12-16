@@ -40,7 +40,7 @@ mkdirSync(join(out, 'content'), { recursive: true });
 
 // Assets & scripts (reuse existing repo photos + editorial Miraflores/dental visuals + shared demos/assess/clinic)
 for (const f of [
-  'andrew-founder.webp',
+  'team-workspace.webp',
   'proof-dreamglade.webp',
   'proof-dreamglade-700.webp',
   'miraflores-coast.webp',
@@ -423,8 +423,8 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap vs-founder-grid">
         <figure class="vs-founder-photo">
-          <img src="/assets/andrew-founder.webp" alt="Andrew Rafaniello" loading="lazy" width="1000" height="1250" decoding="async">
-          <figcaption>${esc(s.founder.caption)}</figcaption>
+          <img src="/assets/team-workspace.webp" alt="${esc(s.founder.photoAlt)}" loading="lazy" width="605" height="756" decoding="async">
+          <figcaption>${esc(s.hero.photoCaption)}</figcaption>
         </figure>
         <div>
           <span class="vs-mono vs-vermilion-text">${esc(s.founder.eyebrow)}</span>
@@ -643,8 +643,8 @@ for (const code of ['es', 'en']) {
     <section class="vs-section">
       <div class="vs-wrap vs-founder-grid">
         <figure class="vs-founder-photo">
-          <img src="/assets/andrew-founder.webp" alt="Andrew Rafaniello" width="1000" height="1250" decoding="async">
-          <figcaption>${esc(s.founder.caption)}</figcaption>
+          <img src="/assets/team-workspace.webp" alt="${esc(s.founder.photoAlt)}" width="605" height="756" decoding="async">
+          <figcaption>${esc(s.hero.photoCaption)}</figcaption>
         </figure>
         <div>
           <h2>${esc(i.about.title)}</h2>

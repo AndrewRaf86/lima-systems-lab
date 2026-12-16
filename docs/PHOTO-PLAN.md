@@ -4,7 +4,6 @@ Session 1 uses no temporary stock in a new design. Screenshots are private evide
 
 | Asset / location | Provenance and decision |
 | --- | --- |
-| andrew-rafaniello-web-lima.jpg | Existing 103 KB portrait candidate. Confirm subject, current likeness, photographer and release. |
 | proof-dreamglade.jpg | Legacy 222 KB screenshot. Prefer the new dated captures after permission. |
 | docs/evidence/ | Four browser captures for verification. Underlying art and marks remain third-party material. |
 | ../public/images/dreamglade.webp | Derived from Dreamglade public/images/hero-alt-overview.jpg. No independent license established. |
@@ -19,7 +18,7 @@ Session 1 uses no temporary stock in a new design. Screenshots are private evide
 
 - Surco, opening hour. Photograph a consenting owner unlocking the business. Shoot landscape with quiet space on the left and a separate portrait crop for mobile.
 - Miraflores, counter or office. Over the shoulder, two people reviewing a fictional quote on a phone. Capture one wide view and a close detail. Keep screens free of notifications.
-- Lima, quiet workspace. Photograph Andrew explaining a printed customer journey in window light. Get an eye-level portrait and wide candid shot with everyone’s permission.
+- Lima, quiet workspace. Photograph a team member explaining a printed customer journey in window light. Get an eye-level portrait and wide candid shot with everyone’s permission.
 - Training session. Hands comparing a first draft with a corrected answer. Use staged paper records, no identifiable clients or patient data.
 - Exterior detail. Local signage texture, light and street context with no license plates, private addresses, bystanders or unrelated logos.
 

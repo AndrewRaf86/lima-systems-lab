@@ -337,7 +337,7 @@
       "¿Se entiende qué servicios ofrecen y cómo pedir una cita?",
       "¿Recepción distingue una solicitud de una cita confirmada?"
     ],
-    "lead": "Una persona de Lima revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
+    "lead": "El equipo de Lima revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
     "demoNote": "Clínica ficticia: sin teléfono, sin reseñas y sin envío de datos.",
     "problemTitle": "Dónde se pierde una cita",
     "problems": [
@@ -1178,9 +1178,9 @@
     },
     "founder": {
       "eyebrow": "Trato directo en Lima",
-      "title": "Hablas directo con quien construye tu solución.",
-      "body": "Lima Systems está en Miraflores y es liderado por Andrew Rafaniello. No necesitas saber de programación ni de inteligencia artificial: te explicamos cada opción en palabras simples y te damos una cotización clara antes de empezar.",
-      "caption": "Andrew Rafaniello · Miraflores, Lima",
+      "title": "Hablas directo con el equipo que construye tu solución.",
+      "body": "Lima Systems está en Miraflores, Lima. No necesitas saber de programación ni de inteligencia artificial: te explicamos cada opción en palabras simples y te damos una cotización clara antes de empezar.",
+      "photoAlt": "Mesa de trabajo con laptop, planta y luz de la tarde junto a un ventanal. Imagen generada con IA.",
       "aboutCta": "Cómo trabajamos y preguntas frecuentes",
       "toolCta": "¿No sabes por dónde empezar? Diagnóstico rápido"
     },
