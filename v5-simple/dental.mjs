@@ -158,6 +158,10 @@ for (const code of ['es', 'en']) {
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
   <meta property="og:image" content="${esc(site.origin)}/assets/dental-suite.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(i.dentalTitle)}">
+  <meta name="twitter:description" content="${esc(d.body)}">
+  <meta name="twitter:image" content="${esc(site.origin)}/assets/dental-suite.webp">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">

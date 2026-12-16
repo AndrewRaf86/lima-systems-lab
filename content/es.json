@@ -909,7 +909,8 @@
     "launchDental": "Hola, quisiera mejorar la web y las consultas de mi clínica dental.",
     "globalDental": "Hola, quisiera una propuesta bilingüe para mi clínica dental.",
     "quoteDental": "Hola, ya sé qué necesito corregir en la web o en las consultas de mi clínica dental y quisiera una cotización directa.",
-    "supportDental": "Hola, quisiera consultar por el soporte mensual para la web de mi clínica dental."
+    "supportDental": "Hola, quisiera consultar por el soporte mensual para la web de mi clínica dental.",
+    "consulting": "Hola, quisiera una asesoría de IA para mi caso. Les cuento: "
   },
   "demo": {
     "title": "Prueba con un ejemplo",
@@ -1122,8 +1123,8 @@
     }
   },
   "v5Simple": {
-    "metaTitle": "Lima Systems | Web, WhatsApp e IA práctica desde Lima, Perú",
-    "metaDescription": "Sitios web, WhatsApp ordenado, automatización, IA práctica y software a medida para negocios, emprendedores y profesionales en Perú y el exterior.",
+    "metaTitle": "Lima Systems | IA, automatización y páginas web en Lima, Perú",
+    "metaDescription": "Consultoría y capacitación en IA, automatización de procesos y WhatsApp, páginas web y software a medida para personas y empresas en Lima y todo el Perú.",
     "nav": {
       "services": "Servicios",
       "work": "Proyectos",
@@ -1196,7 +1197,12 @@
       "aboutTitle": "Sobre Lima Systems y cómo trabajamos",
       "aboutSubtitle": "Cómo trabajamos, cómo cotizamos y respuestas a las preguntas más comunes.",
       "toolsTitle": "Diagnóstico rápido",
-      "toolsSubtitle": "Elige tu objetivo y tu perfil para ver un primer paso sugerido y preparar un mensaje para WhatsApp."
+      "toolsSubtitle": "Elige tu objetivo y tu perfil para ver un primer paso sugerido y preparar un mensaje para WhatsApp.",
+      "servicesMetaTitle": "Servicios de IA, web y software a medida en Lima | Lima Systems",
+      "servicesMetaDescription": "Consultoría y capacitación en IA, automatización, páginas web, software a medida y soporte técnico, con ejemplos de cada servicio. Para personas y empresas en Perú.",
+      "workMetaTitle": "Proyectos y casos de demostración | Lima Systems",
+      "aboutMetaTitle": "Sobre nosotros y cómo trabajamos | Lima Systems",
+      "toolsMetaTitle": "Diagnóstico rápido para tu negocio | Lima Systems"
     },
     "footer": {
       "location": "Miraflores, Lima, Perú",
@@ -1303,6 +1309,636 @@
       "body": "Empieza por una auditoría digital. Revisamos tu web, Google, WhatsApp y herramientas, y te decimos qué mejorar primero y por qué.",
       "cta": "Pedir una auditoría"
     },
-    "faqStart": "Usa el diagnóstico rápido de la sección Diagnóstico o escríbenos. Empezamos revisando lo que ya tienes y te decimos qué mejorar primero."
+    "faqStart": "Usa el diagnóstico rápido de la sección Diagnóstico o escríbenos. Empezamos revisando lo que ya tienes y te decimos qué mejorar primero.",
+    "seo": {
+      "index": {
+        "eyebrow": "Servicios en detalle",
+        "title": "Una página para cada cosa que puedes necesitar",
+        "intro": "Si ya sabes qué buscas, entra directo. Cada página explica qué incluye, cómo trabajamos y responde las dudas más comunes.",
+        "footerLabel": "Servicios en detalle",
+        "readMore": "Ver la página",
+        "back": "Servicios",
+        "answerLabel": "Respuesta corta",
+        "examplesNote": "Son ejemplos para que imagines tu caso, no clientes nuestros.",
+        "stepsTitle": "Cómo trabajamos",
+        "relatedTitle": "Otros servicios que te pueden servir",
+        "faqTitle": "Preguntas frecuentes",
+        "contactNote": "Escríbenos por WhatsApp o por correo. Te respondemos directamente desde Lima.",
+        "emailCta": "Escribir por correo"
+      },
+      "pages": {
+        "consulting": {
+          "slug": "servicios/consultoria-ia/",
+          "nav": "Consultoría y asesoría en IA",
+          "cardBody": "Asesoría personalizada para saber dónde la IA te ahorra tiempo y cómo ponerla en marcha.",
+          "metaTitle": "Consultoría y asesoría en IA en Lima, Perú | Lima Systems",
+          "metaDescription": "Asesoría en inteligencia artificial para personas, profesionales y empresas en Lima y todo el Perú. Vemos dónde ahorra tiempo, lo probamos y te acompañamos.",
+          "h1": "Consultoría y asesoría en inteligencia artificial en Lima",
+          "lead": "Te ayudamos a decidir dónde usar IA en tu trabajo o en tu negocio, a probarla con un caso pequeño y a ponerla en marcha, sin vender herramientas que no necesitas.",
+          "cta": "Pedir una asesoría de IA",
+          "intent": "consulting",
+          "answer": "La consultoría de IA consiste en revisar cómo trabajas hoy, encontrar las tareas donde la inteligencia artificial sí ahorra tiempo, probarlas con un caso pequeño y ayudarte a ponerlas en marcha. Atendemos a personas, profesionales independientes, emprendedores y empresas, a distancia, en español o en inglés.",
+          "sections": [
+            {
+              "h2": "¿Para quién es esta asesoría?",
+              "p": [
+                "Para cualquiera que sienta que la IA puede ayudarle, pero no sabe por dónde empezar ni en quién confiar para empezar."
+              ],
+              "ul": [
+                "Profesionales independientes que quieren ordenar su trabajo y responder más rápido a sus clientes.",
+                "Emprendedores y dueños de negocio que no tienen un área de tecnología.",
+                "Equipos y empresas que ya probaron ChatGPT por su cuenta y quieren usarlo con criterio.",
+                "Personas que quieren una guía personalizada, sin jerga técnica."
+              ]
+            },
+            {
+              "h2": "Qué incluye",
+              "p": [
+                "Cada caso es distinto, pero una asesoría suele pasar por estas etapas:"
+              ],
+              "ul": [
+                "Una conversación para entender qué haces, con quién trabajas y qué te quita tiempo.",
+                "Una revisión de las tareas repetidas y de las herramientas que ya usas.",
+                "Una propuesta por escrito de dónde conviene usar IA y dónde no.",
+                "Una prueba con un caso pequeño, para ver si funciona antes de invertir más.",
+                "Pautas claras de uso: qué información no se comparte con una herramienta de IA y cómo se revisan los resultados."
+              ]
+            },
+            {
+              "h2": "Cuándo la IA no es la respuesta",
+              "p": [
+                "A veces el problema no es de tecnología, sino de orden. Si tus consultas se pierden porque no hay un registro, una hoja de cálculo bien armada resuelve más que cualquier asistente de IA. Si te lo podemos resolver sin IA, te lo decimos.",
+                "Tampoco recomendamos usar IA con información muy sensible sin antes definir qué datos entran y quién los revisa."
+              ]
+            },
+            {
+              "h2": "Tu información y tus datos",
+              "p": [
+                "No necesitamos tus contraseñas ni los datos privados de tus clientes para empezar. Si un proyecto necesita datos personales, lo acordamos por escrito antes y tomamos en cuenta la Ley de Protección de Datos Personales (Ley 29733)."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Una contadora independiente",
+              "Responde cada semana las mismas consultas de sus clientes. Preparamos respuestas modelo y un paso para revisar los borradores con IA antes de enviarlos."
+            ],
+            [
+              "Una academia pequeña",
+              "Quiere preparar materiales más rápido. Definimos qué parte hace la IA y qué parte revisa siempre la docente."
+            ],
+            [
+              "Una tienda con pedidos por WhatsApp",
+              "Pierde pedidos entre mensajes. Armamos un registro simple y un aviso para que ninguno se quede sin respuesta."
+            ]
+          ],
+          "steps": [
+            "Nos cuentas tu caso por WhatsApp o por correo.",
+            "Conversamos por videollamada o WhatsApp y revisamos lo que ya tienes.",
+            "Recibes por escrito qué probar primero, el alcance, el plazo y el precio total.",
+            "Empezamos con un caso pequeño y ajustamos con lo que aprendemos."
+          ],
+          "faq": [
+            [
+              "¿Cuánto cuesta una asesoría de inteligencia artificial?",
+              "Depende del caso, por eso no publicamos precios fijos. Antes de empezar te enviamos por escrito el alcance, el plazo y el precio total, con el comprobante que corresponda."
+            ],
+            [
+              "¿Necesito saber de tecnología para contratar esta asesoría?",
+              "No. Te explicamos cada paso con palabras simples. Lo importante es que ahorres tiempo y atiendas mejor, no el nombre de la herramienta."
+            ],
+            [
+              "¿Solo atienden en Lima?",
+              "Trabajamos a distancia con clientes de todo el Perú y de otros países, en español o en inglés. Las reuniones son por videollamada o por WhatsApp."
+            ],
+            [
+              "¿Pueden garantizar resultados?",
+              "No prometemos resultados específicos, porque dependen de tu caso y de cómo se use la herramienta. Lo que sí hacemos es empezar con una prueba pequeña para que decidas con evidencia antes de invertir más."
+            ],
+            [
+              "¿Qué herramienta de IA conviene usar: ChatGPT, Gemini u otra?",
+              "Depende de la tarea. Empezamos con lo que ya usas o con opciones gratuitas cuando alcanzan, y recomendamos una de pago solo si se justifica."
+            ],
+            [
+              "¿Pueden enseñarme a hacerlo yo mismo en vez de hacerlo por mí?",
+              "Sí. Tenemos clases y talleres de IA, personalizados o para equipos. Puedes combinar una asesoría con una capacitación."
+            ]
+          ],
+          "related": [
+            "training",
+            "automation",
+            "visibility",
+            "software"
+          ]
+        },
+        "training": {
+          "slug": "servicios/capacitacion-ia/",
+          "nav": "Capacitación en IA y ChatGPT",
+          "cardBody": "Clases personalizadas y talleres de IA y ChatGPT con ejemplos de tu rubro.",
+          "metaTitle": "Capacitación en IA y ChatGPT en Lima, Perú | Lima Systems",
+          "metaDescription": "Clases particulares y talleres prácticos de IA y ChatGPT para profesionales, docentes, equipos y empresas en Lima y Perú. Con ejemplos de tu rubro, por videollamada.",
+          "h1": "Capacitación en IA y ChatGPT en Lima: clases y talleres prácticos",
+          "lead": "Aprende a usar la inteligencia artificial con tareas reales de tu trabajo. Clases personalizadas para una persona y talleres para equipos, sin tecnicismos.",
+          "cta": "Consultar por una capacitación",
+          "intent": "training",
+          "answer": "Enseñamos a usar ChatGPT y otras herramientas de IA con tareas reales: redactar, resumir, ordenar información, preparar materiales y revisar lo que la IA responde. Hay clases personalizadas para una sola persona y talleres para equipos y empresas. No necesitas saber programar ni tener experiencia previa.",
+          "sections": [
+            {
+              "h2": "Clases particulares de ChatGPT y talleres para equipos",
+              "p": [
+                "Elige el formato que se acomoda a ti:"
+              ],
+              "ul": [
+                "Clase personalizada: una persona, con sus propias tareas y a su ritmo. Pensada para profesionales independientes, docentes y emprendedores.",
+                "Taller para un equipo: varias personas de un mismo negocio, con ejemplos de su rubro y sus documentos habituales.",
+                "Capacitación para una empresa: con propuesta formal, alcance y plazos por escrito."
+              ]
+            },
+            {
+              "h2": "Qué se aprende",
+              "p": [
+                "Nos enfocamos en lo que vas a usar el lunes por la mañana:"
+              ],
+              "ul": [
+                "Escribir instrucciones claras para que la IA te dé respuestas útiles.",
+                "Revisar lo que responde: cómo detectar errores y datos inventados antes de usarlos.",
+                "Preparar correos, propuestas, presentaciones y materiales de clase más rápido.",
+                "Resumir documentos largos y ordenar información en tablas.",
+                "Saber qué información no conviene compartir con una herramienta de IA."
+              ]
+            },
+            {
+              "h2": "Qué necesitas para empezar",
+              "p": [
+                "Una computadora o un celular con internet. Las versiones gratuitas de las herramientas alcanzan para empezar; si más adelante una de pago te conviene, te lo explicamos.",
+                "Las clases son por videollamada, en español o en inglés."
+              ]
+            },
+            {
+              "h2": "Usar la IA con criterio",
+              "p": [
+                "La IA se equivoca y lo dice con mucha seguridad. Por eso enseñamos a verificar cifras, normas y datos importantes con fuentes confiables antes de usarlos, y a empezar con tareas de bajo riesgo."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Una docente",
+              "Aprende a preparar fichas y ejercicios con IA y a revisar que el contenido sea correcto antes de llevarlo al aula."
+            ],
+            [
+              "Un profesional independiente",
+              "Practica con sus propios borradores de propuestas para escribir más rápido sin perder su estilo."
+            ],
+            [
+              "Un equipo administrativo",
+              "Aprende a resumir reuniones y a ordenar pedidos y seguimientos con IA, con reglas claras sobre qué datos no se comparten."
+            ]
+          ],
+          "steps": [
+            "Nos cuentas quién aprenderá y para qué lo necesita.",
+            "Definimos el formato: clase personalizada, taller o capacitación para la empresa.",
+            "Recibes por escrito el contenido, la duración y el precio total.",
+            "Practicamos con tus propios ejemplos y te quedas con las pautas por escrito."
+          ],
+          "faq": [
+            [
+              "¿Cuánto cuesta una clase de ChatGPT o de IA?",
+              "Depende del formato y de cuántas personas participen, por eso no publicamos precios fijos. Te enviamos por escrito el contenido, la duración y el precio total antes de empezar."
+            ],
+            [
+              "¿Necesito saber programar?",
+              "No. Todo se hace con lenguaje normal. Empezamos desde donde estés, incluso si nunca usaste ChatGPT."
+            ],
+            [
+              "¿Las clases son presenciales o virtuales?",
+              "Trabajamos a distancia, por videollamada. Esto permite atender a personas y equipos de Lima, de otras ciudades del Perú y del extranjero."
+            ],
+            [
+              "¿Puedo aprender solo con las versiones gratuitas?",
+              "Sí, para empezar alcanzan. Si más adelante una versión de pago te ahorra tiempo de verdad, te lo explicamos con ejemplos."
+            ],
+            [
+              "¿Es seguro usar ChatGPT con datos de mis clientes?",
+              "Depende de qué datos y de cómo configures la herramienta. En la capacitación definimos qué información no se comparte y cómo trabajar con ejemplos sin datos reales."
+            ],
+            [
+              "¿Pueden capacitar a todo mi equipo en un solo taller?",
+              "Sí. Armamos el taller con ejemplos de tu rubro. Para varias personas preparamos una propuesta formal con alcance y plazos por escrito."
+            ]
+          ],
+          "related": [
+            "consulting",
+            "automation",
+            "websites",
+            "visibility"
+          ]
+        },
+        "automation": {
+          "slug": "servicios/automatizacion/",
+          "nav": "Automatización de procesos y WhatsApp",
+          "cardBody": "Menos tareas repetidas y mejor atención por WhatsApp, con una persona siempre a cargo.",
+          "metaTitle": "Automatización de WhatsApp y procesos en Lima | Lima Systems",
+          "metaDescription": "Automatización de tareas repetidas y atención por WhatsApp para negocios en Lima y Perú: formularios, hojas de cálculo, avisos y respuestas modelo, con una persona a cargo.",
+          "h1": "Automatización de procesos y de WhatsApp para negocios en Perú",
+          "lead": "Conectamos formularios, hojas de cálculo, correos y avisos para que las tareas repetidas se hagan solas, y ordenamos tu atención por WhatsApp para que ninguna consulta se pierda.",
+          "cta": "Simplificar una tarea",
+          "intent": "automation",
+          "answer": "Automatizar es hacer que una tarea repetida se haga sola o en la mitad del tiempo: pasar los datos de un formulario a una hoja, avisar cuando llega un pedido, armar un reporte semanal. En WhatsApp, empezamos por lo simple: mensajes y respuestas modelo, un registro de consultas y una persona de tu equipo siempre a cargo. Si un asistente de IA tiene sentido, empezamos con un caso pequeño y supervisado.",
+          "sections": [
+            {
+              "h2": "Qué se puede automatizar",
+              "p": [
+                "Empezamos por una tarea que hoy hagas a mano y se repita mucho:"
+              ],
+              "ul": [
+                "Formularios de tu web que pasan solos a una hoja de cálculo, con aviso por correo o WhatsApp.",
+                "Un registro de consultas y cotizaciones, para ver qué está pendiente.",
+                "Reportes semanales de pedidos, ventas o consultas.",
+                "Recordatorios y seguimientos a personas que ya te escribieron."
+              ]
+            },
+            {
+              "h2": "WhatsApp para atender mejor",
+              "p": [
+                "Muchos negocios piden «un bot de WhatsApp» cuando lo que necesitan es no perder consultas. Para la mayoría, lo primero es ordenar: mensajes de bienvenida y de ausencia, respuestas modelo, etiquetas y un registro de a quién falta responder.",
+                "La API de WhatsApp Business es otra opción. Se usa con un proveedor autorizado y tiene reglas propias: por ejemplo, plantillas aprobadas para escribir primero a un cliente y una ventana de 24 horas para responder en conversación libre. Solo conviene cuando el volumen de mensajes lo justifica."
+              ]
+            },
+            {
+              "h2": "Con una persona siempre a cargo",
+              "p": [
+                "Tu equipo mantiene el control de la conversación. Recomendamos avisar al cliente cuando una respuesta es automática, y no hacemos envíos masivos a personas que no te pidieron información: va contra las reglas de WhatsApp y daña tu reputación.",
+                "Los asistentes de IA que responden con la información de tu negocio son un servicio nuevo para nosotros. Empezamos con un caso pequeño y siempre los supervisa una persona."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Una inmobiliaria",
+              "Cada interesado queda registrado con su fecha de último contacto, y el asesor recibe un aviso cuando alguien lleva días sin respuesta."
+            ],
+            [
+              "Un gimnasio",
+              "Las preguntas más comunes sobre planes y horarios tienen una respuesta modelo lista, para contestar en segundos y con el mismo tono."
+            ],
+            [
+              "Una constructora",
+              "Las cotizaciones se registran en un solo lugar y un reporte semanal muestra cuáles siguen pendientes."
+            ]
+          ],
+          "steps": [
+            "Elegimos una tarea que hoy hagas a mano y se repita mucho.",
+            "Anotamos cómo se hace hoy, paso por paso.",
+            "Automatizamos lo mínimo y lo probamos con casos reales.",
+            "Revisamos si ahorra tiempo de verdad y ajustamos."
+          ],
+          "faq": [
+            [
+              "¿Pueden hacer un chatbot de WhatsApp para mi negocio?",
+              "Primero revisamos si lo necesitas. Muchas veces ordenar mensajes, respuestas modelo y un registro de consultas resuelve más que un bot. Si un asistente de IA tiene sentido, empezamos con un caso pequeño y supervisado por una persona."
+            ],
+            [
+              "¿Cuánto cuesta automatizar un proceso?",
+              "Depende de la tarea y de las herramientas que ya uses, por eso no publicamos precios fijos. Te enviamos por escrito el alcance, el plazo y el precio total antes de empezar."
+            ],
+            [
+              "¿Necesito WhatsApp Business?",
+              "Para atender a clientes, la aplicación WhatsApp Business suele ser el mejor punto de partida: permite respuestas rápidas, etiquetas y mensajes de bienvenida y de ausencia."
+            ],
+            [
+              "¿Mis clientes sabrán que la respuesta es automática?",
+              "Recomendamos que sí. Una respuesta automática bien avisada genera más confianza que una que finge ser una persona."
+            ],
+            [
+              "¿Con qué herramientas trabajan?",
+              "Elegimos la más simple que resuelva tu caso, empezando por lo que ya usas: hojas de cálculo, formularios, correo y herramientas de automatización conocidas."
+            ],
+            [
+              "¿Cuánto demora?",
+              "Empezamos con una tarea pequeña para ver resultados pronto. El plazo exacto va por escrito en la propuesta."
+            ]
+          ],
+          "related": [
+            "consulting",
+            "software",
+            "websites",
+            "training"
+          ]
+        },
+        "websites": {
+          "slug": "servicios/paginas-web/",
+          "nav": "Páginas web",
+          "cardBody": "Sitios claros, rápidos en el celular y fáciles de encontrar, con botón de WhatsApp.",
+          "metaTitle": "Diseño de páginas web en Lima, Perú | Lima Systems",
+          "metaDescription": "Páginas web claras, rápidas en el celular y fáciles de encontrar para negocios, profesionales y emprendedores en Lima y Perú, con botón de WhatsApp.",
+          "h1": "Páginas web para negocios y profesionales en Lima, Perú",
+          "lead": "Creamos sitios nuevos y mejoramos los que ya tienes: claros, rápidos en el celular, en español, en inglés o en ambos, y listos para que te encuentren y te escriban.",
+          "cta": "Cotizar una página web",
+          "intent": "web",
+          "answer": "Una buena página web hace tres cosas: se ve bien en el celular, explica en pocas líneas qué haces y a quién ayudas, y deja que el cliente te escriba en un toque, por ejemplo por WhatsApp. Creamos sitios web, tiendas en línea y páginas de aterrizaje, y mejoramos las que ya existen.",
+          "sections": [
+            {
+              "h2": "Qué podemos hacer por tu web",
+              "p": [],
+              "ul": [
+                "Sitios nuevos para negocios, profesionales y emprendedores.",
+                "Mejoras a una web existente: textos más claros, mejor lectura en el celular, datos de contacto correctos.",
+                "Tiendas en línea y páginas de aterrizaje para vender un producto o promocionar un servicio.",
+                "Versión en español y en inglés cuando atiendes a clientes de otros países."
+              ]
+            },
+            {
+              "h2": "Qué hace buena a una página web",
+              "p": [
+                "Estos son los criterios con los que trabajamos:"
+              ],
+              "ul": [
+                "Carga rápido en el celular, que es desde donde la mayoría de personas te va a ver.",
+                "Dice con claridad qué haces, para quién y dónde, sin frases genéricas.",
+                "Tiene un botón de contacto visible, como WhatsApp, correo o teléfono.",
+                "Usa tus textos y tus datos reales, no una plantilla con frases de relleno.",
+                "Se puede leer y usar bien: buen contraste, letra legible y botones fáciles de tocar."
+              ]
+            },
+            {
+              "h2": "Que Google pueda encontrarla",
+              "p": [
+                "Dejamos la página lista para que los buscadores la lean: títulos y descripciones claros, encabezados ordenados, datos de contacto coherentes y mapa del sitio. Nadie puede garantizar una posición en Google, pero sí se pueden quitar los obstáculos. Más detalle en nuestra página de visibilidad en Google."
+              ]
+            },
+            {
+              "h2": "Trabajos publicados",
+              "p": [
+                "En la página de proyectos puedes ver los sitios que hemos publicado y una demostración ficticia, cada uno marcado como tal. Si eres una clínica dental, también preparamos un recorrido de ejemplo."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Una agencia de viajes",
+              "Una web con su oferta en español e inglés, para atender a clientes de dentro y fuera del Perú."
+            ],
+            [
+              "Una tienda",
+              "Un catálogo claro con pedidos por WhatsApp, sin obligar al cliente a crear una cuenta."
+            ],
+            [
+              "Un profesional independiente",
+              "Una página personal que explica sus servicios y muestra su trabajo, con un botón directo para escribirle."
+            ]
+          ],
+          "steps": [
+            "Nos cuentas qué haces y qué quieres que pase cuando alguien visite tu web.",
+            "Revisamos lo que ya tienes: web, ficha de Google, redes y datos de contacto.",
+            "Recibes por escrito el alcance, el plazo, el precio total y lo que no incluye.",
+            "Construimos, revisas y publicamos solo cuando tú lo apruebas."
+          ],
+          "faq": [
+            [
+              "¿Cuánto cuesta una página web en Perú?",
+              "Depende del alcance: cuántas páginas, en cuántos idiomas, si lleva tienda en línea. Por eso no publicamos precios fijos. Te enviamos por escrito el precio total antes de empezar, con el comprobante que corresponda."
+            ],
+            [
+              "¿Cuánto demora hacer una página web?",
+              "Depende del tamaño y de lo rápido que tengamos tus textos y fotos. El plazo exacto va por escrito en la propuesta."
+            ],
+            [
+              "¿Pueden mejorar la web que ya tengo?",
+              "Sí. Muchas veces conviene mejorar lo que existe antes de rehacerlo todo. Revisamos tu web y te decimos qué cambiar primero."
+            ],
+            [
+              "¿Hacen tiendas en línea?",
+              "Sí, tiendas en línea y páginas de aterrizaje. Podemos dejar los pedidos por WhatsApp si es lo más simple para tu negocio."
+            ],
+            [
+              "¿Mi página va a salir en Google?",
+              "Hacemos lo necesario para que Google pueda leerla y para que tus datos estén correctos. Ninguna agencia puede garantizar una posición en los resultados."
+            ],
+            [
+              "¿Pueden hacer la web en español y en inglés?",
+              "Sí. Trabajamos en ambos idiomas y preparamos cada versión con textos propios, no con una traducción automática sin revisar."
+            ]
+          ],
+          "related": [
+            "visibility",
+            "automation",
+            "software",
+            "consulting"
+          ]
+        },
+        "software": {
+          "slug": "servicios/software-a-medida/",
+          "nav": "Software a medida",
+          "cardBody": "Aplicaciones y herramientas simples hechas para tu forma de trabajar, empezando por lo esencial.",
+          "metaTitle": "Desarrollo de software a medida en Lima, Perú | Lima Systems",
+          "metaDescription": "Aplicaciones web y móviles sencillas, paneles y herramientas internas a tu medida, empezando por lo esencial. Para empresas y profesionales en Lima y Perú.",
+          "h1": "Desarrollo de software a medida en Lima, Perú",
+          "lead": "Cuando ningún programa del mercado encaja con tu forma de trabajar, construimos uno simple: primero lo esencial, y lo vamos ampliando según lo que realmente uses.",
+          "cta": "Evaluar una herramienta",
+          "intent": "custom",
+          "answer": "El software a medida es un programa hecho para la forma en que trabaja tu negocio. Conviene cuando ningún programa del mercado encaja o cuando pierdes mucho tiempo pasando datos de un lugar a otro. Empezamos por una primera versión pequeña, la pruebas con tu equipo y recién después la ampliamos.",
+          "sections": [
+            {
+              "h2": "Cuándo conviene software a medida y cuándo no",
+              "p": [
+                "No todo necesita un sistema nuevo. Si una hoja de cálculo ordenada o un programa que ya existe resuelve tu caso, te lo decimos, porque es más barato y más rápido."
+              ],
+              "ul": [
+                "Conviene cuando tu proceso es propio y ningún programa lo cubre bien.",
+                "Conviene cuando una tarea se repite muchas veces y hoy se hace a mano o en varios archivos.",
+                "No conviene cuando el problema es de orden y no de tecnología.",
+                "No conviene cuando un programa del mercado hace el 90 % de lo que necesitas."
+              ]
+            },
+            {
+              "h2": "Qué podemos construir",
+              "p": [],
+              "ul": [
+                "Aplicaciones web o móviles sencillas, empezando por lo esencial.",
+                "Paneles para revisar oportunidades, pedidos o pendientes desde el celular.",
+                "Herramientas internas para tu equipo, como un registro de cotizaciones.",
+                "Asistentes internos que consultan tus propios manuales y documentos, con supervisión de una persona.",
+                "Reportes sencillos con tus cifras para decidir con información."
+              ]
+            },
+            {
+              "h2": "Cómo trabajamos un proyecto",
+              "p": [
+                "Definimos por escrito el alcance, el plazo, el precio total y lo que no incluye. Construimos una primera versión mínima, la pruebas y ajustamos. Después puedes seguir con soporte mensual: mantenimiento, cambios y consultas, con lo acordado por escrito."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Una constructora",
+              "Un registro de cotizaciones donde se ve de un vistazo cuáles están pendientes, enviadas o aprobadas."
+            ],
+            [
+              "Un equipo comercial",
+              "Un panel que se abre desde el celular para revisar oportunidades y registrar el último contacto."
+            ],
+            [
+              "Un restaurante",
+              "Un reporte semanal de pedidos que se arma solo con los datos que ya se registran."
+            ]
+          ],
+          "steps": [
+            "Nos cuentas qué proceso quieres mejorar y cómo lo haces hoy.",
+            "Evaluamos si conviene software a medida, una hoja de cálculo o un programa existente.",
+            "Recibes por escrito el alcance, el plazo, el precio total y lo que no incluye.",
+            "Entregamos una primera versión pequeña, la pruebas y la ampliamos."
+          ],
+          "faq": [
+            [
+              "¿Cuánto cuesta desarrollar un software a medida en Perú?",
+              "Depende de lo que haga el programa y de cuántas personas lo usen, por eso no publicamos precios fijos. Empezar por una versión mínima ayuda a controlar el costo. Te enviamos el precio total por escrito antes de empezar."
+            ],
+            [
+              "¿Cuánto demora?",
+              "Depende del alcance. Una primera versión sencilla se puede probar antes que un sistema completo. El plazo exacto va por escrito en la propuesta."
+            ],
+            [
+              "¿Pueden conectarlo con las herramientas que ya uso?",
+              "Depende de si esas herramientas permiten conectarse con otras. Lo revisamos al evaluar tu caso, antes de cotizar."
+            ],
+            [
+              "¿Qué pasa después de entregarlo?",
+              "Puedes seguir con soporte tecnológico mensual: mantenimiento, cambios y consultas, con lo acordado por escrito. Quién es dueño de qué lo dejamos definido en la propuesta."
+            ],
+            [
+              "¿Conviene una aplicación móvil o una web?",
+              "Para empezar, una web que funcione bien en el celular suele ser más simple. Lo decidimos según cómo trabaja tu equipo."
+            ],
+            [
+              "¿Trabajan con empresas fuera de Lima o del extranjero?",
+              "Sí. Trabajamos a distancia con clientes de todo el Perú y de otros países, en español o en inglés."
+            ]
+          ],
+          "related": [
+            "automation",
+            "consulting",
+            "websites",
+            "visibility"
+          ]
+        },
+        "visibility": {
+          "slug": "servicios/visibilidad-google-ia/",
+          "nav": "Visibilidad en Google y búsquedas con IA",
+          "cardBody": "Revisión de cómo te encuentran en Google, en Maps y en respuestas de ChatGPT o Gemini.",
+          "metaTitle": "Cómo aparecer en Google y en ChatGPT en Lima | Lima Systems",
+          "metaDescription": "Revisamos cómo te encuentran en Google, Google Maps y búsquedas con IA como ChatGPT y Gemini. Datos correctos, web clara y buenas prácticas, sin promesas falsas.",
+          "h1": "Visibilidad en Google y en búsquedas con IA para negocios en Lima",
+          "lead": "Revisamos cómo te encuentran hoy tus clientes en Google, en Google Maps y en respuestas de ChatGPT o Gemini, y arreglamos lo que te estorba.",
+          "cta": "Revisar cómo me encuentran",
+          "intent": "visibility",
+          "answer": "Aparecer en Google, en Maps o en una respuesta de ChatGPT o Gemini depende de lo mismo: que tu información sea correcta y coherente en todos lados, que tu web explique con claridad qué haces, dónde y para quién, y que los buscadores puedan leerla. Nadie puede garantizar una posición ni una mención en una respuesta de IA; lo que sí se puede es quitar los obstáculos.",
+          "sections": [
+            {
+              "h2": "Qué dicen Google y OpenAI",
+              "p": [
+                "Google indica que, para aparecer en sus funciones de búsqueda con IA, no hace falta ningún marcado especial: se aplican las mismas buenas prácticas de búsqueda de siempre.",
+                "OpenAI indica que, para que un sitio aparezca en los resultados de búsqueda de ChatGPT, debe permitir en su archivo robots.txt el rastreador OAI-SearchBot. Este rastreador es independiente de GPTBot, que se usa para entrenar modelos: puedes decidir sobre cada uno por separado."
+              ],
+              "links": [
+                [
+                  "Documentación de Google sobre funciones de IA en la Búsqueda",
+                  "https://developers.google.com/search/docs/appearance/ai-features"
+                ],
+                [
+                  "Documentación de OpenAI sobre sus rastreadores",
+                  "https://platform.openai.com/docs/bots"
+                ]
+              ]
+            },
+            {
+              "h2": "Qué revisamos",
+              "p": [
+                "Una revisión de visibilidad cubre lo que está bajo tu control:"
+              ],
+              "ul": [
+                "Tu ficha de Google, si tu negocio califica para tener una, con datos correctos y completos.",
+                "Que tu nombre, teléfono, correo y servicios sean los mismos en tu web, tus redes y los directorios.",
+                "Títulos, descripciones y encabezados claros en cada página importante.",
+                "Que tu web cargue rápido en el celular y que los buscadores puedan leerla, con mapa del sitio y robots.txt correctos.",
+                "Que tu web responda preguntas reales de tus clientes con texto propio, no con frases genéricas.",
+                "Datos estructurados que describan tu negocio, solo con información verdadera."
+              ]
+            },
+            {
+              "h2": "Lo que no hacemos",
+              "p": [
+                "No compramos reseñas ni enlaces, no inventamos testimonios y no escribimos textos para engañar a un buscador o a una IA. Las reseñas valen cuando vienen de clientes reales, y la mejor señal es una web clara y datos coherentes.",
+                "Tampoco prometemos aparecer primero. Los cambios en Google toman semanas o meses en notarse, y las respuestas de las IA cambian de una consulta a otra."
+              ]
+            },
+            {
+              "h2": "¿Necesito una ficha de Google?",
+              "p": [
+                "Depende de tu negocio. Google permite fichas a negocios que atienden clientes en un local o que visitan o entregan en el domicilio del cliente, y tiene reglas sobre cómo mostrar la dirección. Un negocio que atiende solo en línea normalmente no califica. Si no estás seguro, lo revisamos juntos antes de crear nada."
+              ]
+            }
+          ],
+          "examplesTitle": "Ejemplos de cómo podría verse",
+          "examples": [
+            [
+              "Un profesional con datos distintos en cada sitio",
+              "Su teléfono o su servicio principal cambian entre la web, las redes y los directorios. Unificamos los datos para que cualquier buscador lea lo mismo."
+            ],
+            [
+              "Una web que Google no puede leer bien",
+              "El texto importante está dentro de imágenes o la página tarda mucho en abrir en el celular. Lo pasamos a texto y aligeramos la página."
+            ],
+            [
+              "Un negocio sin respuestas a preguntas comunes",
+              "Sus clientes preguntan lo mismo por WhatsApp una y otra vez. Convertimos esas respuestas en una sección de preguntas frecuentes en su web."
+            ]
+          ],
+          "steps": [
+            "Nos compartes tu web, tus redes y, si la tienes, tu ficha de Google.",
+            "Revisamos cómo apareces hoy en Google y en búsquedas con IA.",
+            "Recibes por escrito qué arreglar primero, en orden de prioridad.",
+            "Aplicamos los cambios que acuerden contigo y revisamos de nuevo más adelante."
+          ],
+          "faq": [
+            [
+              "¿Pueden garantizar que aparezca en ChatGPT o en Google?",
+              "No. Nadie puede garantizarlo, porque Google y las IA deciden qué mostrar. Lo que sí hacemos es corregir lo que te estorba y mejorar lo que se puede controlar."
+            ],
+            [
+              "¿Qué es el SEO local?",
+              "Es mejorar cómo te encuentran las personas que buscan un servicio cerca de ellas o en su ciudad: tu ficha de Google, tus datos de contacto y una web clara sobre qué haces y dónde."
+            ],
+            [
+              "¿Cuánto demora en verse un resultado?",
+              "Los cambios en buscadores suelen tardar semanas o meses en notarse. No hay un plazo fijo, y desconfía de quien lo prometa."
+            ],
+            [
+              "¿Hay que hacer algo distinto para aparecer en ChatGPT o Gemini?",
+              "Según la documentación oficial, lo base es lo mismo: contenido útil, una web que se pueda leer y datos coherentes. Para ChatGPT, además, permitir el rastreador OAI-SearchBot en robots.txt."
+            ],
+            [
+              "¿Debo dejar que ChatGPT lea mi web?",
+              "Es decisión tuya. Permitir OAI-SearchBot ayuda a que tu sitio pueda aparecer en las respuestas de búsqueda de ChatGPT. Bloquear GPTBot solo evita que tu contenido se use para entrenar modelos; son dos permisos distintos."
+            ],
+            [
+              "¿Qué diferencia hay con una auditoría digital?",
+              "La auditoría revisa también tu WhatsApp y tus herramientas. Esta revisión se enfoca en cómo te encuentran en Google y en búsquedas con IA. Puedes pedir una o ambas."
+            ]
+          ],
+          "related": [
+            "websites",
+            "consulting",
+            "automation",
+            "training"
+          ]
+        }
+      }
+    }
   }
 }

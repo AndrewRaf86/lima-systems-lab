@@ -9,6 +9,15 @@ import { language } from '../src/demos.mjs';
 const out = process.env.LIMA_OUT || 'dist/v5-simple';
 const publish = process.env.LIMA_PUBLISH === '1';
 const robots = publish ? 'index, follow, max-image-preview:large' : site.robots;
+// Cookieless Vercel Web Analytics stays off until it is enabled in the Vercel dashboard.
+// Build with LIMA_ANALYTICS=1 to add the script and the contact-click events (v5-simple/analytics.mjs).
+const analytics = process.env.LIMA_ANALYTICS === '1';
+const ogImage = '/assets/og-lima-systems.jpg';
+const orgId = `${site.origin}/#organization`;
+const svcIds = ['consulting', 'training', 'automation', 'websites', 'software', 'visibility'];
+const seoCopy = Object.fromEntries(
+  ['es', 'en'].map((code) => [code, JSON.parse(readFileSync(`content/${code}.json`, 'utf8')).v5Simple.seo])
+);
 
 const esc = (s) =>
   String(s ?? '')
@@ -38,6 +47,7 @@ for (const f of [
   'miraflores-coast-800.webp',
   'dental-suite.webp',
   'dental-suite-700.webp',
+  'og-lima-systems.jpg',
 ]) {
   cpSync(`v5-simple/assets/${f}`, join(out, 'assets', f));
 }
@@ -45,6 +55,7 @@ cpSync('v5-simple/assets/fonts', join(out, 'assets/fonts'), { recursive: true })
 cpSync('v5-simple/site.css', join(out, 'site.css'));
 cpSync('v5-simple/demo.css', join(out, 'demo.css'));
 cpSync('v5-simple/nav.mjs', join(out, 'nav.mjs'));
+if (analytics) cpSync('v5-simple/analytics.mjs', join(out, 'analytics.mjs'));
 cpSync('inteligente/assess.mjs', join(out, 'assess.mjs'));
 cpSync('directo/clinic.mjs', join(out, 'clinic.mjs'));
 cpSync('src/demos.mjs', join(out, 'src/demos.mjs'));
@@ -102,6 +113,7 @@ const routeMap = {
     about: '/nosotros/',
     tools: '/herramientas/',
     dental: '/dental/',
+    ...Object.fromEntries(svcIds.map((id) => [`svc-${id}`, `/${seoCopy.es.pages[id].slug}`])),
   },
   en: {
     home: '/en/',
@@ -110,46 +122,38 @@ const routeMap = {
     about: '/en/about/',
     tools: '/en/tools/',
     dental: '/en/dental/',
+    ...Object.fromEntries(svcIds.map((id) => [`svc-${id}`, `/${seoCopy.en.pages[id].slug}`])),
   },
 };
 
-const allIndexable = [
-  routeMap.es.home,
-  routeMap.es.services,
-  routeMap.es.work,
-  routeMap.es.about,
-  routeMap.es.tools,
-  routeMap.es.dental,
-  routeMap.en.home,
-  routeMap.en.services,
-  routeMap.en.work,
-  routeMap.en.about,
-  routeMap.en.tools,
-  routeMap.en.dental,
-];
+const indexableKeys = ['home', 'services', 'work', 'about', 'tools', 'dental', ...svcIds.map((id) => `svc-${id}`)];
+const allIndexable = ['es', 'en'].flatMap((code) => indexableKeys.map((k) => routeMap[code][k]));
+
+const sitemapEntry = (key, code) => {
+  const es = site.origin + routeMap.es[key];
+  const en = site.origin + routeMap.en[key];
+  return `<url><loc>${site.origin + routeMap[code][key]}</loc><xhtml:link rel="alternate" hreflang="es-PE" href="${es}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${es}"/></url>`;
+};
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['es', 'en']
+  .flatMap((code) => indexableKeys.map((k) => sitemapEntry(k, code)))
+  .join('')}</urlset>`;
 
 if (publish) {
-  save('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+  // OAI-SearchBot (ChatGPT search) is named on purpose so the intent is visible in audits.
   save(
-    'sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allIndexable
-      .map((p) => `<url><loc>${site.origin + p}</loc></url>`)
-      .join('')}</urlset>`
+    'robots.txt',
+    `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`
   );
+  save('sitemap.xml', sitemapXml);
 } else {
   save('robots.txt', 'User-agent: *\nDisallow: /\n');
-  save(
-    'sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allIndexable
-      .map((p) => `<url><loc>${site.origin + p}</loc></url>`)
-      .join('')}</urlset>`
-  );
+  save('sitemap.xml', sitemapXml);
 }
 
 const jsonLd = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-function layout({ c, code, pageKey, title, description, mainHtml, extraScripts = [], schema = '' }) {
+function layout({ c, code, pageKey, title, description, mainHtml, extraScripts = [], schema = '', robotsOverride = '', bare = false }) {
   const s = c.v5Simple;
   const r = routeMap[code];
   const esPath = routeMap.es[pageKey];
@@ -170,8 +174,11 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="${esc(robots)}">
-  <link rel="canonical" href="${esc(canonical)}">
+  <meta name="robots" content="${esc(robotsOverride || robots)}">
+  ${
+    bare
+      ? ''
+      : `<link rel="canonical" href="${esc(canonical)}">
   <link rel="alternate" hreflang="es-PE" href="${esc(site.origin + esPath)}">
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enPath)}">
   <link rel="alternate" hreflang="x-default" href="${esc(site.origin + esPath)}">
@@ -181,12 +188,21 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
-  <meta property="og:image" content="${esc(site.origin)}/assets/miraflores-coast.webp">
+  <meta property="og:image" content="${esc(site.origin + ogImage)}">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="${esc(s.hero.photoAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(site.origin + ogImage)}">`
+  }
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   ${siteFontPreload}
   <link rel="stylesheet" href="/site.css">
   ${schema}
   <script type="module" src="/nav.mjs"></script>
+  ${analytics ? '<script type="module" src="/analytics.mjs"></script>' : ''}
   ${extraScripts.map((src) => `<script type="module" src="${esc(src)}"></script>`).join('')}
 </head>
 <body id="top">
@@ -197,8 +213,10 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
       <nav id="vs-nav" class="vs-nav" aria-label="${esc(s.nav.services)}">
         ${navItems
           .map(
-            ([key, href, label]) =>
-              `<a href="${esc(href)}" ${pageKey === key ? 'aria-current="page"' : ''}>${esc(label)}</a>`
+            ([key, href, label]) => {
+              const current = pageKey === key ? 'page' : key === 'services' && pageKey.startsWith('svc-') ? 'true' : '';
+              return `<a href="${esc(href)}" ${current ? `aria-current="${current}"` : ''}>${esc(label)}</a>`;
+            }
           )
           .join('')}
         <a href="#contact">${esc(s.nav.contact)}</a>
@@ -250,6 +268,9 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
           <a href="${esc(r.tools)}">${esc(s.nav.tools)}</a>
         </div>
       </div>
+      <nav class="vs-footer-svc" aria-label="${esc(seoCopy[code].index.footerLabel)}">
+        ${svcIds.map((id) => `<a href="${esc(r['svc-' + id])}">${esc(seoCopy[code].pages[id].nav)}</a>`).join('')}
+      </nav>
       <div class="vs-footer-bottom">
         <span>${esc(site.name)} · ${esc(s.footer.location)} · <span data-lima-clock>PET</span></span>
         <details class="vs-privacy">
@@ -263,6 +284,27 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
 </html>`;
 }
 
+const svcCard = (code, id, numberIndex) => {
+  const p = seoCopy[code].pages[id];
+  return `
+            <a class="vs-way-card" href="${esc(routeMap[code]['svc-' + id])}">
+              ${numberIndex === undefined ? '' : `<span class="vs-mono vs-vermilion-text">0${numberIndex + 1}</span>`}
+              <h3>${esc(p.nav)}</h3>
+              <p>${esc(p.cardBody)}</p>
+              <span class="vs-mono vs-vermilion-text">${esc(seoCopy[code].index.readMore)} →</span>
+            </a>`;
+};
+const svcIndexSection = (code, r, seo, tint) => `
+    <section class="vs-section${tint ? ' vs-section--tint' : ''}" id="guides">
+      <div class="vs-wrap">
+        <span class="vs-mono vs-vermilion-text">${esc(seo.index.eyebrow)}</span>
+        <h2>${esc(seo.index.title)}</h2>
+        <p class="vs-lead">${esc(seo.index.intro)}</p>
+        <div class="vs-four-grid vs-svc-grid">${svcIds.map((id, k) => svcCard(code, id, k)).join('')}
+        </div>
+      </div>
+    </section>`;
+
 for (const code of ['es', 'en']) {
   const c = language(code);
   const s = c.v5Simple;
@@ -270,9 +312,11 @@ for (const code of ['es', 'en']) {
   const w = i.work;
   const a = i.assess;
   const r = routeMap[code];
+  const seo = seoCopy[code];
 
   const org = {
     '@type': 'Organization',
+    '@id': orgId,
     name: site.name,
     url: site.origin,
     telephone: site.phone,
@@ -331,6 +375,8 @@ for (const code of ['es', 'en']) {
         </div>
       </div>
     </section>
+
+    ${svcIndexSection(code, r, seo, false)}
 
     <section class="vs-dark-band">
       <div class="vs-wrap">
@@ -406,6 +452,7 @@ for (const code of ['es', 'en']) {
   );
 
   // 2. SERVICES SUBPAGE (all verified services from content/*.json)
+  const catPages = { web: ['websites', 'visibility'], whatsapp: ['automation'], ia: ['consulting', 'training'], software: ['software'] };
   const servicesMain = `
     <section class="vs-subhero">
       <div class="vs-wrap">
@@ -430,6 +477,9 @@ for (const code of ['es', 'en']) {
                   <p>${esc(cat.body)}</p>
                   <p class="vs-ledger-example"><strong>${esc(i.exampleLabel)}:</strong> ${esc(cat.example)}</p>
                   <a class="vs-btn vs-btn--black" href="${esc(whatsapp(c, cat.intent))}">${chatIcon}<span>${esc(cat.cta)}</span></a>
+                  <p class="vs-small">${(catPages[cat.id] || [])
+                    .map((id) => `<a class="vs-text-cta" href="${esc(r['svc-' + id])}">${esc(seo.pages[id].nav)} →</a>`)
+                    .join(' ')}</p>
                 </div>
                 <ul class="vs-ledger-items">
                   ${cat.items
@@ -444,6 +494,7 @@ for (const code of ['es', 'en']) {
         </div>
       </div>
     </section>
+    ${svcIndexSection(code, r, seo, true)}
     <section class="vs-section" id="industries">
       <div class="vs-wrap">
         <h2>${esc(i.industriesTitle)}</h2>
@@ -484,8 +535,8 @@ for (const code of ['es', 'en']) {
       c,
       code,
       pageKey: 'services',
-      title: `${s.nav.services} | ${site.name}`,
-      description: s.subpages.servicesSubtitle,
+      title: s.subpages.servicesMetaTitle,
+      description: s.subpages.servicesMetaDescription,
       mainHtml: servicesMain,
       schema: jsonLd({
         '@context': 'https://schema.org',
@@ -574,7 +625,7 @@ for (const code of ['es', 'en']) {
       c,
       code,
       pageKey: 'work',
-      title: `${s.nav.work} | ${site.name}`,
+      title: s.subpages.workMetaTitle,
       description: s.subpages.workSubtitle,
       mainHtml: workMain,
     })
@@ -625,7 +676,7 @@ for (const code of ['es', 'en']) {
       c,
       code,
       pageKey: 'about',
-      title: `${s.nav.about} | ${site.name}`,
+      title: s.subpages.aboutMetaTitle,
       description: s.subpages.aboutSubtitle,
       mainHtml: aboutMain,
       schema: jsonLd({
@@ -702,10 +753,172 @@ for (const code of ['es', 'en']) {
       c,
       code,
       pageKey: 'tools',
-      title: `${s.nav.tools} | ${site.name}`,
+      title: s.subpages.toolsMetaTitle,
       description: s.subpages.toolsSubtitle,
       mainHtml: toolsMain,
       extraScripts: ['/assess.mjs'],
+    })
+  );
+
+  // 7. SERVICE-INTENT PAGES (one per distinct search need; copy lives in content/*.json -> v5Simple.seo)
+  svcIds.forEach((id) => {
+    const p = seo.pages[id];
+    const key = `svc-${id}`;
+    const canonical = site.origin + r[key];
+    const blocks = p.sections
+      .map(
+        (sec, idx) => `
+    <section class="vs-section${idx % 2 === 1 ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(sec.h2)}</h2>
+        ${sec.p.map((text) => `<p class="vs-body-p">${esc(text)}</p>`).join('')}
+        ${sec.ul && sec.ul.length ? `<ul class="vs-limits-ul">${sec.ul.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
+        ${
+          sec.links && sec.links.length
+            ? `<ul class="vs-limits-ul">${sec.links
+                .map(
+                  ([label, href]) =>
+                    `<li><a class="vs-text-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrowUpRight}</a></li>`
+                )
+                .join('')}</ul>`
+            : ''
+        }
+      </div>
+    </section>`
+      )
+      .join('');
+    const main = `
+    <section class="vs-subhero">
+      <div class="vs-wrap">
+        <a class="vs-back" href="${esc(r.services)}">← ${esc(seo.index.back)}</a>
+        <h1 class="vs-display-sm">${esc(p.h1)}</h1>
+        <p class="vs-lead">${esc(p.lead)}</p>
+        <div class="vs-actions">
+          <a class="vs-btn vs-btn--black vs-btn--lg" href="${esc(whatsapp(c, p.intent))}">${chatIcon}<span>${esc(p.cta)}</span></a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(emailLink)}">${esc(seo.index.emailCta)}</a>
+        </div>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint" id="answer">
+      <div class="vs-wrap vs-faq-wrap">
+        <span class="vs-mono vs-vermilion-text">${esc(seo.index.answerLabel)}</span>
+        <p class="vs-lead">${esc(p.answer)}</p>
+      </div>
+    </section>
+    ${blocks}
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(p.examplesTitle)}</h2>
+        <p class="vs-small">${esc(seo.index.examplesNote)}</p>
+        <ul class="vs-editorial-list">
+          ${p.examples.map(([name, text]) => `<li><strong>${esc(name)}.</strong> ${esc(text)}</li>`).join('')}
+        </ul>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap">
+        <h2>${esc(seo.index.stepsTitle)}</h2>
+        <ol class="vs-four-grid vs-process-ol">
+          ${p.steps
+            .map(
+              (st, idx) =>
+                `<li class="vs-way-card"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><p>${esc(st)}</p></li>`
+            )
+            .join('')}
+        </ol>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(seo.index.faqTitle)}</h2>
+        <div class="vs-faq-list">
+          ${p.faq.map(([q, ans]) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap">
+        <h2>${esc(seo.index.relatedTitle)}</h2>
+        <div class="vs-four-grid">${p.related.map((rid) => svcCard(code, rid)).join('')}
+        </div>
+      </div>
+    </section>`;
+
+    save(
+      r[key].slice(1) + 'index.html',
+      layout({
+        c,
+        code,
+        pageKey: key,
+        title: p.metaTitle,
+        description: p.metaDescription,
+        mainHtml: main,
+        schema: jsonLd({
+          '@context': 'https://schema.org',
+          '@graph': [
+            org,
+            {
+              '@type': 'Service',
+              '@id': `${canonical}#service`,
+              name: p.nav,
+              serviceType: p.nav,
+              description: p.metaDescription,
+              url: canonical,
+              provider: { '@id': orgId },
+              areaServed: [
+                { '@type': 'City', name: 'Lima' },
+                { '@type': 'Country', name: 'Peru' },
+              ],
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: s.nav.backHome, item: site.origin + r.home },
+                { '@type': 'ListItem', position: 2, name: s.nav.services, item: site.origin + r.services },
+                { '@type': 'ListItem', position: 3, name: p.nav, item: canonical },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: p.faq.map(([q, text]) => ({
+                '@type': 'Question',
+                name: q,
+                acceptedAnswer: { '@type': 'Answer', text },
+              })),
+            },
+          ],
+        }),
+      })
+    );
+  });
+}
+
+// 404 page (bilingual, never indexed). Vercel serves /404.html for unknown URLs.
+{
+  const c = language('es');
+  const notFound = `
+    <section class="vs-subhero">
+      <div class="vs-wrap">
+        <h1 class="vs-display-sm">No encontramos esa página / We could not find that page</h1>
+        <p class="vs-lead">Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos por WhatsApp. / The link may have changed. Go back to the home page or message us on WhatsApp.</p>
+        <div class="vs-actions">
+          <a class="vs-btn vs-btn--black vs-btn--lg" href="/">Inicio</a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="/en/">Home (English)</a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>WhatsApp</span></a>
+        </div>
+      </div>
+    </section>`;
+  save(
+    '404.html',
+    layout({
+      c,
+      code: 'es',
+      pageKey: 'home',
+      title: 'Página no encontrada | Lima Systems',
+      description: 'Página no encontrada.',
+      mainHtml: notFound,
+      robotsOverride: 'noindex, follow',
+      bare: true,
     })
   );
 }

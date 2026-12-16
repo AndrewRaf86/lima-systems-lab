@@ -909,7 +909,8 @@
     "launchDental": "Hi, I’d like help with my dental clinic website and inquiries.",
     "globalDental": "Hi, I’d like a bilingual proposal for my dental clinic.",
     "quoteDental": "Hi, I already know what needs fixing on my dental clinic’s website or inquiries and would like a direct quote.",
-    "supportDental": "Hi, I would like to ask about monthly support for my dental clinic’s website."
+    "supportDental": "Hi, I would like to ask about monthly support for my dental clinic’s website.",
+    "consulting": "Hello, I would like AI advice for my case. Here is what I need: "
   },
   "demo": {
     "title": "Try an example",
@@ -1122,8 +1123,8 @@
     }
   },
   "v5Simple": {
-    "metaTitle": "Lima Systems | Websites, WhatsApp and Practical AI from Lima, Peru",
-    "metaDescription": "Websites, organized WhatsApp, automation, practical AI and custom software for businesses, entrepreneurs and professionals in Peru and abroad.",
+    "metaTitle": "Lima Systems | AI, automation and websites in Lima, Peru",
+    "metaDescription": "AI consulting and training, process and WhatsApp automation, websites and custom software for individuals and companies in Lima and across Peru.",
     "nav": {
       "services": "Services",
       "work": "Projects",
@@ -1196,7 +1197,12 @@
       "aboutTitle": "About Lima Systems & how we work",
       "aboutSubtitle": "How we work, how we quote and answers to common questions.",
       "toolsTitle": "Quick assessment",
-      "toolsSubtitle": "Choose your goal and profile to see a suggested starting point and prepare a WhatsApp message."
+      "toolsSubtitle": "Choose your goal and profile to see a suggested starting point and prepare a WhatsApp message.",
+      "servicesMetaTitle": "AI, websites and custom software services in Lima | Lima Systems",
+      "servicesMetaDescription": "AI consulting and training, automation, websites, custom software and technical support, with examples of each service. For individuals and companies in Peru.",
+      "workMetaTitle": "Projects and demonstration cases | Lima Systems",
+      "aboutMetaTitle": "About us and how we work | Lima Systems",
+      "toolsMetaTitle": "Quick assessment for your business | Lima Systems"
     },
     "footer": {
       "location": "Miraflores, Lima, Peru",
@@ -1303,6 +1309,636 @@
       "body": "Start with a digital audit. We review your website, Google, WhatsApp and tools, and tell you what to improve first and why.",
       "cta": "Request an audit"
     },
-    "faqStart": "Use the quick assessment in the Assessment section or write to us. We start by reviewing what you already have and tell you what to improve first."
+    "faqStart": "Use the quick assessment in the Assessment section or write to us. We start by reviewing what you already have and tell you what to improve first.",
+    "seo": {
+      "index": {
+        "eyebrow": "Services in detail",
+        "title": "A page for each thing you might need",
+        "intro": "If you already know what you are looking for, go straight to it. Each page explains what is included, how we work and answers the most common questions.",
+        "footerLabel": "Services in detail",
+        "readMore": "See the page",
+        "back": "Services",
+        "answerLabel": "Short answer",
+        "examplesNote": "These are examples to help you picture your case. They are not our clients.",
+        "stepsTitle": "How we work",
+        "relatedTitle": "Other services that may help",
+        "faqTitle": "Frequently asked questions",
+        "contactNote": "Message us on WhatsApp or by email. We answer you directly from Lima.",
+        "emailCta": "Write by email"
+      },
+      "pages": {
+        "consulting": {
+          "slug": "en/services/ai-consulting/",
+          "nav": "AI consulting and advice",
+          "cardBody": "Personal advice on where AI saves you time and how to put it to work.",
+          "metaTitle": "AI Consulting in Lima, Peru | Lima Systems",
+          "metaDescription": "AI consulting and personal advice for individuals, professionals and companies in Lima and across Peru. We find where AI saves time, test it small and guide you.",
+          "h1": "AI consulting and advice in Lima, Peru",
+          "lead": "We help you decide where to use AI in your work or business, test it on one small case and put it to work, without selling tools you do not need.",
+          "cta": "Ask for AI advice",
+          "intent": "consulting",
+          "answer": "AI consulting means looking at how you work today, finding the tasks where artificial intelligence really saves time, testing them on one small case and helping you put them into practice. We work with individuals, independent professionals, entrepreneurs and companies, remotely, in English or Spanish.",
+          "sections": [
+            {
+              "h2": "Who is this advice for?",
+              "p": [
+                "Anyone who feels AI could help but does not know where to start or whom to trust to get started."
+              ],
+              "ul": [
+                "Independent professionals who want to organize their work and answer clients faster.",
+                "Entrepreneurs and business owners without a technology team.",
+                "Teams and companies that already tried ChatGPT on their own and want to use it with judgment.",
+                "People who want personal guidance without technical jargon."
+              ]
+            },
+            {
+              "h2": "What it includes",
+              "p": [
+                "Every case is different, but a consultation usually goes through these stages:"
+              ],
+              "ul": [
+                "A conversation to understand what you do, who you work with and what takes up your time.",
+                "A review of your repeated tasks and the tools you already use.",
+                "A written proposal on where AI makes sense and where it does not.",
+                "A test on one small case, to see whether it works before investing more.",
+                "Clear rules of use: what information is never shared with an AI tool and how results are checked."
+              ]
+            },
+            {
+              "h2": "When AI is not the answer",
+              "p": [
+                "Sometimes the problem is not technology but order. If inquiries get lost because there is no record, a well-built spreadsheet solves more than any AI assistant. If we can fix it without AI, we will tell you.",
+                "We also do not recommend using AI with highly sensitive information before defining which data goes in and who reviews it."
+              ]
+            },
+            {
+              "h2": "Your information and your data",
+              "p": [
+                "We do not need your passwords or your clients' private data to get started. If a project needs personal data, we agree on it in writing first and take Peru's personal data protection law (Law 29733) into account."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "An independent accountant",
+              "Answers the same client questions every week. We prepare model replies and a step to review drafts with AI before sending them."
+            ],
+            [
+              "A small academy",
+              "Wants to prepare materials faster. We define which part the AI does and which part the teacher always reviews."
+            ],
+            [
+              "A shop with orders by WhatsApp",
+              "Loses orders between messages. We set up a simple record and a reminder so none goes unanswered."
+            ]
+          ],
+          "steps": [
+            "You tell us your case by WhatsApp or email.",
+            "We talk by video call or WhatsApp and review what you already have.",
+            "You receive in writing what to test first, the scope, the timeline and the total price.",
+            "We start with one small case and adjust based on what we learn."
+          ],
+          "faq": [
+            [
+              "How much does AI consulting cost?",
+              "It depends on the case, so we do not publish fixed prices. Before we start we send you the scope, the timeline and the total price in writing, with the proper invoice or receipt."
+            ],
+            [
+              "Do I need to know about technology to hire this advice?",
+              "No. We explain each step in plain words. What matters is that you save time and serve people better, not the name of the tool."
+            ],
+            [
+              "Do you only work in Lima?",
+              "We work remotely with clients across Peru and in other countries, in English or Spanish. Meetings are by video call or WhatsApp."
+            ],
+            [
+              "Can you guarantee results?",
+              "We do not promise specific results, because they depend on your case and how the tool is used. What we do is start with a small test so you can decide with evidence before investing more."
+            ],
+            [
+              "Which AI tool should I use: ChatGPT, Gemini or something else?",
+              "It depends on the task. We start with what you already use, or with free options when they are enough, and recommend a paid one only when it is justified."
+            ],
+            [
+              "Can you teach me to do it myself instead of doing it for me?",
+              "Yes. We offer AI classes and workshops, one-to-one or for teams. You can combine advice with training."
+            ]
+          ],
+          "related": [
+            "training",
+            "automation",
+            "visibility",
+            "software"
+          ]
+        },
+        "training": {
+          "slug": "en/services/ai-training/",
+          "nav": "AI and ChatGPT training",
+          "cardBody": "One-to-one classes and workshops on AI and ChatGPT, with examples from your field.",
+          "metaTitle": "ChatGPT and AI Training in Lima, Peru | Lima Systems",
+          "metaDescription": "Private classes and practical workshops on AI and ChatGPT for professionals, teachers, teams and companies in Lima and Peru. Examples from your field, by video call.",
+          "h1": "ChatGPT and AI training in Lima: practical classes and workshops",
+          "lead": "Learn to use artificial intelligence with real tasks from your work. One-to-one classes for a single person and workshops for teams, without technical jargon.",
+          "cta": "Ask about training",
+          "intent": "training",
+          "answer": "We teach how to use ChatGPT and other AI tools with real tasks: writing, summarizing, organizing information, preparing materials and checking what the AI answers. There are one-to-one classes for a single person and workshops for teams and companies. You do not need to code or have any previous experience.",
+          "sections": [
+            {
+              "h2": "Private ChatGPT classes and team workshops",
+              "p": [
+                "Pick the format that suits you:"
+              ],
+              "ul": [
+                "One-to-one class: one person, with their own tasks and at their own pace. Designed for independent professionals, teachers and entrepreneurs.",
+                "Team workshop: several people from the same business, with examples from their field and their usual documents.",
+                "Company training: with a formal proposal, scope and timelines in writing."
+              ]
+            },
+            {
+              "h2": "What you learn",
+              "p": [
+                "We focus on what you will use on Monday morning:"
+              ],
+              "ul": [
+                "Writing clear instructions so the AI gives you useful answers.",
+                "Checking what it answers: how to spot mistakes and invented facts before you use them.",
+                "Preparing emails, proposals, presentations and class materials faster.",
+                "Summarizing long documents and organizing information in tables.",
+                "Knowing what information you should not share with an AI tool."
+              ]
+            },
+            {
+              "h2": "What you need to start",
+              "p": [
+                "A computer or a phone with internet. The free versions of the tools are enough to begin; if a paid one becomes worth it later, we explain why.",
+                "Classes are by video call, in English or Spanish."
+              ]
+            },
+            {
+              "h2": "Using AI with judgment",
+              "p": [
+                "AI makes mistakes and states them with great confidence. That is why we teach how to verify figures, rules and important facts with reliable sources before using them, and how to start with low-risk tasks."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "A teacher",
+              "Learns to prepare worksheets and exercises with AI and to check that the content is correct before taking it to class."
+            ],
+            [
+              "An independent professional",
+              "Practices with their own proposal drafts to write faster without losing their own style."
+            ],
+            [
+              "An administrative team",
+              "Learns to summarize meetings and organize orders and follow-ups with AI, with clear rules about which data is never shared."
+            ]
+          ],
+          "steps": [
+            "You tell us who will learn and what they need it for.",
+            "We choose the format: one-to-one class, workshop or company training.",
+            "You receive the content, the length and the total price in writing.",
+            "We practice with your own examples and you keep the guidelines in writing."
+          ],
+          "faq": [
+            [
+              "How much does a ChatGPT or AI class cost?",
+              "It depends on the format and how many people take part, so we do not publish fixed prices. We send you the content, the length and the total price in writing before we start."
+            ],
+            [
+              "Do I need to know how to code?",
+              "No. Everything is done in plain language. We start from where you are, even if you have never used ChatGPT."
+            ],
+            [
+              "Are classes in person or online?",
+              "We work remotely, by video call. That lets us serve people and teams in Lima, in other parts of Peru and abroad."
+            ],
+            [
+              "Can I learn using only the free versions?",
+              "Yes, they are enough to start. If a paid version really saves you time later, we explain it with examples."
+            ],
+            [
+              "Is it safe to use ChatGPT with my clients' data?",
+              "It depends on which data and how you set up the tool. In training we define what information is never shared and how to work with examples that contain no real data."
+            ],
+            [
+              "Can you train my whole team in one workshop?",
+              "Yes. We build the workshop with examples from your field. For several people we prepare a formal proposal with scope and timelines in writing."
+            ]
+          ],
+          "related": [
+            "consulting",
+            "automation",
+            "websites",
+            "visibility"
+          ]
+        },
+        "automation": {
+          "slug": "en/services/automation/",
+          "nav": "Process and WhatsApp automation",
+          "cardBody": "Fewer repeated tasks and better WhatsApp service, with a person always in charge.",
+          "metaTitle": "WhatsApp and Process Automation in Lima, Peru | Lima Systems",
+          "metaDescription": "Automation of repeated tasks and WhatsApp customer service for businesses in Lima and Peru: forms, spreadsheets, alerts and model replies, with a person in charge.",
+          "h1": "Process and WhatsApp automation for businesses in Peru",
+          "lead": "We connect forms, spreadsheets, emails and alerts so repeated tasks run on their own, and we organize your WhatsApp service so no inquiry gets lost.",
+          "cta": "Simplify a task",
+          "intent": "automation",
+          "answer": "Automating means making a repeated task run on its own or in half the time: moving form data into a sheet, sending an alert when an order comes in, building a weekly report. On WhatsApp we start simple: messages and model replies, an inquiry log and a person on your team always in charge. If an AI assistant makes sense, we start with one small, supervised case.",
+          "sections": [
+            {
+              "h2": "What can be automated",
+              "p": [
+                "We start with one task you do by hand today and repeat often:"
+              ],
+              "ul": [
+                "Website forms that flow into a spreadsheet by themselves, with an email or WhatsApp alert.",
+                "A log of inquiries and quotes, so you can see what is pending.",
+                "Weekly reports on orders, sales or inquiries.",
+                "Reminders and follow-ups for people who already wrote to you."
+              ]
+            },
+            {
+              "h2": "WhatsApp to serve people better",
+              "p": [
+                "Many businesses ask for a WhatsApp bot when what they need is to stop losing inquiries. For most, the first step is organizing: welcome and away messages, model replies, labels and a record of who still needs an answer.",
+                "The WhatsApp Business API is another option. It is used through an authorized provider and has its own rules: for example, approved templates to message a customer first and a 24-hour window for free-form replies. It only makes sense when your message volume justifies it."
+              ]
+            },
+            {
+              "h2": "With a person always in charge",
+              "p": [
+                "Your team keeps control of the conversation. We recommend telling the customer when a reply is automatic, and we do not send mass messages to people who did not ask you for information: it goes against WhatsApp's rules and hurts your reputation.",
+                "AI assistants that answer using your business information are a new service for us. We start with one small case and a person always supervises them."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "A real estate agency",
+              "Every interested person is logged with the date of last contact, and the agent gets an alert when someone has gone days without a reply."
+            ],
+            [
+              "A gym",
+              "The most common questions about plans and schedules have a model reply ready, so the team answers in seconds and in the same tone."
+            ],
+            [
+              "A construction company",
+              "Quotes are logged in one place and a weekly report shows which ones are still pending."
+            ]
+          ],
+          "steps": [
+            "We choose one task you do by hand today and repeat often.",
+            "We write down how it is done today, step by step.",
+            "We automate the minimum and test it with real cases.",
+            "We check that it really saves time and adjust."
+          ],
+          "faq": [
+            [
+              "Can you build a WhatsApp chatbot for my business?",
+              "First we check whether you need one. Often, organizing messages, model replies and an inquiry log solves more than a bot. If an AI assistant makes sense, we start with one small case supervised by a person."
+            ],
+            [
+              "How much does it cost to automate a process?",
+              "It depends on the task and the tools you already use, so we do not publish fixed prices. We send you the scope, the timeline and the total price in writing before we start."
+            ],
+            [
+              "Do I need WhatsApp Business?",
+              "To serve customers, the WhatsApp Business app is usually the best starting point: it offers quick replies, labels, and welcome and away messages."
+            ],
+            [
+              "Will my customers know the reply is automatic?",
+              "We recommend they do. A clearly labeled automatic reply builds more trust than one pretending to be a person."
+            ],
+            [
+              "What tools do you work with?",
+              "We pick the simplest one that solves your case, starting with what you already use: spreadsheets, forms, email and well-known automation tools."
+            ],
+            [
+              "How long does it take?",
+              "We start with one small task to show results soon. The exact timeline is in writing in the proposal."
+            ]
+          ],
+          "related": [
+            "consulting",
+            "software",
+            "websites",
+            "training"
+          ]
+        },
+        "websites": {
+          "slug": "en/services/websites/",
+          "nav": "Websites",
+          "cardBody": "Clear sites that are fast on a phone and easy to find, with a WhatsApp button.",
+          "metaTitle": "Website Design in Lima, Peru | Lima Systems",
+          "metaDescription": "Clear websites that are fast on mobile and easy to find, for businesses, professionals and entrepreneurs in Lima and Peru, with a WhatsApp contact button.",
+          "h1": "Websites for businesses and professionals in Lima, Peru",
+          "lead": "We build new sites and improve the ones you already have: clear, fast on a phone, in Spanish, English or both, and ready for people to find you and write to you.",
+          "cta": "Get a website quote",
+          "intent": "web",
+          "answer": "A good website does three things: it looks good on a phone, it explains in a few lines what you do and who you help, and it lets a customer write to you in one tap, for example on WhatsApp. We build websites, online stores and landing pages, and improve the ones that already exist.",
+          "sections": [
+            {
+              "h2": "What we can do for your website",
+              "p": [],
+              "ul": [
+                "New sites for businesses, professionals and entrepreneurs.",
+                "Improvements to an existing site: clearer text, better reading on a phone, correct contact details.",
+                "Online stores and landing pages to sell a product or promote a service.",
+                "Spanish and English versions when you serve customers in other countries."
+              ]
+            },
+            {
+              "h2": "What makes a website good",
+              "p": [
+                "These are the criteria we work with:"
+              ],
+              "ul": [
+                "It loads fast on a phone, which is where most people will see it.",
+                "It says clearly what you do, for whom and where, without generic phrases.",
+                "It has a visible contact button, such as WhatsApp, email or phone.",
+                "It uses your own text and real details, not a template full of filler.",
+                "It is easy to read and use: good contrast, legible type and buttons that are easy to tap."
+              ]
+            },
+            {
+              "h2": "So Google can find it",
+              "p": [
+                "We leave the site ready for search engines to read it: clear titles and descriptions, well-ordered headings, consistent contact details and a sitemap. Nobody can guarantee a Google ranking, but the obstacles can be removed. More detail on our Google and AI search visibility page."
+              ]
+            },
+            {
+              "h2": "Published work",
+              "p": [
+                "On the projects page you can see the sites we have published and one fictional demonstration, each labeled as such. If you run a dental clinic, we also prepared a sample walkthrough."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "A travel agency",
+              "A site with its offer in English and Spanish, to serve customers inside and outside Peru."
+            ],
+            [
+              "A shop",
+              "A clear catalog with orders by WhatsApp, without forcing the customer to create an account."
+            ],
+            [
+              "An independent professional",
+              "A personal page that explains their services and shows their work, with a direct button to message them."
+            ]
+          ],
+          "steps": [
+            "You tell us what you do and what you want to happen when someone visits your site.",
+            "We review what you already have: site, Google listing, social media and contact details.",
+            "You receive in writing the scope, the timeline, the total price and what is not included.",
+            "We build, you review, and we publish only when you approve."
+          ],
+          "faq": [
+            [
+              "How much does a website cost in Peru?",
+              "It depends on the scope: how many pages, how many languages, whether it includes an online store. That is why we do not publish fixed prices. We send you the total price in writing before we start, with the proper invoice or receipt."
+            ],
+            [
+              "How long does it take to build a website?",
+              "It depends on the size and on how quickly we get your text and photos. The exact timeline is in writing in the proposal."
+            ],
+            [
+              "Can you improve the website I already have?",
+              "Yes. Often it is better to improve what exists before redoing everything. We review your site and tell you what to change first."
+            ],
+            [
+              "Do you build online stores?",
+              "Yes, online stores and landing pages. We can keep orders on WhatsApp if that is the simplest option for your business."
+            ],
+            [
+              "Will my site show up on Google?",
+              "We do what is needed so Google can read it and your details are correct. No agency can guarantee a position in search results."
+            ],
+            [
+              "Can you build the site in Spanish and English?",
+              "Yes. We work in both languages and prepare each version with its own text, not an unreviewed machine translation."
+            ]
+          ],
+          "related": [
+            "visibility",
+            "automation",
+            "software",
+            "consulting"
+          ]
+        },
+        "software": {
+          "slug": "en/services/custom-software/",
+          "nav": "Custom software",
+          "cardBody": "Simple apps and tools built around how you work, starting with the essentials.",
+          "metaTitle": "Custom Software Development in Lima, Peru | Lima Systems",
+          "metaDescription": "Simple web and mobile apps, dashboards and internal tools built around how you work, starting with the essentials. For companies and professionals in Lima and Peru.",
+          "h1": "Custom software development in Lima, Peru",
+          "lead": "When no off-the-shelf program fits how you work, we build a simple one: the essentials first, and we expand it based on what you actually use.",
+          "cta": "Evaluate a tool",
+          "intent": "custom",
+          "answer": "Custom software is a program built for the way your business works. It makes sense when no off-the-shelf program fits, or when you lose a lot of time moving data from one place to another. We start with a small first version, you test it with your team, and only then do we expand it.",
+          "sections": [
+            {
+              "h2": "When custom software makes sense and when it does not",
+              "p": [
+                "Not everything needs a new system. If a tidy spreadsheet or an existing program solves your case, we will tell you, because it is cheaper and faster."
+              ],
+              "ul": [
+                "It makes sense when your process is your own and no program covers it well.",
+                "It makes sense when a task repeats many times and is done by hand or across several files.",
+                "It does not make sense when the problem is order, not technology.",
+                "It does not make sense when an existing program does 90% of what you need."
+              ]
+            },
+            {
+              "h2": "What we can build",
+              "p": [],
+              "ul": [
+                "Simple web or mobile apps, starting with the essentials.",
+                "Dashboards to check opportunities, orders or pending items from a phone.",
+                "Internal tools for your team, such as a quote log.",
+                "Internal assistants that consult your own manuals and documents, supervised by a person.",
+                "Simple reports with your numbers so you can decide with information."
+              ]
+            },
+            {
+              "h2": "How we run a project",
+              "p": [
+                "We define the scope, the timeline, the total price and what is not included, in writing. We build a minimal first version, you test it and we adjust. Afterward you can continue with monthly support: maintenance, changes and questions, as agreed in writing."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "A construction company",
+              "A quote log where you can see at a glance which quotes are pending, sent or approved."
+            ],
+            [
+              "A sales team",
+              "A dashboard that opens on a phone to review opportunities and record the last contact."
+            ],
+            [
+              "A restaurant",
+              "A weekly orders report that builds itself from the data already being recorded."
+            ]
+          ],
+          "steps": [
+            "You tell us which process you want to improve and how you do it today.",
+            "We assess whether custom software, a spreadsheet or an existing program fits best.",
+            "You receive in writing the scope, the timeline, the total price and what is not included.",
+            "We deliver a small first version, you test it and we expand it."
+          ],
+          "faq": [
+            [
+              "How much does custom software cost in Peru?",
+              "It depends on what the program does and how many people use it, so we do not publish fixed prices. Starting with a minimal version helps control cost. We send you the total price in writing before we start."
+            ],
+            [
+              "How long does it take?",
+              "It depends on the scope. A simple first version can be tested sooner than a full system. The exact timeline is in writing in the proposal."
+            ],
+            [
+              "Can you connect it to the tools I already use?",
+              "It depends on whether those tools allow connections to others. We check this when assessing your case, before quoting."
+            ],
+            [
+              "What happens after it is delivered?",
+              "You can continue with monthly technology support: maintenance, changes and questions, as agreed in writing. Who owns what is defined in the proposal."
+            ],
+            [
+              "Is a mobile app or a web app better?",
+              "To start, a web app that works well on a phone is usually simpler. We decide based on how your team works."
+            ],
+            [
+              "Do you work with companies outside Lima or abroad?",
+              "Yes. We work remotely with clients across Peru and in other countries, in English or Spanish."
+            ]
+          ],
+          "related": [
+            "automation",
+            "consulting",
+            "websites",
+            "visibility"
+          ]
+        },
+        "visibility": {
+          "slug": "en/services/search-visibility/",
+          "nav": "Google and AI search visibility",
+          "cardBody": "A review of how you are found on Google, on Maps and in ChatGPT or Gemini answers.",
+          "metaTitle": "Get Found on Google and ChatGPT in Lima | Lima Systems",
+          "metaDescription": "We review how people find you on Google, Google Maps and AI search such as ChatGPT and Gemini. Correct details, a clear website and good practice, no false promises.",
+          "h1": "Google and AI search visibility for businesses in Lima",
+          "lead": "We review how your customers find you today on Google, on Google Maps and in ChatGPT or Gemini answers, and fix what gets in the way.",
+          "cta": "Review how I am found",
+          "intent": "visibility",
+          "answer": "Showing up on Google, on Maps or in a ChatGPT or Gemini answer depends on the same things: your information is correct and consistent everywhere, your website clearly explains what you do, where and for whom, and search engines can read it. Nobody can guarantee a ranking or a mention in an AI answer; what can be done is removing the obstacles.",
+          "sections": [
+            {
+              "h2": "What Google and OpenAI say",
+              "p": [
+                "Google states that to appear in its AI search features no special markup is needed: the same good search practices apply as always.",
+                "OpenAI states that for a site to appear in ChatGPT search results, its robots.txt should allow the OAI-SearchBot crawler. That crawler is separate from GPTBot, which is used to train models: you can decide on each one separately."
+              ],
+              "links": [
+                [
+                  "Google's documentation on AI features in Search",
+                  "https://developers.google.com/search/docs/appearance/ai-features"
+                ],
+                [
+                  "OpenAI's documentation on its crawlers",
+                  "https://platform.openai.com/docs/bots"
+                ]
+              ]
+            },
+            {
+              "h2": "What we review",
+              "p": [
+                "A visibility review covers what is under your control:"
+              ],
+              "ul": [
+                "Your Google listing, if your business qualifies for one, with correct and complete details.",
+                "That your name, phone, email and services are the same on your website, social media and directories.",
+                "Clear titles, descriptions and headings on each important page.",
+                "That your site loads fast on a phone and search engines can read it, with a correct sitemap and robots.txt.",
+                "That your site answers real customer questions in its own words, not generic phrases.",
+                "Structured data that describes your business, using only true information."
+              ]
+            },
+            {
+              "h2": "What we do not do",
+              "p": [
+                "We do not buy reviews or links, we do not invent testimonials and we do not write text to trick a search engine or an AI. Reviews count when they come from real customers, and the best signal is a clear website and consistent details.",
+                "We also do not promise to rank first. Changes on Google take weeks or months to show, and AI answers change from one query to the next."
+              ]
+            },
+            {
+              "h2": "Do I need a Google listing?",
+              "p": [
+                "It depends on your business. Google allows listings for businesses that serve customers at a location, or that visit or deliver to the customer's address, and it has rules about how the address is shown. A business that serves people only online usually does not qualify. If you are not sure, we check together before creating anything."
+              ]
+            }
+          ],
+          "examplesTitle": "Examples of how it could look",
+          "examples": [
+            [
+              "A professional with different details everywhere",
+              "Their phone or main service changes between the website, social media and directories. We unify the details so any search engine reads the same thing."
+            ],
+            [
+              "A site Google cannot read well",
+              "The important text sits inside images, or the page takes too long to open on a phone. We turn it into text and lighten the page."
+            ],
+            [
+              "A business with no answers to common questions",
+              "Its customers ask the same thing on WhatsApp again and again. We turn those answers into a frequently asked questions section on its site."
+            ]
+          ],
+          "steps": [
+            "You share your website, your social media and, if you have one, your Google listing.",
+            "We review how you appear today on Google and in AI search.",
+            "You receive in writing what to fix first, in priority order.",
+            "We apply the changes we agree on and check again later."
+          ],
+          "faq": [
+            [
+              "Can you guarantee that I will show up on ChatGPT or Google?",
+              "No. Nobody can, because Google and the AI tools decide what to show. What we do is fix what gets in your way and improve what you can control."
+            ],
+            [
+              "What is local SEO?",
+              "It is improving how people searching for a service near them or in their city find you: your Google listing, your contact details and a clear website about what you do and where."
+            ],
+            [
+              "How long until I see results?",
+              "Changes in search engines usually take weeks or months to show. There is no fixed timeline, and be wary of anyone who promises one."
+            ],
+            [
+              "Is there anything different to do to appear in ChatGPT or Gemini?",
+              "According to the official documentation, the base is the same: useful content, a site that can be read and consistent details. For ChatGPT, also allow the OAI-SearchBot crawler in robots.txt."
+            ],
+            [
+              "Should I let ChatGPT read my website?",
+              "It is your decision. Allowing OAI-SearchBot helps your site appear in ChatGPT search answers. Blocking GPTBot only keeps your content from being used to train models; they are two separate permissions."
+            ],
+            [
+              "How is this different from a digital audit?",
+              "The audit also reviews your WhatsApp and your tools. This review focuses on how you are found on Google and in AI search. You can ask for one or both."
+            ]
+          ],
+          "related": [
+            "websites",
+            "consulting",
+            "automation",
+            "training"
+          ]
+        }
+      }
+    }
   }
 }

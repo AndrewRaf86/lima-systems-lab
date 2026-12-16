@@ -1,5 +1,5 @@
 // Browser checks for Version 05. Run against a local static build:
-//   node v5-simple/build.mjs && python3 -m http.server 8185 --directory dist/v5-simple
+//   npm run build && python3 -m http.server 8185 --directory dist
 //   BASE=http://127.0.0.1:8185 node v5-simple/check.cjs   (needs Playwright and axe-core available)
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -7,6 +7,10 @@ const base = process.env.BASE || 'http://127.0.0.1:8185';
 const shots = process.env.SHOTS; // optional folder for screenshots
 const pairs = [['/', '/en/'], ['/servicios/', '/en/services/'], ['/proyectos/', '/en/work/'], ['/nosotros/', '/en/about/'],
   ['/herramientas/', '/en/tools/'], ['/dental/', '/en/dental/'], ['/dental/demo/', '/en/dental/demo/']];
+// Service-intent pages come from the shared copy so the check follows any slug change.
+const seoEs = require('../content/es.json').v5Simple.seo.pages;
+const seoEn = require('../content/en.json').v5Simple.seo.pages;
+for (const id of Object.keys(seoEs)) pairs.push(['/' + seoEs[id].slug, '/' + seoEn[id].slug]);
 const widths = [320, 390, 768, 1024, 1440];
 const WA = 'https://wa.me/51964312984';
 (async () => {
