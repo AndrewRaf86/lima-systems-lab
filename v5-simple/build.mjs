@@ -9,9 +9,7 @@ import { language } from '../src/demos.mjs';
 const out = process.env.LIMA_OUT || 'dist/v5-simple';
 const publish = process.env.LIMA_PUBLISH === '1';
 const robots = publish ? 'index, follow, max-image-preview:large' : site.robots;
-// Cookieless Vercel Web Analytics stays off until it is enabled in the Vercel dashboard.
-// Build with LIMA_ANALYTICS=1 to add the script and the contact-click events (v5-simple/analytics.mjs).
-const analytics = process.env.LIMA_ANALYTICS === '1';
+const analytics = publish && process.env.LIMA_ANALYTICS !== '0';
 const ogImage = '/assets/og-lima-systems.jpg';
 const orgId = `${site.origin}/#organization`;
 const svcIds = ['consulting', 'training', 'automation', 'websites', 'software', 'visibility'];

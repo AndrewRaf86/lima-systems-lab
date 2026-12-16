@@ -167,6 +167,7 @@ for (const code of ['es', 'en']) {
   <link rel="stylesheet" href="/site.css">
   ${landingSchema}
   <script type="module" src="/nav.mjs"></script>
+  ${publish && process.env.LIMA_ANALYTICS !== '0' ? '<script type="module" src="/analytics.mjs"></script>' : ''}
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${esc(c.nav.skip)}</a>
