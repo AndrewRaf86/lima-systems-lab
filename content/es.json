@@ -653,12 +653,12 @@
         "start": {
           "label": "No sé por dónde empezar",
           "phrase": "saber por dónde empezar",
-          "title": "Empezar por una auditoría digital",
+          "title": "Empezar por una revisión de tu negocio",
           "body": "Es lo más común, y está bien. Revisamos lo que ya tienes (web, Google, WhatsApp, herramientas) y te decimos qué mejorar primero y por qué.",
           "steps": [
             "Nos cuentas qué hace tu negocio o qué quieres lograr.",
             "Revisamos lo que ya tienes funcionando.",
-            "Recibes prioridades claras y un plan por escrito."
+            "Recibes una lista corta de prioridades claras."
           ]
         },
         "customers": {

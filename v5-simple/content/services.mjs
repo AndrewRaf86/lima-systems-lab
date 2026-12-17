@@ -249,7 +249,7 @@ export const services = {
         p: ['Definimos por escrito el alcance, el plazo, el precio total y lo que no incluye. Construimos una primera versión mínima, la pruebas con tu equipo y ajustamos. Documentamos lo entregado para que no dependas de una sola persona.'],
         ul: [
           'Aplicaciones web simples que funcionan bien en el celular.',
-          'Herramientas internas, como un registro de cotizaciones o un panel de pendientes.',
+          'Herramientas internas, como un registro de cotizaciones o una lista de pendientes.',
           'Reportes con tus propios números para decidir con información.',
           'Conexiones entre las herramientas que ya usas, cuando estas permiten integraciones.',
         ],

@@ -653,12 +653,12 @@
         "start": {
           "label": "I don’t know where to start",
           "phrase": "knowing where to start",
-          "title": "Start with a digital audit",
+          "title": "Start with a business review",
           "body": "This is the most common situation, and it’s fine. We review what you already have (website, Google, WhatsApp, tools) and tell you what to improve first and why.",
           "steps": [
             "You tell us what your business does or what you want to achieve.",
             "We review what you already have working.",
-            "You get clear priorities and a written plan."
+            "You get a short list of clear priorities."
           ]
         },
         "customers": {

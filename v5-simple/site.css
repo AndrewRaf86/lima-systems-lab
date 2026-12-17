@@ -344,7 +344,7 @@ a.vs-way-card:hover { transform: translateY(-2px); background: var(--bone); }
     flex-direction: column;
     align-items: stretch;
   }
-  .vs-nav.is-open { display: flex; }
+  .vs-nav.is-open { display: flex; max-height: calc(100dvh - 77px); overflow-y: auto; overscroll-behavior: contain; }
   .vs-nav a { border-bottom: 1px solid var(--rule); padding: 12px 0; }
   .vs-four-grid { grid-template-columns: repeat(2, 1fr); }
   .vs-hero-lower, .vs-feature-spread, .vs-founder-grid, .vs-ledger-body, .vs-archive-row, .vs-brief-sheet, .vs-closing-grid {
@@ -688,3 +688,5 @@ h1, h2, h3 { text-wrap: balance; }
 .vs-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .vs-example-steps .is-human .vs-mono { color: var(--vermilion-bright); }
 @media (min-width: 1100px) { .vs-example-steps { grid-template-columns: repeat(5, 1fr); } }
+
+.vs-closing-meta a { min-height: 44px; display: flex; align-items: center; }

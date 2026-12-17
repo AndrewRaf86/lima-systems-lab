@@ -27,7 +27,7 @@ export const guides = {
           h2: 'Qué es cada una',
           p: [
             'WhatsApp Business (la aplicación) es gratuita y se usa desde un teléfono o desde dispositivos vinculados. Ofrece perfil comercial, catálogo, etiquetas, respuestas rápidas y mensajes de bienvenida y de ausencia.',
-            'La API de WhatsApp Business es una conexión técnica que se contrata por medio de un proveedor autorizado. No trae una pantalla de chat propia: se usa a través del software del proveedor o integrada con tu sistema. Tiene reglas particulares y costos por mensaje que cambian con el tiempo, así que confirma las tarifas vigentes con el proveedor y con Meta.',
+            'La API de WhatsApp Business es una conexión técnica que se contrata normalmente a través de un proveedor de soluciones de Meta, o directamente con Meta si tu equipo tiene recursos técnicos. No trae una pantalla de chat propia: se usa a través del software del proveedor o integrada con tu sistema. Tiene reglas particulares y costos por mensaje que cambian con el tiempo, así que confirma las tarifas vigentes con el proveedor y con Meta.',
           ],
         },
         {
@@ -73,7 +73,7 @@ export const guides = {
         },
       ],
       faq: [
-        ['¿Puedo usar la API sin proveedor?', 'En la práctica se contrata con un proveedor autorizado. Los detalles de acceso cambian, así que confírmalos con el proveedor y con Meta.'],
+        ['¿Puedo usar la API sin proveedor?', 'Se puede, pero requiere recursos técnicos: la mayoría de los negocios la contrata a través de un proveedor de soluciones de Meta. Los detalles de acceso cambian, así que confírmalos con Meta.'],
         ['¿Mandar mensajes masivos a mi lista de contactos está permitido?', 'No a personas que no aceptaron recibirlos. Va contra las reglas de WhatsApp y puede dañar tu número y tu reputación.'],
         ['¿Necesito un chatbot?', 'Muchas veces no. Primero ordena los estados y las respuestas rápidas. Si más adelante se justifica un asistente, que una persona apruebe lo sensible.'],
       ],
@@ -397,7 +397,7 @@ export const guides = {
           h2: 'What each one is',
           p: [
             'The WhatsApp Business app is free and runs on a phone or on linked devices. It gives you a business profile, a catalog, labels, quick replies and greeting and away messages.',
-            'The WhatsApp Business API is a technical connection bought through an authorized provider. It has no chat screen of its own: you use it through the provider’s software or inside your own systems. It has particular rules and per-message costs that change over time, so confirm current rates with the provider and with Meta.',
+            'The WhatsApp Business API is a technical connection usually bought through a Meta Business Solution Provider, or set up directly with Meta if you have the technical resources. It has no chat screen of its own: you use it through the provider’s software or inside your own systems. It has particular rules and per-message costs that change over time, so confirm current rates with the provider and with Meta.',
           ],
         },
         {
@@ -443,7 +443,7 @@ export const guides = {
         },
       ],
       faq: [
-        ['Can I use the API without a provider?', 'In practice it is bought through an authorized provider. Access details change, so confirm them with the provider and with Meta.'],
+        ['Can I use the API without a provider?', 'You can, but it takes technical resources: most businesses go through a Meta Business Solution Provider. Access details change, so confirm them with Meta.'],
         ['Can I message my whole contact list?', 'Not people who did not opt in. It goes against WhatsApp’s rules and can harm your number and your reputation.'],
         ['Do I need a chatbot?', 'Often not. Organize statuses and quick replies first. If an assistant becomes justified later, keep anything sensitive behind a person’s approval.'],
       ],

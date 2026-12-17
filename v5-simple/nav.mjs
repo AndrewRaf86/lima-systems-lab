@@ -14,7 +14,7 @@ if (toggle && menu) {
   toggle.addEventListener('click', () => {
     const next = !menu.classList.contains('is-open');
     setOpen(next);
-    if (next) menu.querySelector('a')?.focus();
+    if (next) menu.querySelector('summary, a')?.focus();
   });
   menu.addEventListener('click', (e) => {
     if (e.target.closest('a')) setOpen(false);
