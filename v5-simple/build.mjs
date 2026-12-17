@@ -1079,6 +1079,7 @@ for (const code of LANGS) {
     ${subhero(code, { back: ui.back, backHref: r.home, h1: G.h1, lead: G.lead })}
     <section class="vs-section">
       <div class="vs-wrap">
+        <h2 class="vs-sr">${esc(ui.guidesLabel)}</h2>
         <div class="vs-four-grid vs-svc-grid">${guideOrder.map((id) => guideCard(code, id)).join('')}
         </div>
         <p class="vs-small">${esc(G.note)}</p>
