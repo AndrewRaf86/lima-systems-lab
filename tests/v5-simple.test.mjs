@@ -73,7 +73,7 @@ test('titles and descriptions are within sensible search-result lengths and uniq
     const html = read(f);
     const title = html.match(/<title>(.*?)<\/title>/)[1];
     const desc = html.match(/name="description" content="([^"]*)"/)[1];
-    assert.ok(title.length <= 90, `${f} title ${title.length}`);
+    assert.ok(title.length <= 65, `${f} title ${title.length}`);
     assert.ok(desc.length >= 110 && desc.length <= 185, `${f} description ${desc.length}`);
     assert.ok(!descs.has(desc), `${f} duplicate description`);
     descs.add(desc);
@@ -508,6 +508,19 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
       assert.deepEqual(Object.keys(params).filter((k) => !['language', 'market', 'ai_source'].includes(k)), []);
     }
     assert.doesNotMatch(JSON.stringify(events), /@|\+51|wa\.me|text=/);
+    // Exactly once: one page_view and one event per single click, never doubled by the capture listener.
+    for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click']) {
+      assert.equal(names.filter((x) => x === n).length, 1, `${n} fires exactly once`);
+    }
+    assert.equal(names.length, 5, `no unexpected events: ${names.join()}`);
+    // A second click on the same link is a second, single event.
+    await page.locator('main a[href^="https://wa.me/"]').first().click();
+    const again = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1] === 'whatsapp_click').length);
+    assert.equal(again, 2);
+    // Reloading with the stored choice starts tracking once, not twice.
+    await page.reload();
+    const afterReload = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1] === 'page_view').length);
+    assert.equal(afterReload, 1, 'one page_view per page load');
 
     // Assessment events on the free review page (Spanish): start on first change, complete once both answers are chosen.
     const es = await ctx.newPage();
@@ -523,8 +536,99 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     assert.ok(aNames.includes('assessment_start') && aNames.includes('assessment_complete'), aNames.join());
     assert.ok(aNames.indexOf('assessment_start') < aNames.indexOf('assessment_complete'));
     assert.equal(aNames.filter((n) => n === 'assessment_start').length, 1);
+    assert.equal(aNames.filter((n) => n === 'assessment_complete').length, 1);
+    // Changing an answer again does not repeat the events.
+    await goal.selectOption(await goal.locator('option').nth(2).getAttribute('value'));
+    const aAgain = await es.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => a[1]));
+    assert.equal(aAgain.filter((n) => n === 'assessment_start').length, 1);
+    assert.equal(aAgain.filter((n) => n === 'assessment_complete').length, 1);
+    // Declining consent in a fresh context queues nothing, even after clicking links.
+    const ctx2 = await browser.newContext();
+    await ctx2.route('**/*', (route) => {
+      const u = new URL(route.request().url());
+      if (u.hostname !== 'limasystems.digital') return route.fulfill({ status: 204, body: '' });
+      const target = join(pub, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
+      try {
+        return route.fulfill({ status: 200, contentType: types[extname(target)] || 'application/octet-stream', body: readFileSync(target) });
+      } catch {
+        return route.fulfill({ status: 404, body: '' });
+      }
+    });
+    const rej = await ctx2.newPage();
+    await rej.goto('https://limasystems.digital/');
+    await rej.getByRole('button', { name: 'Rechazar' }).click();
+    await rej.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
+    await rej.locator('main a[href^="https://wa.me/"]').first().click();
+    assert.equal(await rej.evaluate(() => (window.dataLayer || []).length), 0, 'nothing is queued after rejecting');
     for (const [, params] of aEvents) assert.deepEqual([params.language, params.market], ['es', 'general']);
   } finally {
     await browser.close();
+  }
+});
+
+test('every indexable page except the two home pages has valid BreadcrumbList structured data', () => {
+  for (const f of publicPages) {
+    const html = read(f);
+    const crumbs = graph(html).filter((n) => n['@type'] === 'BreadcrumbList');
+    const isHome = f === 'index.html' || f === 'en/index.html';
+    if (isHome) {
+      assert.equal(crumbs.length, 0, f);
+      continue;
+    }
+    assert.equal(crumbs.length, 1, `${f} has exactly one BreadcrumbList`);
+    const items = crumbs[0].itemListElement;
+    assert.ok(items.length >= 2, f);
+    items.forEach((it, k) => {
+      assert.equal(it.position, k + 1, f);
+      assert.ok(it.name && it.item.startsWith('https://limasystems.digital/'), f);
+    });
+    assert.equal(items.at(-1).item, `https://limasystems.digital/${f.replace('index.html', '')}`, `${f} last crumb is the page itself`);
+    assert.equal(items[0].item, f.startsWith('en/') ? 'https://limasystems.digital/en/' : 'https://limasystems.digital/', f);
+  }
+});
+
+test('Peruvian Spanish: quotes are "cotización", never "presupuesto", in visible Spanish copy', () => {
+  for (const l of publicPages.filter((f) => !f.startsWith('en/'))) {
+    const visible = textOf(read(l));
+    assert.doesNotMatch(visible, /presupuest/i, l);
+  }
+  // The guide keeps its indexed URL, so the old word may only survive in that slug.
+  assert.equal(guides.es['quotes-us'].slug, 'guias/seguimiento-presupuestos-contratistas/');
+  assert.match(guides.es['quotes-us'].h1, /cotizaciones/);
+  for (const l of publicPages.filter((f) => !f.startsWith('en/'))) {
+    assert.doesNotMatch(textOf(read(l)), /\b(ordenador|vosotros|vuestr)|(?<!aplicación )\bmóviles?\b/i, l);
+  }
+});
+
+test('dental demo notice is a labelled landmark so no content sits outside landmarks', () => {
+  for (const f of demoPages) {
+    const html = read(f);
+    assert.match(html, /<aside class="notice" aria-label="[^"]+">/, f);
+    assert.doesNotMatch(html, /<div class="notice">/, f);
+  }
+});
+
+test('service, guide, market, about and dental pages have a free-review CTA and useful internal links in main', () => {
+  const route = (k, l) => `/${slugs[k][l]}`;
+  for (const l of LANGS) {
+    const reviewPath = `/${slugs.review[l]}`;
+    const check = (key, { svc = 0, gd = 0 }) => {
+      const f = file(slugs[key][l]);
+      const main = read(f).match(/<main[\s\S]*?<\/main>/)[0];
+      const hrefs = [...main.matchAll(/href="([^"#]*)/g)].map((m) => m[1]);
+      assert.ok(hrefs.includes(reviewPath), `${f} links to the free review from main`);
+      const svcLinks = new Set(hrefs.filter((h) => serviceOrder.some((id) => h === `/${services[l][id].slug}`)));
+      const gdLinks = new Set(hrefs.filter((h) => guideOrder.some((id) => h === `/${guides[l][id].slug}`)));
+      assert.ok(svcLinks.size >= svc, `${f} links to ${svc}+ services (has ${svcLinks.size})`);
+      assert.ok(gdLinks.size >= gd, `${f} links to ${gd}+ guides (has ${gdLinks.size})`);
+    };
+    for (const id of serviceOrder) check(`svc-${id}`, { svc: 2, gd: 1 });
+    for (const id of guideOrder) check(`guide-${id}`, { svc: 1, gd: 1 });
+    check('peru', { svc: 3, gd: 3 });
+    check('us', { svc: 3, gd: 3 });
+    check('services', { svc: 7, gd: 3 });
+    check('about', {});
+    check('dental', { svc: 2 });
+    assert.ok(read(file(slugs.about[l])).includes(`href="${route('guides', l)}"`), 'about links to guides');
   }
 });

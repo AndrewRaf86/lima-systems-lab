@@ -8,7 +8,7 @@ export const guides = {
   es: {
     index: {
       slug: 'guias/',
-      metaTitle: 'Guías prácticas para negocios: WhatsApp, Google e IA | Lima Systems',
+      metaTitle: 'Guías prácticas: WhatsApp, Google e IA | Lima Systems',
       metaDescription: 'Seis guías originales para dueños de negocio: WhatsApp Business o API, si Google y ChatGPT te recomiendan, seguimiento de cotizaciones y automatizaciones.',
       h1: 'Guías para tu negocio',
       lead: 'Explicaciones prácticas, con ejemplos y listas que puedes usar esta semana, antes de contratar a nadie ni comprar una herramienta.',
@@ -17,7 +17,7 @@ export const guides = {
     'whatsapp-api': {
       slug: 'guias/whatsapp-business-o-api/',
       nav: 'WhatsApp Business o API',
-      metaTitle: 'WhatsApp Business o API de WhatsApp: cuál conviene a tu negocio | Lima Systems',
+      metaTitle: 'WhatsApp Business o API de WhatsApp: cuál elegir | Lima Systems',
       metaDescription: 'Diferencias prácticas entre la aplicación WhatsApp Business y la API de WhatsApp, cuándo conviene cada una y una prueba de una semana antes de gastar.',
       h1: 'WhatsApp Business o API: ¿cuál le conviene a tu negocio?',
       lead: 'Antes de pagar por una integración, conviene saber si tu problema es de herramienta o de organización. Casi siempre empieza por lo segundo.',
@@ -83,7 +83,7 @@ export const guides = {
     search: {
       slug: 'guias/aparecer-en-google-y-chatgpt/',
       nav: '¿Google y ChatGPT recomiendan tu negocio?',
-      metaTitle: 'Cómo comprobar si Google y ChatGPT recomiendan tu negocio | Lima Systems',
+      metaTitle: 'Cómo ver si Google y ChatGPT te recomiendan | Lima Systems',
       metaDescription: 'Método paso a paso para registrar qué dicen Google, Maps y herramientas de IA sobre tu negocio: preguntas, registro de evidencia y correcciones. Sin promesas de posición.',
       h1: 'Cómo comprobar si Google y ChatGPT recomiendan tu negocio',
       lead: 'No hay una posición que puedas «ver» una sola vez. Lo útil es hacer las mismas preguntas, anotar qué responde cada herramienta y corregir lo que está mal.',
@@ -144,20 +144,20 @@ export const guides = {
     },
     'quotes-us': {
       slug: 'guias/seguimiento-presupuestos-contratistas/',
-      nav: 'Seguimiento de presupuestos para contratistas',
-      metaTitle: 'Seguimiento de presupuestos para contratistas y servicios | Lima Systems',
-      metaDescription: 'Cómo dar seguimiento a presupuestos de obra o servicio sin perder trabajos: estados, fechas de seguimiento, mensajes modelo y qué decisiones quedan en manos de personas.',
-      h1: 'Seguimiento de presupuestos para contratistas y servicios',
+      nav: 'Seguimiento de cotizaciones para contratistas',
+      metaTitle: 'Seguimiento de cotizaciones para contratistas | Lima Systems',
+      metaDescription: 'Cómo dar seguimiento a cotizaciones de obra o servicio sin perder trabajos: estados, fechas de seguimiento, mensajes modelo y qué decisiones quedan en manos de personas.',
+      h1: 'Seguimiento de cotizaciones para contratistas y servicios',
       lead: 'Esta guía está pensada para contratistas, empresas de instalación, alquiler de equipos y servicios para el hogar, en Estados Unidos o en Perú, que cotizan trabajos y pierden el hilo después de enviar el precio.',
-      answer: 'Cada presupuesto enviado debe quedar con cuatro datos: versión, responsable, estado y fecha acordada de próximo contacto. El seguimiento no consiste en insistir, sino en saber qué espera el cliente (una aclaración, una fecha de obra, una nueva versión) y quién lo resolverá. Una persona revisa cada mensaje antes de enviarlo, y las decisiones de precio, equipos y seguridad quedan en manos de personal competente.',
+      answer: 'Cada cotización enviada debe quedar con cuatro datos: versión, responsable, estado y fecha acordada de próximo contacto. El seguimiento no consiste en insistir, sino en saber qué espera el cliente (una aclaración, una fecha de obra, una nueva versión) y quién lo resolverá. Una persona revisa cada mensaje antes de enviarlo, y las decisiones de precio, equipos y seguridad quedan en manos de personal competente.',
       sections: [
         {
           h2: 'Los estados que necesitas',
-          ol: ['Solicitud recibida.', 'Falta información (ubicación, fecha, alcance, contacto).', 'Presupuesto enviado.', 'Esperando decisión.', 'Aceptado, descartado o aplazado.'],
+          ol: ['Solicitud recibida.', 'Falta información (ubicación, fecha, alcance, contacto).', 'Cotización enviada.', 'Esperando decisión.', 'Aceptado, descartado o aplazado.'],
           p: ['No necesitas más estados para empezar. Lo importante es que cada solicitud esté en uno solo y tenga un responsable.'],
         },
         {
-          h2: 'Al enviar el presupuesto',
+          h2: 'Al enviar la cotización',
           ul: [
             'Anota la versión y la fecha. Si cambia el alcance, marca la anterior como reemplazada.',
             'Acuerda con el cliente cuándo vas a volver a escribirle: «¿le parece si le escribo el jueves?».',
@@ -168,7 +168,7 @@ export const guides = {
           h2: 'Un mensaje modelo de seguimiento',
           box: {
             label: 'Ejemplo ilustrativo',
-            p: ['«Buenas tardes, soy [nombre] de [empresa]. ¿Recibió la versión del martes del presupuesto? Si le sirve, podemos revisar juntos qué incluye el alquiler del equipo y qué falta definir de la obra.»'],
+            p: ['«Buenas tardes, soy [nombre] de [empresa]. ¿Recibió la versión del martes de la cotización? Si le sirve, podemos revisar juntos qué incluye el alquiler del equipo y qué falta definir de la obra.»'],
           },
           p: ['Antes de enviarlo, quien lo manda confirma que se trata de la versión vigente y que el cliente no respondió por otro canal.'],
         },
@@ -182,7 +182,7 @@ export const guides = {
         },
         {
           h2: 'Cuando se cierra',
-          p: ['Anota si se aceptó, se descartó o se aplazó, y por qué. Detén los recordatorios duplicados. Cada semana revisa los presupuestos abiertos que no tengan una próxima acción con fecha.'],
+          p: ['Anota si se aceptó, se descartó o se aplazó, y por qué. Detén los recordatorios duplicados. Cada semana revisa las cotizaciones abiertas que no tengan una próxima acción con fecha.'],
         },
       ],
       faq: [
@@ -195,7 +195,7 @@ export const guides = {
     'automation-checklist': {
       slug: 'guias/revisar-automatizaciones/',
       nav: 'Lista para revisar una automatización con IA',
-      metaTitle: 'Lista práctica para revisar una automatización con IA | Lima Systems',
+      metaTitle: 'Lista para revisar una automatización con IA | Lima Systems',
       metaDescription: 'Checklist para probar una automatización o una respuesta generada con IA antes y después de ponerla en marcha: datos, accesos, aprobación, fallas y responsables.',
       h1: 'Lista práctica para revisar una automatización con IA',
       lead: 'Úsala antes de poner en marcha una automatización y repítela cada mes. Todas las pruebas se hacen con datos ficticios y sin enviar nada a clientes reales.',
@@ -259,7 +259,7 @@ export const guides = {
     'review-sample': {
       slug: 'guias/ejemplo-revision-negocio/',
       nav: '¿Qué incluye una revisión de negocio?',
-      metaTitle: '¿Qué incluye una revisión de negocio? Ejemplo ficticio | Lima Systems',
+      metaTitle: 'Revisión de negocio: ejemplo ficticio | Lima Systems',
       metaDescription: 'Qué revisamos en una revisión de negocio y cómo se ve el resultado, con un ejemplo ficticio claramente identificado de un hospedaje en Lima.',
       h1: '¿Qué incluye una revisión de negocio?',
       lead: 'La revisión gratuita dura 20 minutos. Esta guía explica qué miramos y cómo se ve el resultado con un ejemplo inventado para ilustrar el método.',
@@ -313,7 +313,7 @@ export const guides = {
     'quotes-pe': {
       slug: 'guias/seguimiento-cotizaciones-whatsapp/',
       nav: 'Seguimiento de cotizaciones por WhatsApp',
-      metaTitle: 'Seguimiento de cotizaciones por WhatsApp sin perder clientes | Lima Systems',
+      metaTitle: 'Cómo dar seguimiento a cotizaciones por WhatsApp | Lima Systems',
       metaDescription: 'Guía para negocios en Perú: estados de cotización, cuándo y cómo volver a escribir por WhatsApp, mensajes modelo y qué hacer cuando el cliente no responde.',
       h1: 'Seguimiento de cotizaciones por WhatsApp sin perder clientes',
       lead: 'En Perú casi todo se cotiza por WhatsApp: el hotel, el taller, la clínica, el estudio. Por eso es tan fácil que una cotización se pierda entre cien chats.',
@@ -378,7 +378,7 @@ export const guides = {
   en: {
     index: {
       slug: 'en/guides/',
-      metaTitle: 'Practical Guides for Business Owners: WhatsApp, Google and AI | Lima Systems',
+      metaTitle: 'Practical Guides: WhatsApp, Google and AI | Lima Systems',
       metaDescription: 'Six original guides for business owners: WhatsApp Business vs API, checking whether Google and ChatGPT recommend you, estimate follow-up and reviewing automations.',
       h1: 'Guides for your business',
       lead: 'Practical explanations with examples and checklists you can use this week, before you hire anyone or buy a tool.',
@@ -387,7 +387,7 @@ export const guides = {
     'whatsapp-api': {
       slug: 'en/guides/whatsapp-business-vs-api/',
       nav: 'WhatsApp Business app vs API',
-      metaTitle: 'WhatsApp Business App vs WhatsApp API: Which Fits Your Business | Lima Systems',
+      metaTitle: 'WhatsApp Business App vs. API: Which to Choose | Lima Systems',
       metaDescription: 'Practical differences between the WhatsApp Business app and the WhatsApp API, when each fits and a one-week test to run before you spend money.',
       h1: 'WhatsApp Business app or API: which fits your business?',
       lead: 'Before paying for an integration, find out whether your problem is a tool problem or an organization problem. It is usually the second.',
@@ -453,7 +453,7 @@ export const guides = {
     search: {
       slug: 'en/guides/does-ai-recommend-your-business/',
       nav: 'Do Google and ChatGPT recommend your business?',
-      metaTitle: 'How to Check Whether Google and ChatGPT Recommend Your Business | Lima Systems',
+      metaTitle: 'Do Google and ChatGPT Recommend Your Business? | Lima Systems',
       metaDescription: 'A step-by-step method to log what Google, Maps and AI tools say about your business: questions, evidence log and fixes. No ranking promises.',
       h1: 'How to check whether Google and ChatGPT recommend your business',
       lead: 'There is no single position you can look up once. What helps is asking the same questions, logging what each tool answers and fixing what is wrong.',
@@ -515,7 +515,7 @@ export const guides = {
     'quotes-us': {
       slug: 'en/guides/contractor-estimate-follow-up/',
       nav: 'Contractor estimate follow-up',
-      metaTitle: 'Contractor Estimate and Quote Follow-Up: A Practical Guide | Lima Systems',
+      metaTitle: 'Contractor Estimate and Quote Follow-Up | Lima Systems',
       metaDescription: 'How to follow up on construction and service estimates without losing jobs: statuses, next-contact dates, sample messages and which decisions stay with people.',
       h1: 'Contractor estimate and quote follow-up',
       lead: 'Written for contractors, installers, equipment rental companies and home-service businesses that send estimates and then lose the thread.',
@@ -569,7 +569,7 @@ export const guides = {
     'automation-checklist': {
       slug: 'en/guides/ai-automation-review-checklist/',
       nav: 'AI automation review checklist',
-      metaTitle: 'Practical Checklist for Reviewing an AI Automation | Lima Systems',
+      metaTitle: 'Checklist for Reviewing an AI Automation | Lima Systems',
       metaDescription: 'A checklist for testing an automation or AI-generated reply before and after launch: data, access, approval, failures and owners.',
       h1: 'A practical checklist for reviewing an AI automation',
       lead: 'Use it before launching an automation and repeat it every month. Every test uses fictional data and sends nothing to real customers.',
@@ -633,7 +633,7 @@ export const guides = {
     'review-sample': {
       slug: 'en/guides/sample-business-assessment/',
       nav: 'What a business assessment includes',
-      metaTitle: 'What Does a Business Assessment Include? A Fictional Example | Lima Systems',
+      metaTitle: 'Business Assessment: A Fictional Example | Lima Systems',
       metaDescription: 'What we look at in a business assessment and how the result reads, with a clearly labeled fictional example of a guesthouse in Lima.',
       h1: 'What does a business assessment include?',
       lead: 'The free review takes 20 minutes. This guide explains what we look at and how the result reads, using an invented example to illustrate the method.',
@@ -687,7 +687,7 @@ export const guides = {
     'quotes-pe': {
       slug: 'en/guides/whatsapp-quote-follow-up-peru/',
       nav: 'WhatsApp quote follow-up in Peru',
-      metaTitle: 'WhatsApp Quote Follow-Up in Peru Without Losing Customers | Lima Systems',
+      metaTitle: 'WhatsApp Quote Follow-Up for Peruvian Businesses | Lima Systems',
       metaDescription: 'A guide for businesses in Peru: quote statuses, when and how to write again on WhatsApp, sample messages and what to do when the customer goes quiet.',
       h1: 'How to follow up on WhatsApp quotes in Peru without losing customers',
       lead: 'In Peru almost everything is quoted on WhatsApp: the hotel, the workshop, the clinic, the office. That is exactly why a quote gets lost among a hundred chats.',

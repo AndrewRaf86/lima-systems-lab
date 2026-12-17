@@ -118,7 +118,7 @@ export const home = {
     reassurance: 'Revisión inicial gratuita de 20 minutos · En línea, y en persona en Lima por cita · Español e inglés',
     marketsTitle: '¿Dónde está tu negocio?',
     marketsPe: { k: 'Perú', t: 'Turismo, bienestar, clínicas y servicios profesionales', d: 'WhatsApp, Google Maps, páginas web y atención en español e inglés. Reuniones en Lima por cita.' },
-    marketsUs: { k: 'Estados Unidos', t: 'Contratistas, izaje, alquiler de equipos y servicios para el hogar', d: 'Seguimiento de presupuestos, atención bilingüe y apoyo técnico remoto desde Lima.' },
+    marketsUs: { k: 'Estados Unidos', t: 'Contratistas, izaje, alquiler de equipos y servicios para el hogar', d: 'Seguimiento de cotizaciones, atención bilingüe y apoyo técnico remoto desde Lima.' },
     offersEyebrow: 'Cómo podemos ayudarte',
     offersTitle: 'Cuatro formas de empezar',
     offers: [
@@ -177,7 +177,7 @@ export const home = {
 
 export const servicesOverview = {
   es: {
-    slugTitle: 'Servicios de IA, web y atención al cliente para negocios | Lima Systems',
+    slugTitle: 'Servicios de IA, web y atención al cliente | Lima Systems',
     metaDescription: 'Revisión gratuita, páginas web, visibilidad en Google e IA, atención de consultas y cotizaciones, software a medida y soporte mensual con una persona a cargo.',
     h1: 'Servicios',
     lead: 'Cuatro formas de trabajar con nosotros. Empieza por la revisión gratuita o entra directo al servicio que necesitas.',
@@ -196,7 +196,7 @@ export const servicesOverview = {
     noPrices: 'No publicamos precios: cada proyecto depende de lo que necesites. Tras la revisión gratuita recibes la propuesta por escrito.',
   },
   en: {
-    slugTitle: 'Websites, AI and Customer Inquiry Services for Businesses | Lima Systems',
+    slugTitle: 'Websites, AI and Customer Inquiry Services | Lima Systems',
     metaDescription: 'Free review, websites, Google and AI search visibility, customer inquiries and quotes, custom software and monthly support with a real person in charge.',
     h1: 'Services',
     lead: 'Four ways to work with us. Start with the free review or go straight to the service you need.',
@@ -219,7 +219,7 @@ export const servicesOverview = {
 export const review = {
   es: {
     slug: 'revision-gratuita/',
-    metaTitle: 'Revisión gratuita de tu negocio: 20 minutos, sin costo | Lima Systems',
+    metaTitle: 'Revisión gratuita de tu negocio: 20 minutos | Lima Systems',
     metaDescription: 'Una conversación gratuita de 20 minutos sobre tu web, tu presencia en Google, la atención de consultas y el trabajo repetido. Prepara tu mensaje en un minuto.',
     h1: 'Revisión gratuita de tu negocio',
     lead: 'Veinte minutos, sin costo, para ver qué conviene mejorar primero. Elige dos opciones, prepara tu mensaje y lo envías tú por WhatsApp o correo.',
@@ -319,7 +319,7 @@ export const markets = {
       aiTitle: 'IA responsable y datos personales en Perú',
       aiBody: [
         'Si usas IA con datos de clientes, conviene dejar por escrito qué herramientas usas, qué datos entran, quién revisa los resultados y cómo se corrige un error. Esa documentación sirve para el día a día y es una buena base para conversar con tu asesor.',
-        'Como referencias generales están la Ley 31814, que promueve el uso de la inteligencia artificial, y su reglamento (Decreto Supremo 115-2025-PCM, aprobado el 9 de septiembre de 2025); y la Ley 29733 de protección de datos personales con su reglamento (Decreto Supremo 016-2024-JUS). No todas las obligaciones se aplican a todos los negocios y algunas tienen plazos distintos según el caso.',
+        'Como referencias generales están la Ley 31814, que promueve el uso de la inteligencia artificial, y su reglamento (Decreto Supremo 115-2025-PCM, publicado el 9 de septiembre de 2025); y la Ley 29733 de protección de datos personales con su reglamento (Decreto Supremo 016-2024-JUS). No todas las obligaciones se aplican a todos los negocios y algunas tienen plazos distintos según el caso.',
       ],
       aiBox: 'Esto es preparación práctica de procesos y documentación, no asesoría legal ni una certificación de cumplimiento. Para tu caso concreto consulta con un abogado.',
       aiLinksLabel: 'Fuentes oficiales',
@@ -339,22 +339,22 @@ export const markets = {
     },
     us: {
       slug: 'estados-unidos/',
-      metaTitle: 'Soporte técnico remoto y bilingüe para negocios en EE. UU. | Lima Systems',
-      metaDescription: 'Seguimiento de presupuestos, atención bilingüe, páginas web y automatización para contratistas, izaje y servicios en Estados Unidos. Trabajo remoto desde Lima.',
+      metaTitle: 'Soporte remoto bilingüe para negocios en EE. UU. | Lima Systems',
+      metaDescription: 'Seguimiento de cotizaciones, atención bilingüe, páginas web y automatización para contratistas, izaje y servicios en Estados Unidos. Trabajo remoto desde Lima.',
       eyebrow: 'Estados Unidos',
       h1: 'Socio técnico remoto y bilingüe para negocios en Estados Unidos',
-      lead: 'Ayudamos a contratistas y empresas de servicios a dar seguimiento a presupuestos, atender clientes en español e inglés y quitar trabajo administrativo repetido, con una persona de tu equipo aprobando lo importante.',
-      answer: 'Somos un equipo remoto con base en Lima, Perú. Trabajamos con empresas de Estados Unidos en seguimiento de presupuestos, atención de consultas, páginas web, automatización de procesos e integración de IA con el software que ya usan, y en soporte técnico continuo. No tenemos oficina ni número de teléfono en Estados Unidos: nos comunicamos por videollamada, correo y WhatsApp.',
+      lead: 'Ayudamos a contratistas y empresas de servicios a dar seguimiento a cotizaciones, atender clientes en español e inglés y quitar trabajo administrativo repetido, con una persona de tu equipo aprobando lo importante.',
+      answer: 'Somos un equipo remoto con base en Lima, Perú. Trabajamos con empresas de Estados Unidos en seguimiento de cotizaciones, atención de consultas, páginas web, automatización de procesos e integración de IA con el software que ya usan, y en soporte técnico continuo. No tenemos oficina ni número de teléfono en Estados Unidos: nos comunicamos por videollamada, correo y WhatsApp.',
       industriesTitle: 'Industrias que atendemos',
       industries: [
-        { t: 'Construcción y oficios', p: 'Solicitudes de presupuesto desde el celular, versiones de cotizaciones y seguimiento de las que siguen abiertas.' },
+        { t: 'Construcción y oficios', p: 'Solicitudes de cotización desde el celular, versiones de cada cotización y seguimiento de las que siguen abiertas.' },
         { t: 'Izaje, rigging y alquiler de equipos', p: 'Ordenar solicitudes y preparar respuestas. No automatizamos cálculos de izaje, aprobaciones de ingeniería ni decisiones de seguridad: eso queda siempre en manos de personal calificado.' },
         { t: 'Climatización (HVAC) y servicios para el hogar', p: 'Llamadas perdidas, formularios web y consultas en dos idiomas que llegan al mismo cliente por canales distintos.' },
       ],
-      exampleTitle: 'Un ejemplo: solicitud de presupuesto de un contratista',
+      exampleTitle: 'Un ejemplo: solicitud de cotización de un contratista',
       exampleNote: 'Escenario ilustrativo. No describe un cliente real ni un sistema en funcionamiento.',
       exampleSteps: [
-        ['Llega la solicitud', 'Un propietario escribe por formulario web: «Necesito presupuesto para reemplazar un sistema de aire acondicionado».'],
+        ['Llega la solicitud', 'Un propietario escribe por formulario web: «Necesito una cotización para reemplazar un sistema de aire acondicionado».'],
         ['Se ordenan los datos', 'Se detectan nombre, dirección, tipo de trabajo y que no indicó fecha ni idioma preferido.'],
         ['Se prepara una respuesta', 'Un borrador pide confirmar fecha y mejor horario para una visita. No se envía.'],
         ['Una persona aprueba', 'El estimador lee el borrador, ajusta lo que haga falta y lo envía. Precios y decisiones técnicas son suyos.'],
@@ -394,7 +394,7 @@ export const markets = {
   en: {
     peru: {
       slug: 'en/peru/',
-      metaTitle: 'Websites, WhatsApp and Practical AI for Businesses in Peru | Lima Systems',
+      metaTitle: 'Websites, WhatsApp and AI for Businesses in Peru | Lima Systems',
       metaDescription: 'We help tourism, wellness, clinic and professional-service businesses in Lima and across Peru get found on Google, handle WhatsApp better and follow up on quotes.',
       eyebrow: 'Peru',
       h1: 'Websites, WhatsApp and practical AI for businesses in Peru',
@@ -424,7 +424,7 @@ export const markets = {
       aiTitle: 'Responsible AI and personal data in Peru',
       aiBody: [
         'If you use AI with customer data, write down which tools you use, which data goes in, who reviews the output and how an error is corrected. That documentation helps day to day and is a good basis for a conversation with your adviser.',
-        'General references include Law 31814, which promotes the use of artificial intelligence, and its regulation (Supreme Decree 115-2025-PCM, approved on September 9, 2025); and the personal data protection law, Law 29733, with its regulation (Supreme Decree 016-2024-JUS). Not every obligation applies to every business and some have different timelines depending on the case.',
+        'General references include Law 31814, which promotes the use of artificial intelligence, and its regulation (Supreme Decree 115-2025-PCM, published on September 9, 2025); and the personal data protection law, Law 29733, with its regulation (Supreme Decree 016-2024-JUS). Not every obligation applies to every business and some have different timelines depending on the case.',
       ],
       aiBox: 'This is practical process preparation and documentation, not legal advice or a compliance certification. For your specific case consult an attorney.',
       aiLinksLabel: 'Official sources',
@@ -444,7 +444,7 @@ export const markets = {
     },
     us: {
       slug: 'en/united-states/',
-      metaTitle: 'Remote Bilingual Tech Support for U.S. Service Businesses | Lima Systems',
+      metaTitle: 'Remote Bilingual Tech Support for U.S. Businesses | Lima Systems',
       metaDescription: 'Estimate follow-up, bilingual customer support, websites and automation for contractors, rigging, equipment rental and home-service businesses in the U.S. Remote from Lima.',
       eyebrow: 'United States',
       h1: 'A remote, bilingual technology partner for U.S. service businesses',
@@ -544,7 +544,7 @@ export const projects = {
 export const about = {
   es: {
     slug: 'nosotros/',
-    metaTitle: 'Sobre Lima Systems y cómo trabajamos | Lima Systems',
+    metaTitle: 'Quiénes somos y cómo trabajamos | Lima Systems',
     metaDescription: 'Lima Systems es una empresa de tecnología con base en Miraflores, Lima. Trabajamos con negocios en Perú y Estados Unidos, con una persona a cargo de cada trabajo.',
     h1: 'Sobre Lima Systems',
     lead: 'Somos una empresa de tecnología con base en Miraflores, Lima. Ayudamos a negocios de Perú y Estados Unidos a que los encuentren, a atender mejor y a quitar trabajo repetido, sin jerga y con una persona responsable.',
@@ -571,7 +571,7 @@ export const about = {
   },
   en: {
     slug: 'en/about/',
-    metaTitle: 'About Lima Systems and How We Work | Lima Systems',
+    metaTitle: 'About Us and How We Work | Lima Systems',
     metaDescription: 'Lima Systems is a technology company based in Miraflores, Lima. We work with businesses in the U.S. and Peru, with a real person in charge of every engagement.',
     h1: 'About Lima Systems',
     lead: 'We are a technology company based in Miraflores, Lima. We help businesses in the U.S. and Peru get found, serve customers better and cut repetitive work, without jargon and with a responsible person.',
@@ -658,10 +658,10 @@ export const legal = {
       sections: [
         { h2: 'Quiénes somos', p: ['Lima Systems opera este sitio desde Miraflores, Lima, Perú. Puedes escribirnos a hello@limasystems.digital para cualquier consulta sobre privacidad.'] },
         { h2: 'Qué datos tratamos', ul: ['Los datos que nos envías al escribirnos por WhatsApp, correo o teléfono (por ejemplo tu nombre, tu contacto y el contenido de tu consulta). Los usamos para responderte, coordinar la revisión gratuita y, si corresponde, preparar una propuesta.', 'La revisión gratuita de este sitio procesa tus selecciones en tu navegador. No las guardamos ni las enviamos a nuestros servidores. Al abrir WhatsApp o tu correo compartes el texto del mensaje con ese servicio; revísalo antes de enviarlo.', 'Datos técnicos básicos que los servidores de alojamiento registran al entregar la página.'] },
-        { h2: 'Medición opcional con Google Analytics', p: ['Solo si lo aceptas, usamos Google Analytics 4 para medir visitas, páginas vistas, procedencia, idioma, mercado (Perú, Estados Unidos o general) e interacciones como clics en WhatsApp, correo y teléfono, y el uso de la revisión gratuita. No enviamos a Google tu nombre, tu teléfono, tu correo ni el contenido de tus mensajes o selecciones. Desactivamos las señales de Google y la personalización de anuncios.', 'Guardamos tu elección en tu navegador. Puedes cambiarla cuando quieras desde «Preferencias de cookies» al pie de la página. Respetamos las señales «No rastrear» y Control Global de Privacidad del navegador.'] },
+        { h2: 'Medición opcional con Google Analytics', p: ['Solo si lo aceptas, usamos Google Analytics 4 para medir visitas, páginas vistas, procedencia, idioma, mercado (Perú, Estados Unidos o general) e interacciones como clics en WhatsApp, correo y teléfono, y el uso de la revisión gratuita. No enviamos a Google tu nombre, tu teléfono, tu correo ni el contenido de tus mensajes o selecciones. Desactivamos las señales de Google y la personalización de anuncios.', 'Guardamos tu elección en tu navegador. Las cookies de medición duran hasta 90 días. Puedes cambiarla cuando quieras desde «Preferencias de cookies» al pie de la página. Respetamos las señales «No rastrear» y Control Global de Privacidad del navegador.'] },
         { h2: 'Medición sin cookies', p: ['Podemos usar Vercel Web Analytics, que mide páginas vistas de forma agregada y sin cookies, para entender de forma general el uso del sitio.'] },
         { h2: 'Con quién se comparten los datos', p: ['Usamos proveedores para alojar y medir el sitio (Vercel, Google). Cuando usas WhatsApp (Meta), tu correo o tu teléfono, esos servicios aplican sus propias políticas. Algunos proveedores pueden procesar datos fuera del Perú. No vendemos tus datos.'] },
-        { h2: 'Tus derechos', p: ['Conforme a la normativa peruana de protección de datos personales (Ley 29733 y su reglamento), puedes solicitar el acceso, la rectificación, la cancelación o la oposición al tratamiento de tus datos. Escríbenos a hello@limasystems.digital indicando tu solicitud. Conservamos los mensajes mientras sean necesarios para atenderte y por el tiempo que exija la ley, y puedes pedirnos que los eliminemos.'] },
+        { h2: 'Tus derechos', p: ['Conforme a la normativa peruana de protección de datos personales (Ley 29733 y su reglamento), puedes ejercer, entre otros, tus derechos de acceso, rectificación, cancelación y oposición respecto del tratamiento de tus datos. Escríbenos a hello@limasystems.digital indicando tu solicitud. Conservamos los mensajes mientras sean necesarios para atenderte y por el tiempo que exija la ley, y puedes pedirnos que los eliminemos.'] },
         { h2: 'Seguridad y menores', p: ['Aplicamos medidas razonables para proteger la información. El sitio no está dirigido a menores de edad.'] },
         { h2: 'Cambios', p: ['Podemos actualizar esta política. La fecha de la última versión aparece al pie de esta página.'] },
       ],
@@ -696,10 +696,10 @@ export const legal = {
       sections: [
         { h2: 'Who we are', p: ['Lima Systems operates this site from Miraflores, Lima, Peru. For any privacy question write to hello@limasystems.digital.'] },
         { h2: 'What data we handle', ul: ['The data you send us when you contact us by WhatsApp, email or phone (for example your name, your contact details and the content of your inquiry). We use it to reply, to arrange the free review and, where relevant, to prepare a proposal.', 'The free review on this site processes your selections in your browser. We do not store them or send them to our servers. When you open WhatsApp or your email you share the message text with that service; review it before sending.', 'Basic technical data that hosting servers log when delivering a page.'] },
-        { h2: 'Optional measurement with Google Analytics', p: ['Only if you accept, we use Google Analytics 4 to measure visits, page views, referral source, language, market (Peru, U.S. or general) and interactions such as clicks on WhatsApp, email and phone links and use of the free review. We do not send Google your name, phone, email or the content of your messages or selections. Google signals and ad personalization are turned off.', 'We keep your choice in your browser. You can change it at any time from “Cookie settings” in the page footer. We respect your browser’s Do Not Track and Global Privacy Control signals.'] },
+        { h2: 'Optional measurement with Google Analytics', p: ['Only if you accept, we use Google Analytics 4 to measure visits, page views, referral source, language, market (Peru, U.S. or general) and interactions such as clicks on WhatsApp, email and phone links and use of the free review. We do not send Google your name, phone, email or the content of your messages or selections. Google signals and ad personalization are turned off.', 'We keep your choice in your browser. Measurement cookies last up to 90 days. You can change it at any time from “Cookie settings” in the page footer. We respect your browser’s Do Not Track and Global Privacy Control signals.'] },
         { h2: 'Cookie-free measurement', p: ['We may use Vercel Web Analytics, which measures page views in aggregate without cookies, to understand general use of the site.'] },
         { h2: 'Who data is shared with', p: ['We use providers to host and measure the site (Vercel, Google). When you use WhatsApp (Meta), your email or your phone, those services apply their own policies. Some providers may process data outside Peru. We do not sell your data.'] },
-        { h2: 'Your rights', p: ['Under Peruvian personal data protection rules (Law 29733 and its regulation), you can request access, rectification, cancellation or objection regarding the processing of your data. Write to hello@limasystems.digital with your request. We keep messages for as long as needed to serve you and as the law requires, and you can ask us to delete them. If you are in the United States or elsewhere, write to the same address and we will do our best to respond under the rules that apply to you.'] },
+        { h2: 'Your rights', p: ['Under Peruvian personal data protection rules (Law 29733 and its regulation), you can exercise, among others, your rights of access, rectification, cancellation and objection regarding the processing of your data. Write to hello@limasystems.digital with your request. We keep messages for as long as needed to serve you and as the law requires, and you can ask us to delete them. If you are in the United States or elsewhere, write to the same address and we will do our best to respond under the rules that apply to you.'] },
         { h2: 'Security and minors', p: ['We apply reasonable measures to protect information. The site is not directed at minors.'] },
         { h2: 'Changes', p: ['We may update this policy. The date of the latest version appears at the bottom of this page.'] },
       ],
