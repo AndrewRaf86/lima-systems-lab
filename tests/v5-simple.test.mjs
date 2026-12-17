@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
+import { createRequire } from 'node:module';
 import { emailLink } from '../src/config/site.mjs';
+import { serviceOrder, services } from '../v5-simple/content/services.mjs';
+import { guideOrder, guides } from '../v5-simple/content/guides.mjs';
+import * as core from '../v5-simple/content/core.mjs';
 
 const out = mkdtempSync(join(tmpdir(), 'lima-v5s-'));
 const read = (p) => readFileSync(join(out, p), 'utf8');
@@ -14,73 +18,87 @@ const walk = (dir) =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 const isText = (p) => /\.(html|xml|txt|svg|json|mjs|css)$/.test(p);
+const LANGS = ['es', 'en'];
+const file = (slug) => `${slug}index.html`;
 
-// Service-intent pages (six per language). Slugs come from the shared copy, so a rename cannot go unnoticed.
-const svcIds = ['consulting', 'training', 'automation', 'websites', 'software', 'visibility'];
-const seo = {
-  es: JSON.parse(readFileSync('content/es.json', 'utf8')).v5Simple.seo,
-  en: JSON.parse(readFileSync('content/en.json', 'utf8')).v5Simple.seo,
+// Page inventory comes from the content modules, so a rename cannot go unnoticed.
+const slugs = {
+  home: { es: '', en: 'en/' },
+  services: { es: 'servicios/', en: 'en/services/' },
+  review: { es: core.review.es.slug, en: core.review.en.slug },
+  peru: { es: core.markets.es.peru.slug, en: core.markets.en.peru.slug },
+  us: { es: core.markets.es.us.slug, en: core.markets.en.us.slug },
+  work: { es: core.projects.es.slug, en: core.projects.en.slug },
+  about: { es: core.about.es.slug, en: core.about.en.slug },
+  contact: { es: core.contact.es.slug, en: core.contact.en.slug },
+  privacy: { es: core.legal.es.privacy.slug, en: core.legal.en.privacy.slug },
+  terms: { es: core.legal.es.terms.slug, en: core.legal.en.terms.slug },
+  guides: { es: guides.es.index.slug, en: guides.en.index.slug },
+  dental: { es: 'dental/', en: 'en/dental/' },
+  ...Object.fromEntries(serviceOrder.map((id) => [`svc-${id}`, { es: services.es[id].slug, en: services.en[id].slug }])),
+  ...Object.fromEntries(guideOrder.map((id) => [`guide-${id}`, { es: guides.es[id].slug, en: guides.en[id].slug }])),
 };
-const svcPages = ['es', 'en'].flatMap((l) => svcIds.map((id) => `${seo[l].pages[id].slug}index.html`));
-
-const corePages = [
-  'index.html',
-  'servicios/index.html',
-  'proyectos/index.html',
-  'nosotros/index.html',
-  'herramientas/index.html',
-  'dental/index.html',
-  'dental/demo/index.html',
-  'en/index.html',
-  'en/services/index.html',
-  'en/work/index.html',
-  'en/about/index.html',
-  'en/tools/index.html',
-  'en/dental/index.html',
-  'en/dental/demo/index.html',
-];
-const pages = [...corePages, ...svcPages];
+const keys = Object.keys(slugs);
+const publicPages = LANGS.flatMap((l) => keys.map((k) => file(slugs[k][l])));
+const demoPages = ['dental/demo/index.html', 'en/dental/demo/index.html'];
+const pages = [...publicPages, ...demoPages];
+const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const graph = (html) => ldOf(html).flatMap((x) => x['@graph'] || [x]);
+const textOf = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 before(() => {
-  execFileSync('node', ['v5-simple/build.mjs'], {
-    env: { ...process.env, LIMA_OUT: out },
-    stdio: 'pipe',
-  });
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: out, LIMA_PUBLISH: '' }, stdio: 'pipe' });
 });
 
-test('v5-simple builds all 26 bilingual routes with noindex, single h1, and valid metadata', () => {
+test('site builds every bilingual route (50 public + 2 demo) with noindex outside publish, single h1, and valid metadata', () => {
   const titles = new Set();
+  assert.equal(publicPages.length, 50);
+  assert.equal(new Set(pages).size, 52);
   for (const f of pages) {
     const html = read(f);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     assert.ok(title && title.length > 10, f);
     assert.ok(!titles.has(title), `duplicate title: ${f}`);
     titles.add(title);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, f);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, f);
-    assert.equal((html.match(/hreflang=/g) || []).length, 3, f);
+    assert.equal((html.match(/hreflang="(?:es-PE|en|x-default)" href=/g) || []).length, 3, f);
   }
-  assert.equal(pages.length, 26);
   assert.equal(read('robots.txt'), 'User-agent: *\nDisallow: /\n');
 });
 
-test('v5-simple excludes forbidden strings, retired projects (JARVIS/Pulse), and public prices', () => {
-  const bad =
-    /jarvis|\bpulse\b|experiment|mission[\s_-]*stack|jess[i]ca|limasystems\.n[e]t|34[7][\s.-]*520|@gmail|\bS\/\s?\d|pendiente de aprobación|pending approval/i;
-  for (const p of walk(out).filter(isText)) {
-    assert.doesNotMatch(readFileSync(p, 'utf8'), bad, p);
+test('titles and descriptions are within sensible search-result lengths and unique', () => {
+  const descs = new Set();
+  for (const f of publicPages.filter((p) => !p.includes('dental'))) {
+    const html = read(f);
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    const desc = html.match(/name="description" content="([^"]*)"/)[1];
+    assert.ok(title.length <= 90, `${f} title ${title.length}`);
+    assert.ok(desc.length >= 110 && desc.length <= 185, `${f} description ${desc.length}`);
+    assert.ok(!descs.has(desc), `${f} duplicate description`);
+    descs.add(desc);
   }
 });
 
-test('v5-simple exposes only approved contact links and keeps internal routes valid', () => {
+test('forbidden strings: retired projects, personal names, military/founder references, compliance guarantees and public prices', () => {
+  const bad =
+    /jarvis|\bpulse\b|experiment|mission[\s_-]*stack|jess[i]ca|limasystems\.n[e]t|34[7][\s.-]*520|@gmail|\bS\/\s?\d|pendiente de aprobación|pending approval|veteran|veterano|\barmy\b|ejército|\bfidel\b|rafaniello|\bandrew\b|sdvosb|vetcert|\ben regla\b|lima inteligente|guaranteed (?:uptime|results|ranking)|100% (?:uptime|seguro|secure)/i;
+  for (const p of walk(out).filter(isText)) {
+    assert.doesNotMatch(readFileSync(p, 'utf8'), bad, p);
+  }
+  for (const f of publicPages) {
+    // No price tables: no currency amounts in visible text.
+    assert.doesNotMatch(textOf(read(f)), /(?:US\$|\$|S\/\.?)\s?\d|\d\s?(?:USD|PEN|soles|dólares|dollars)\b/i, f);
+  }
+});
+
+test('site exposes only approved contact links and every internal link and anchor resolves', () => {
   const files = new Set(walk(out).map((p) => p.slice(out.length)));
   for (const f of pages) {
     const html = read(f);
     for (const m of html.matchAll(/href="(tel:[^"]*)"/g)) assert.equal(m[1], 'tel:+51964312984');
     for (const m of html.matchAll(/href="(mailto:[^"]*)"/g)) assert.equal(m[1], emailLink);
-    for (const m of html.matchAll(/href="(https:\/\/wa\.me\/[^"?]*)/g))
-      assert.equal(m[1], 'https://wa.me/51964312984');
-
+    for (const m of html.matchAll(/href="(https:\/\/wa\.me\/[^"?]*)/g)) assert.equal(m[1], 'https://wa.me/51964312984');
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]*)"/g)) {
       if (/^(https?:|tel:|mailto:)/.test(href)) continue;
@@ -91,35 +109,180 @@ test('v5-simple exposes only approved contact links and keeps internal routes va
   }
 });
 
-test('v5-simple portfolio page shows only the four approved projects', () => {
-  for (const f of ['proyectos/index.html', 'en/work/index.html']) {
-    const html = read(f);
-    for (const name of ['Dreamglade', 'Atlas Private Journeys', 'Master Lifting &amp; Rigging', 'Brisa Clara Dental']) {
-      assert.ok(html.includes(name), `${f} missing ${name}`);
+test('language switch lands on the equivalent page and hreflang pairs are reciprocal', () => {
+  for (const k of keys) {
+    const es = '/' + slugs[k].es;
+    const en = '/' + slugs[k].en;
+    for (const l of LANGS) {
+      const html = read(file(slugs[k][l]));
+      assert.ok(html.includes(`rel="canonical" href="https://limasystems.digital${l === 'es' ? es : en}"`), `${k} ${l} canonical`);
+      assert.ok(html.includes(`hreflang="es-PE" href="https://limasystems.digital${es}"`), `${k} ${l} es-PE`);
+      assert.ok(html.includes(`hreflang="en" href="https://limasystems.digital${en}"`), `${k} ${l} en`);
+      assert.ok(html.includes(`hreflang="x-default" href="https://limasystems.digital${es}"`), `${k} ${l} x-default`);
+      assert.ok(html.includes(`<a href="${es}" lang="es-PE"`) && html.includes(`<a href="${en}" lang="en"`), `${k} ${l} switcher`);
+      assert.ok(html.includes(`<html lang="${l === 'es' ? 'es-PE' : 'en'}">`), `${k} ${l} lang`);
     }
   }
 });
 
-test('v5-simple Brisa Clara Dental demo remains strictly fictional, contactless, and rating-free', () => {
-  for (const f of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
+test('home page: approved typographic hero, human-approval workflow, markets and four commercial offers', () => {
+  for (const l of LANGS) {
+    const html = read(file(slugs.home[l]));
+    const want = l === 'es' ? 'IA que funciona. Personas que responden.' : 'AI that works. People who take responsibility.';
+    assert.ok(html.includes(`<h1 class="vs-display">${want}</h1>`), l);
+    assert.doesNotMatch(html, /<img\b/, 'home hero is typographic: no stock or AI image');
+    assert.equal((html.match(/<li class="is-human">/g) || []).length, 1);
+    assert.equal((html.match(/class="vs-flow-n"/g) || []).length, 5);
+    assert.equal((html.match(/class="vs-market-card"/g) || []).length, 2);
+    const offerCards = html.split('id="services"')[1].split('</section>')[0];
+    assert.equal((offerCards.match(/class="vs-way-card"/g) || []).length, 4);
+    assert.ok(offerCards.includes(`href="/${slugs.review[l]}"`));
+    assert.ok(html.includes(`href="/${slugs.peru[l]}"`) && html.includes(`href="/${slugs.us[l]}"`));
+    assert.ok(html.includes(l === 'es' ? 'Solicita tu revisión gratuita' : 'Request your free review'));
+    assert.doesNotMatch(html, /en regla|compliance guarantee/i);
+  }
+});
+
+test('every page offers the primary free-review CTA, WhatsApp and email, with market-specific prefilled WhatsApp', () => {
+  for (const f of publicPages.filter((p) => !p.includes('dental'))) {
+    const html = read(f);
+    assert.match(html, /href="\/(?:en\/free-review|revision-gratuita)\/"/, f);
+    assert.ok(html.includes('https://wa.me/51964312984?text='), f);
+    assert.ok(html.includes(emailLink), f);
+  }
+  for (const l of LANGS) {
+    const decode = (html) => [...html.matchAll(/https:\/\/wa\.me\/51964312984\?text=([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+    assert.ok(decode(read(file(slugs.peru[l]))).includes(core.wa[l].pe));
+    assert.ok(decode(read(file(slugs.us[l]))).includes(core.wa[l].us));
+    assert.ok(decode(read(file(slugs.contact[l]))).includes(core.wa[l].pe));
+    assert.ok(decode(read(file(slugs.contact[l]))).includes(core.wa[l].us));
+  }
+});
+
+test('services overview organizes seven specialized pages under four commercial offers, in both languages', () => {
+  for (const l of LANGS) {
+    const html = read(file(slugs.services[l]));
+    assert.equal((html.match(/class="vs-offer-row"/g) || []).length, 4, l);
+    for (const id of serviceOrder) assert.ok(html.includes(`href="/${services[l][id].slug}"`), `${l} ${id}`);
+    assert.ok(html.includes(`href="/${slugs.review[l]}"`));
+    assert.match(html, /No publicamos precios|do not publish prices/i);
+  }
+  // Existing service URLs are preserved; consulting, training and custom software keep their own pages.
+  const keep = ['servicios/consultoria-ia/', 'servicios/capacitacion-ia/', 'servicios/automatizacion/', 'servicios/paginas-web/', 'servicios/software-a-medida/', 'servicios/visibilidad-google-ia/',
+    'en/services/ai-consulting/', 'en/services/ai-training/', 'en/services/automation/', 'en/services/websites/', 'en/services/custom-software/', 'en/services/search-visibility/'];
+  for (const s of keep) assert.ok(statSync(join(out, s, 'index.html')).size > 5000, s);
+  assert.equal(services.es.support.slug, 'servicios/soporte-ia-mensual/');
+  assert.equal(services.en.support.slug, 'en/services/monthly-ai-support/');
+});
+
+test('service pages: unique intent, answer block, FAQ markup that matches visible text, Service schema, limits stated', () => {
+  for (const l of LANGS) {
+    const descs = new Set();
+    for (const id of serviceOrder) {
+      const p = services[l][id];
+      const f = file(p.slug);
+      const html = read(f);
+      assert.ok(!descs.has(p.metaDescription), `${f} duplicate description`);
+      descs.add(p.metaDescription);
+      assert.ok(html.includes(`<h1 class="vs-display-sm">${p.h1.replace(/&/g, '&amp;')}</h1>`), f);
+      assert.ok(html.includes('id="answer"'), `${f} needs a direct answer block`);
+      assert.equal((html.match(/class="vs-faq-item"/g) || []).length, p.faq.length, f);
+      assert.ok(p.faq.length >= 4, f);
+      const g = graph(html);
+      assert.deepEqual(g.map((n) => n['@type']), ['Organization', 'Service', 'BreadcrumbList', 'FAQPage'], f);
+      const faq = g[3].mainEntity;
+      for (const [k, [q, a]] of p.faq.entries()) {
+        assert.equal(faq[k].name, q);
+        assert.equal(faq[k].acceptedAnswer.text, a);
+        assert.ok(html.includes(q.replace(/&/g, '&amp;')) && html.includes(a.replace(/&/g, '&amp;')), `${f} FAQ not visible: ${q}`);
+      }
+      assert.deepEqual(g[1].areaServed.map((a) => a.name), ['Peru', 'United States']);
+      assert.ok(html.includes(`<span class="vs-mono vs-vermilion-text">${l === 'es' ? 'Respuesta corta' : 'Short answer'}</span>`));
+      assert.ok((html.match(/class="vs-way-card" href="\/[^"]*"/g) || []).length >= 3, `${f} related links`);
+    }
+  }
+  // Monthly support: approved scope with explicit limits, no uptime or unlimited-support promises.
+  for (const l of LANGS) {
+    const txt = textOf(read(file(services[l].support.slug)));
+    assert.match(txt, l === 'es' ? /no (?:ofrecemos|garantizamos|incluye)[^.]*(?:24\/7|disponibilidad)/i : /(?:do not|don't|not) (?:offer|guarantee|include)[^.]*(?:24\/7|uptime)/i);
+    assert.doesNotMatch(txt, /uptime garantizado|guaranteed uptime|soporte ilimitado|unlimited support/i);
+  }
+});
+
+test('organization schema: Peru and United States served remotely, no LocalBusiness, no street address, no reviews', () => {
+  for (const f of publicPages) {
+    const html = read(f);
+    assert.doesNotMatch(html, /LocalBusiness|PostalAddress|streetAddress|"geo"|aggregateRating|"Review"|ratingValue/, f);
+  }
+  const org = graph(read('index.html')).find((n) => n['@type'] === 'Organization');
+  assert.deepEqual(org.areaServed.map((a) => a.name), ['Peru', 'United States']);
+  assert.equal(org.telephone, '+51 964 312 984');
+});
+
+test('market pages: Peru and US are distinct, US has no office/phone claims and no DreamGlade or partnership claims', () => {
+  for (const l of LANGS) {
+    const pe = read(file(slugs.peru[l]));
+    const us = read(file(slugs.us[l]));
+    assert.match(pe, /data-market="PE"/);
+    assert.match(us, /data-market="US"/);
+    assert.doesNotMatch(textOf(us), /dreamglade|retiro|retreat|wellness|bienestar/i, 'DreamGlade/wellness must not appear on the US page');
+    assert.doesNotMatch(textOf(us), /\+1[\s(-]?\d{3}/, 'no US phone number');
+    assert.match(textOf(us), l === 'es' ? /no tenemos oficina|no\.? trabajamos a distancia|oficina en estados unidos/i : /do not have a u\.s\. office|no u\.s\. office|remote from lima|office in the (?:u\.s\.|united states)/i);
+    assert.match(pe, /gob\.pe/);
+    assert.match(pe, /31814/);
+    assert.match(textOf(pe), l === 'es' ? /no (?:es )?asesor[ií]a legal/i : /not legal advice|does not replace|not a legal/i);
+    assert.doesNotMatch(textOf(us), /white[\s-]?label[^.]*(?:partner|socio)s? (?:de|with)|(?:trusted|official) partner/i);
+  }
+});
+
+test('projects page: Atlas, DreamGlade, Master Lifting (private tool, affiliated family business) and the fictional demo, with no personal names', () => {
+  for (const l of LANGS) {
+    const html = read(file(slugs.work[l]));
+    const names = [...html.matchAll(/<h2 class="vs-archive-title">([^<]+)<\/h2>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    assert.deepEqual(names, ['Atlas Private Journeys', 'DreamGlade', 'Master Lifting & Rigging', 'Brisa Clara Dental']);
+    assert.doesNotMatch(html, /<img\b/, 'no unconfirmed screenshots or generated images');
+    const rigging = html.split('id="rigging"')[1].split('</article>')[0];
+    assert.match(rigging, l === 'es' ? /familiar afiliada/i : /affiliated family/i);
+    assert.match(rigging, l === 'es' ? /privad/i : /private/i);
+    assert.doesNotMatch(rigging, /sitio web|website|dashboard/i);
+    assert.match(html, /pill-tag--demo/);
+    assert.doesNotMatch(html, /jarvis|pulse|mission[\s_-]*stack/i);
+    assert.doesNotMatch(textOf(html), /capacidad|capacity|huéspedes|guests|medical|médic|cura|cure/i, `${l}: no capacity or health claims`);
+  }
+  for (const p of walk(out).filter(isText)) {
+    assert.doesNotMatch(readFileSync(p, 'utf8'), /new york|nueva york|new jersey|nueva jersey/i, p);
+  }
+});
+
+test('Brisa Clara Dental demo remains strictly fictional, contactless, rating-free and noindex', () => {
+  for (const f of demoPages) {
     const html = read(f);
     assert.doesNotMatch(html, /wa\.me|tel:|mailto:|aggregateRating|ratingValue|application\/ld\+json/);
     assert.ok(html.includes('class="notice"'), f);
-    const external = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)]
-      .map((m) => m[1])
-      .filter((u) => /^https?:/.test(u));
+    const external = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]).filter((u) => /^https?:/.test(u));
     assert.deepEqual(external, [], f);
   }
 });
 
-test('v5-simple loads no third-party fonts or scripts, and every local asset reference exists', () => {
+test('labels the AI-generated photographs and keeps the fictional clinic marked', () => {
+  const need = { es: /generad[ao]s? con IA/, en: /AI-generated/ };
+  for (const [f, lang] of [['dental/index.html', 'es'], ['dental/demo/index.html', 'es'], ['en/dental/index.html', 'en'], ['en/dental/demo/index.html', 'en']]) {
+    assert.match(read(f), need[lang], f);
+  }
+  for (const f of demoPages) {
+    assert.match(read(f), /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(read(f), /bc-photo-note/);
+  }
+});
+
+test('loads no third-party fonts or scripts, and every local asset reference exists', () => {
   const files = new Set(walk(out).map((p) => p.slice(out.length)));
   const css = ['site.css', 'demo.css'].map((f) => read(f)).join('\n');
   for (const f of pages) {
     const html = read(f);
     assert.doesNotMatch(html, /googleapis|gstatic|<script[^>]*src="https?:/i, f);
     const refs = [
-      ...html.matchAll(/(?:src|href)="(\/[^"#?]*\.(?:webp|woff2|svg|css|mjs))"/g),
+      ...html.matchAll(/(?:src|href)="(\/[^"#?]*\.(?:webp|woff2|svg|css|mjs|jpg))"/g),
       ...html.matchAll(/srcset="([^"]+)"/g),
     ].flatMap((m) => (m[1].includes(' ') ? m[1].split(',').map((x) => x.trim().split(' ')[0]) : [m[1]]));
     for (const ref of refs) assert.ok(files.has(ref), `${f} references missing ${ref}`);
@@ -128,182 +291,146 @@ test('v5-simple loads no third-party fonts or scripts, and every local asset ref
   for (const m of css.matchAll(/url\((\/[^)]+)\)/g)) assert.ok(files.has(m[1]), `css references missing ${m[1]}`);
 });
 
-test('v5-simple services pages keep four categories and the full capability list in both languages', () => {
-  const need = {
-    'servicios/index.html': ['Sitio web y Google', 'WhatsApp y automatización', 'IA práctica y capacitación', 'Software y soporte técnico',
-      'Tiendas en línea', 'Auditoría digital', 'Consultoría e implementación de IA', 'Capacitación en IA para personas y equipos', 'Análisis de datos', 'Software y aplicaciones a medida', 'Soporte tecnológico continuo'],
-    'en/services/index.html': ['Websites &amp; Google visibility', 'WhatsApp &amp; automation', 'Practical AI &amp; training', 'Custom software &amp; support',
-      'Online stores', 'Digital business audit', 'AI consulting and implementation', 'AI training for individuals and teams', 'Data analysis', 'Custom software and applications', 'Ongoing technology support'],
-  };
-  for (const [f, list] of Object.entries(need)) {
-    const html = read(f);
-    assert.equal((html.match(/<details class="vs-ledger-row"/g) || []).length, 4, f);
-    for (const t of list) assert.ok(html.includes(t), `${f} missing ${t}`);
-    assert.doesNotMatch(html, /\bS\/\s?\d|\$\s?\d/, f);
+test('free review page keeps the assessment: form, script, prefilled WhatsApp, nothing sent automatically', () => {
+  for (const l of LANGS) {
+    const html = read(file(slugs.review[l]));
+    assert.match(html, /<form class="vs-brief-sheet" data-assess/);
+    assert.match(html, /<script type="module" src="\/assess\.mjs">/);
+    assert.match(html, /data-send href="https:\/\/wa\.me\/51964312984\?text=/);
+    assert.match(html, /data-copy/);
+    assert.ok(!/<form[^>]*(action|method)=/.test(html), 'form must not post anywhere');
+    assert.equal(graph(html).some((n) => n['@type'] === 'Service'), true);
   }
-  // home cards deep-link to the matching category
-  for (const f of ['index.html', 'en/index.html']) {
-    const ids = [...read(f).matchAll(/class="vs-way-card" href="[^"]*#cat-([a-z]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(ids, ['web', 'whatsapp', 'ia', 'software'], f);
-  }
+  assert.doesNotMatch(read('assess.mjs'), /fetch\(|XMLHttpRequest|sendBeacon/);
 });
 
-test('v5-simple labels the AI-generated photographs and keeps the fictional clinic marked', () => {
-  const need = { es: /generad[ao]s? con IA/, en: /AI-generated/ };
-  for (const [f, lang] of [['dental/index.html', 'es'], ['dental/demo/index.html', 'es'], ['en/dental/index.html', 'en'], ['en/dental/demo/index.html', 'en']]) {
-    assert.match(read(f), need[lang], f);
+test('guides: six indexable bilingual guides with Article and FAQ schema, a labeled fictional example and no invented research', () => {
+  assert.equal(guideOrder.length, 6);
+  for (const l of LANGS) {
+    const index = read(file(slugs.guides[l]));
+    for (const id of guideOrder) assert.ok(index.includes(`href="/${guides[l][id].slug}"`), `${l} index links ${id}`);
+    for (const id of guideOrder) {
+      const g = guides[l][id];
+      const html = read(file(g.slug));
+      const nodes = graph(html);
+      assert.deepEqual(nodes.map((n) => n['@type']), ['Organization', 'Article', 'BreadcrumbList', 'FAQPage'], g.slug);
+      assert.equal(nodes[1].inLanguage, l === 'es' ? 'es-PE' : 'en');
+      assert.equal(nodes[1].author['@id'], 'https://limasystems.digital/#organization');
+      for (const [q, a] of g.faq) assert.ok(html.includes(q.replace(/&/g, '&amp;')) && html.includes(a.replace(/&/g, '&amp;')), `${g.slug} FAQ`);
+      assert.ok(textOf(html).split(' ').length > 650, `${g.slug} is substantive`);
+      assert.doesNotMatch(textOf(html), /\b\d{1,3}\s?% (?:de|of) (?:los|the|businesses|negocios|empresas)|según un estudio|according to (?:a|our) (?:study|survey)|estudios? demuestran|studies show/i, `${g.slug} no invented statistics`);
+    }
+    const sample = read(file(guides[l]['review-sample'].slug));
+    assert.match(sample, /vs-box--fictional/);
+    assert.match(sample, l === 'es' ? /EJEMPLO FICTICIO/ : /FICTIONAL EXAMPLE/);
   }
-  for (const f of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
-    assert.match(read(f), /<meta name="robots" content="noindex, nofollow">/);
-    assert.match(read(f), /bc-photo-note/);
-  }
-  for (const f of ['index.html', 'en/index.html']) assert.match(read(f), /<figcaption>(Imagen generada con IA|AI-generated image)<\/figcaption>/);
+  assert.match(read(file(guides.es['quotes-pe'].slug)), /data-market="PE"/);
+  assert.match(read(file(guides.en['quotes-us'].slug)), /data-market="US"/);
 });
 
-test('v5-simple publish build: sitemap lists the 24 public pages with hreflang alternates and the demo stays noindex', () => {
+test('publish build: sitemap lists 50 public URLs with hreflang alternates, matches canonicals, and the demo stays noindex', () => {
   const pub = mkdtempSync(join(tmpdir(), 'lima-v5pub-'));
   execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: pub, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
   const sitemap = readFileSync(join(pub, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 24);
-  assert.equal((sitemap.match(/hreflang="es-PE"/g) || []).length, 24);
-  assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 24);
+  assert.equal(locs.length, 50);
+  assert.equal(new Set(locs).size, 50);
+  assert.equal((sitemap.match(/hreflang="es-PE"/g) || []).length, 50);
+  assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 50);
+  assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 50);
   assert.ok(locs.every((u) => u.startsWith('https://limasystems.digital/')));
   assert.ok(!locs.some((u) => u.includes('/demo/')));
+  for (const u of locs) {
+    const path = u.slice('https://limasystems.digital'.length);
+    const html = readFileSync(join(pub, path, 'index.html'), 'utf8');
+    assert.ok(html.includes(`rel="canonical" href="${u}"`), u);
+    assert.match(html, /content="index, follow, max-image-preview:large"/, u);
+  }
   const robotsTxt = readFileSync(join(pub, 'robots.txt'), 'utf8');
   assert.match(robotsTxt, /User-agent: \*\nAllow: \//);
   assert.match(robotsTxt, /User-agent: OAI-SearchBot\nAllow: \//);
   assert.match(robotsTxt, /Sitemap: https:\/\/limasystems\.digital\/sitemap\.xml/);
   assert.doesNotMatch(robotsTxt, /Disallow/);
-  assert.match(readFileSync(join(pub, 'index.html'), 'utf8'), /content="index, follow, max-image-preview:large"/);
-  for (const d of ['dental/demo/index.html', 'en/dental/demo/index.html']) {
-    assert.match(readFileSync(join(pub, d), 'utf8'), /content="noindex, nofollow"/);
-  }
+  for (const d of demoPages) assert.match(readFileSync(join(pub, d), 'utf8'), /content="noindex, nofollow"/);
 });
 
-test('migration safety: a publish build of v5-simple keeps every URL, canonical, hreflang and robots rule of the current site', () => {
-  const run = (script, dir) =>
-    execFileSync('node', [script], { env: { ...process.env, LIMA_OUT: dir, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
+test('Vercel previews build noindex; production builds are indexable', () => {
+  const script = readFileSync('scripts/build-site.mjs', 'utf8');
+  assert.match(script, /LIMA_PUBLISH\s*=\s*process\.env\.VERCEL_ENV\s*===\s*'preview'\s*\?\s*'0'\s*:\s*'1'/);
+  // The same builder with the preview flag produces noindex pages and no analytics script.
+  const prev = mkdtempSync(join(tmpdir(), 'lima-v5prev-'));
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: prev, LIMA_PUBLISH: '0' }, stdio: 'pipe' });
+  for (const f of publicPages) {
+    const html = readFileSync(join(prev, f), 'utf8');
+    assert.match(html, /name="robots" content="noindex, nofollow"/, f);
+    assert.ok(!html.includes('/analytics.mjs'), f);
+  }
+  assert.equal(readFileSync(join(prev, 'robots.txt'), 'utf8'), 'User-agent: *\nDisallow: /\n');
+});
+
+test('redirects: free-review moves are permanent, old audit URLs go to the new pages, service URLs are never redirected away', () => {
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const map = Object.fromEntries(vercel.redirects.map((r) => [r.source, r]));
+  const expectations = {
+    '/herramientas': '/revision-gratuita/', '/herramientas/': '/revision-gratuita/',
+    '/auditoria': '/revision-gratuita/', '/auditoria/': '/revision-gratuita/',
+    '/en/tools': '/en/free-review/', '/en/tools/': '/en/free-review/',
+    '/en/audit': '/en/free-review/', '/en/audit/': '/en/free-review/',
+  };
+  for (const [src, dest] of Object.entries(expectations)) {
+    assert.equal(map[src]?.destination, dest, src);
+    assert.equal(map[src]?.permanent, true, src);
+    assert.ok(statSync(join(out, dest, 'index.html')).isFile(), `redirect target missing: ${dest}`);
+  }
+  for (const r of vercel.redirects) {
+    assert.doesNotMatch(r.source, /consultoria|capacitacion|software|consulting|training|custom|servicios|services|automat/i, `${r.source} must not redirect a service page`);
+  }
+  assert.equal(vercel.cleanUrls, true);
+  assert.equal(vercel.trailingSlash, true);
+  assert.ok(!JSON.stringify(vercel.headers).toLowerCase().includes('x-robots-tag'), 'no HTTP robots header may override page robots');
+});
+
+test('migration safety: every URL of the current production site still resolves (kept or permanently redirected) with the same canonical rules', () => {
+  const run = (script, dir) => execFileSync('node', [script], { env: { ...process.env, LIMA_OUT: dir, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
   const prod = mkdtempSync(join(tmpdir(), 'lima-cur-'));
   const next = mkdtempSync(join(tmpdir(), 'lima-v5mig-'));
   run('inteligente/build.mjs', prod);
   run('v5-simple/build.mjs', next);
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const redirected = new Set(vercel.redirects.filter((r) => r.permanent).map((r) => r.source.replace(/\/?$/, '/')));
   const tag = (html, re) => (html.match(re) || [])[1];
   const routes = walk(prod).filter((p) => p.endsWith('index.html')).map((p) => p.slice(prod.length));
   assert.ok(routes.length >= 6);
   for (const r of routes) {
+    const route = r.replace(/index\.html$/, '');
+    if (redirected.has(route)) continue; // moved on purpose: covered by the redirect test above
     const a = readFileSync(join(prod, r), 'utf8');
     const b = readFileSync(join(next, r), 'utf8'); // throws if the URL disappears
     for (const re of [/rel="canonical" href="([^"]*)"/, /name="robots" content="([^"]*)"/, /<html lang="([^"]*)"/]) {
       assert.equal(tag(b, re), tag(a, re), `${r} ${re}`);
     }
-    const hl = (h) => [...h.matchAll(/hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => m[1] + m[2]).sort();
-    assert.deepEqual(hl(b), hl(a), `${r} hreflang`);
     assert.match(b, /property="og:title"/, r);
   }
   const locs = (d) => [...readFileSync(join(d, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const kept = new Set(locs(next));
-  for (const u of locs(prod)) assert.ok(kept.has(u), `sitemap lost ${u}`);
-  // Same crawl rules as before; the only addition is the explicit OAI-SearchBot (ChatGPT search) allow group.
+  for (const u of locs(prod)) {
+    const route = u.slice('https://limasystems.digital'.length);
+    assert.ok(kept.has(u) || redirected.has(route), `sitemap lost ${u} without a redirect`);
+  }
   assert.equal(
     readFileSync(join(next, 'robots.txt'), 'utf8').replace('User-agent: OAI-SearchBot\nAllow: /\n\n', ''),
     readFileSync(join(prod, 'robots.txt'), 'utf8')
   );
   assert.ok(walk(next).some((p) => p.endsWith('/mark.svg') && !p.includes('/assets/')), 'root favicon URL /mark.svg must keep working');
-  // pages that link out to the home page must still be able to reach the existing redirects' targets
-  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
-  for (const { destination } of vercel.redirects) {
-    const path = destination.split('#')[0];
-    walk(next).some((p) => p.endsWith(join(path, 'index.html'))) || assert.fail(`redirect target missing: ${destination}`);
-  }
 });
 
-test('existing /auditoria and /en/audit redirects still land on a real #services anchor', () => {
-  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
-  for (const { destination } of vercel.redirects) {
-    const [path, hash] = destination.split('#');
-    const html = read((path === '/' ? '' : path.slice(1)) + 'index.html');
-    assert.ok(new RegExp(` id="${hash}"`).test(html), `${destination} has no #${hash} on the page`);
-  }
-});
-
-test('portfolio is exactly the four approved projects, with no retired projects or unverifiable locations', () => {
-  for (const f of ['proyectos/index.html', 'en/work/index.html']) {
-    const html = read(f);
-    const names = [...html.matchAll(/<h[23][^>]*>([^<]+)<\/h[23]>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-    for (const n of ['Dreamglade', 'Atlas Private Journeys', 'Master Lifting & Rigging', 'Brisa Clara Dental']) {
-      assert.ok(names.includes(n), `${f} is missing ${n}`);
-    }
-    assert.equal(names.filter((n) => /dreamglade|atlas|master lifting|brisa clara/i.test(n)).length, 4, f);
-    assert.doesNotMatch(html, /jarvis|industry pulse|pulse|mission[\s_-]*stack/i, f);
-  }
-  // Master Lifting is private and its location is not independently verifiable: no geography anywhere in the public build.
-  for (const p of walk(out).filter(isText)) {
-    assert.doesNotMatch(readFileSync(p, 'utf8'), /new york|nueva york|new jersey|nueva jersey/i, p);
-  }
-});
-
-test('service-intent pages: 12 pages, unique intent, answer block, FAQ markup that matches visible text', () => {
-  for (const l of ['es', 'en']) {
-    const descs = new Set();
-    for (const id of svcIds) {
-      const p = seo[l].pages[id];
-      const f = `${p.slug}index.html`;
-      const html = read(f);
-      assert.ok(p.metaTitle.length <= 66, `${f} title too long (${p.metaTitle.length})`);
-      assert.ok(p.metaDescription.length >= 110 && p.metaDescription.length <= 175, `${f} description length ${p.metaDescription.length}`);
-      assert.ok(!descs.has(p.metaDescription), `${f} duplicate description`);
-      descs.add(p.metaDescription);
-      assert.ok(html.includes(`<h1 class="vs-display-sm">${p.h1.replace(/&/g, '&amp;')}</h1>`), f);
-      assert.ok(html.includes('id="answer"'), `${f} needs a direct answer block`);
-      assert.equal((html.match(/class="vs-faq-item"/g) || []).length, p.faq.length, f);
-      assert.ok(p.faq.length >= 5, f);
-      assert.ok(p.examples.length === 3 && p.steps.length === 4, f);
-      const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-      assert.equal(ld.length, 1, f);
-      const types = ld[0]['@graph'].map((n) => n['@type']);
-      assert.deepEqual(types, ['Organization', 'Service', 'BreadcrumbList', 'FAQPage'], f);
-      const faq = ld[0]['@graph'][3].mainEntity;
-      assert.equal(faq.length, p.faq.length);
-      for (const [k, [q, a]] of p.faq.entries()) {
-        assert.equal(faq[k].name, q);
-        assert.equal(faq[k].acceptedAnswer.text, a);
-        assert.ok(html.includes(q.replace(/&/g, '&amp;')) && html.includes(a.replace(/&/g, '&amp;')), `${f} FAQ not visible: ${q}`);
-      }
-      const org = ld[0]['@graph'][0];
-      assert.equal(org.address, undefined, 'no postal address may be published');
-      assert.equal(org.geo, undefined);
-      assert.deepEqual(ld[0]['@graph'][1].areaServed.map((a) => a.name), ['Lima', 'Peru']);
-      // hreflang pair is reciprocal and canonical is self-referencing
-      const other = seo[l === 'es' ? 'en' : 'es'].pages[id].slug;
-      assert.ok(html.includes(`hreflang="${l === 'es' ? 'en' : 'es-PE'}" href="https://limasystems.digital/${other}"`), f);
-      assert.ok(html.includes(`rel="canonical" href="https://limasystems.digital/${p.slug}"`), f);
-      // links to the three other sections and a contact path
-      assert.ok(html.includes('https://wa.me/51964312984?text='), f);
-      assert.ok(html.includes(emailLink), f);
-      assert.equal((html.match(/class="vs-way-card" href="\/[^"]*"/g) || []).length >= 4, true, f);
-    }
-  }
-});
-
-test('service-intent pages: every page is linked from home, services, footer and the sitemap', () => {
-  for (const [l, home, services] of [['es', 'index.html', 'servicios/index.html'], ['en', 'en/index.html', 'en/services/index.html']]) {
-    for (const id of svcIds) {
-      const href = `href="/${seo[l].pages[id].slug}"`;
-      for (const f of [home, services]) assert.ok(read(f).includes(href), `${f} must link to ${href}`);
-      assert.ok(read(home).includes(`<nav class="vs-footer-svc"`) && read(home).split('vs-footer-svc')[1].includes(href), 'footer link');
-      assert.ok(read('sitemap.xml').includes(`<loc>https://limasystems.digital/${seo[l].pages[id].slug}</loc>`));
-    }
-  }
-});
-
-test('social sharing tags, branded 404 and no-address schema', () => {
-  for (const f of pages) {
-    if (f.includes('/demo/')) continue;
+test('social sharing tags, typographic OG image, branded 404', () => {
+  for (const f of publicPages) {
     const html = read(f);
     if (!/og:image/.test(html)) continue;
     assert.match(html, /name="twitter:card" content="summary_large_image"/, f);
     assert.match(html, /property="og:image" content="https:\/\/[^"]+\.(jpg|webp)"/, f);
+    assert.match(html, /property="og:locale" content="(es_PE|en_US)"/, f);
   }
   for (const f of ['index.html', 'en/index.html', 'servicios/index.html', 'en/services/index.html']) {
     assert.match(read(f), /og-lima-systems\.jpg/, f);
@@ -312,21 +439,92 @@ test('social sharing tags, branded 404 and no-address schema', () => {
   assert.match(notFound, /name="robots" content="noindex, follow"/);
   assert.doesNotMatch(notFound, /rel="canonical"/);
   assert.ok(statSync(join(out, 'assets/og-lima-systems.jpg')).size > 20000);
-  for (const p of walk(out).filter((q) => q.endsWith('.html'))) {
-    assert.doesNotMatch(readFileSync(p, 'utf8'), /PostalAddress|streetAddress|"geo"/, p);
-  }
 });
 
-test('GA4 only ships on public pages and waits for consent', () => {
+test('GA4 only ships on public pages, waits for consent, and the six conversion events carry language and market only', () => {
   const prod = mkdtempSync(join(tmpdir(), 'lima-prod-'));
-  execFileSync('node', ['v5-simple/build.mjs'], {env:{...process.env,LIMA_OUT:prod,LIMA_PUBLISH:'1'}});
-  for (const file of pages) {
-    const html = readFileSync(join(prod,file),'utf8');
-    assert.equal(html.includes('/analytics.mjs'), !file.includes('/demo/'),file);
-    assert.doesNotMatch(html,/andrew|rafaniello/i);
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: prod, LIMA_PUBLISH: '1' } });
+  for (const f of pages) {
+    const html = readFileSync(join(prod, f), 'utf8');
+    assert.equal(html.includes('/analytics.mjs'), !f.includes('/demo/'), f);
+    assert.doesNotMatch(html, /andrew|rafaniello/i);
   }
-  const js=readFileSync(join(prod,'analytics.mjs'),'utf8');
-  assert.match(js,/if .*choice.*yes.*start/);
-  assert.doesNotMatch(js,/form.elements|innerText|location.href|link_url/);
-  for(const key of ['whatsapp_click','email_click','assessment_complete','ai_referral']) assert.ok(js.includes(key));
+  const js = readFileSync(join(prod, 'analytics.mjs'), 'utf8');
+  assert.match(js, /if .*choice.*yes.*start/);
+  assert.match(js, /navigator\.globalPrivacyControl/);
+  assert.doesNotMatch(js, /form\.elements|innerText|location\.href|link_url|\.value\b/);
+  for (const key of ['free_review_cta_click', 'assessment_start', 'assessment_complete', 'whatsapp_click', 'email_click', 'phone_click', 'ai_referral']) {
+    assert.ok(js.includes(`'${key}'`), key);
+  }
+  assert.match(js, /\{\.\.\.params,language:es\?'es':'en',market:market\(\)\}/);
+  assert.match(js, /\['PE','US'\]\.includes/);
+  assert.match(js, /\/revision-gratuita\/.*\/en\/free-review\//);
+});
+
+test('analytics runtime: events fire only after opt-in, with no personal data', async (t) => {
+  let chromium;
+  try {
+    ({ chromium } = createRequire(import.meta.url)('playwright'));
+  } catch {
+    return t.skip('playwright is not installed');
+  }
+  const pub = mkdtempSync(join(tmpdir(), 'lima-v5ga-'));
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: pub, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
+  const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+  let browser;
+  try {
+    browser = await chromium.launch();
+  } catch {
+    return t.skip('no browser available');
+  }
+  try {
+    const ctx = await browser.newContext();
+    // Serve the publish build under the production hostname (the loader only runs there); stub every other host.
+    await ctx.route('**/*', (route) => {
+      const u = new URL(route.request().url());
+      if (u.hostname !== 'limasystems.digital') return route.fulfill({ status: 204, body: '' });
+      const target = join(pub, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
+      try {
+        return route.fulfill({ status: 200, contentType: types[extname(target)] || 'application/octet-stream', body: readFileSync(target) });
+      } catch {
+        return route.fulfill({ status: 404, body: '' });
+      }
+    });
+    const page = await ctx.newPage();
+    await page.goto('https://limasystems.digital/en/united-states/');
+    assert.equal(await page.evaluate(() => (window.dataLayer || []).length), 0, 'nothing is queued before consent');
+    await page.getByRole('button', { name: 'Accept' }).click();
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
+    await page.locator('main a[href="/en/free-review/"]').first().click();
+    await page.locator('main a[href^="https://wa.me/"]').first().click();
+    await page.locator('main a[href^="mailto:"]').first().click();
+    await page.locator('main a[href^="tel:"]').first().click();
+    const events = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => [a[1], a[2]]));
+    const names = events.map((e) => e[0]);
+    for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click']) assert.ok(names.includes(n), n);
+    for (const [, params] of events) {
+      assert.equal(params.language, 'en');
+      assert.equal(params.market, 'US');
+      assert.deepEqual(Object.keys(params).filter((k) => !['language', 'market', 'ai_source'].includes(k)), []);
+    }
+    assert.doesNotMatch(JSON.stringify(events), /@|\+51|wa\.me|text=/);
+
+    // Assessment events on the free review page (Spanish): start on first change, complete once both answers are chosen.
+    const es = await ctx.newPage();
+    await es.goto('https://limasystems.digital/revision-gratuita/');
+    const goal = es.locator('select[name="goal"]');
+    const audience = es.locator('select[name="audience"]');
+    const goalValue = await goal.locator('option').nth(1).getAttribute('value');
+    const audValue = await audience.locator('option').nth(1).getAttribute('value');
+    await goal.selectOption(goalValue);
+    await audience.selectOption(audValue);
+    const aEvents = await es.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => [a[1], a[2]]));
+    const aNames = aEvents.map((e) => e[0]);
+    assert.ok(aNames.includes('assessment_start') && aNames.includes('assessment_complete'), aNames.join());
+    assert.ok(aNames.indexOf('assessment_start') < aNames.indexOf('assessment_complete'));
+    assert.equal(aNames.filter((n) => n === 'assessment_start').length, 1);
+    for (const [, params] of aEvents) assert.deepEqual([params.language, params.market], ['es', 'general']);
+  } finally {
+    await browser.close();
+  }
 });

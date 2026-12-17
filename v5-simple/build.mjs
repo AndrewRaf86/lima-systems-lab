@@ -1,21 +1,24 @@
-// Version 05 Simple — Bold Editorial Look, Simple Progressive-Disclosure Site for Lima Businesses.
-// Reuses the repo's shared src/config/site.mjs, src/demos.mjs, content/es.json & content/en.json.
+// Lima Systems public website (Version 05 editorial identity), bilingual: Peruvian Spanish (/) and US English (/en/).
+// Static output, no framework. Content lives in v5-simple/content/*.mjs (services, guides, core pages)
+// and content/*.json (shared UI strings, assessment copy, dental pages).
 // LIMA_OUT sets the output folder (default: dist/v5-simple). LIMA_PUBLISH=1 makes non-demo pages indexable.
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { site, whatsapp, tel, emailLink, digits, wa, clinicPreview } from '../src/config/site.mjs';
+import { site, tel, emailLink, digits, wa, clinicPreview } from '../src/config/site.mjs';
 import { language } from '../src/demos.mjs';
+import { serviceOrder, offers as offerMap, services } from './content/services.mjs';
+import { guideOrder, guides } from './content/guides.mjs';
+import * as core from './content/core.mjs';
 
 const out = process.env.LIMA_OUT || 'dist/v5-simple';
 const publish = process.env.LIMA_PUBLISH === '1';
 const robots = publish ? 'index, follow, max-image-preview:large' : site.robots;
 const analytics = publish && process.env.LIMA_ANALYTICS !== '0';
+const vercelInsights = publish && process.env.LIMA_VERCEL_ANALYTICS === '1';
 const ogImage = '/assets/og-lima-systems.jpg';
 const orgId = `${site.origin}/#organization`;
-const svcIds = ['consulting', 'training', 'automation', 'websites', 'software', 'visibility'];
-const seoCopy = Object.fromEntries(
-  ['es', 'en'].map((code) => [code, JSON.parse(readFileSync(`content/${code}.json`, 'utf8')).v5Simple.seo])
-);
+const published = '2026-12-17';
+const LANGS = ['es', 'en'];
 
 const esc = (s) =>
   String(s ?? '')
@@ -31,22 +34,14 @@ const chatIcon = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24
 const menuIcon = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
 const arrowRight = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
 const arrowUpRight = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+const caret = `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
 
 mkdirSync(join(out, 'assets'), { recursive: true });
 mkdirSync(join(out, 'src/config'), { recursive: true });
 mkdirSync(join(out, 'content'), { recursive: true });
 
-// Assets & scripts (reuse existing repo photos + editorial Miraflores/dental visuals + shared demos/assess/clinic)
-for (const f of [
-  'team-workspace.webp',
-  'proof-dreamglade.webp',
-  'proof-dreamglade-700.webp',
-  'miraflores-coast.webp',
-  'miraflores-coast-800.webp',
-  'dental-suite.webp',
-  'dental-suite-700.webp',
-  'og-lima-systems.jpg',
-]) {
+// Assets & scripts
+for (const f of ['dental-suite.webp', 'dental-suite-700.webp', 'og-lima-systems.jpg']) {
   cpSync(`v5-simple/assets/${f}`, join(out, 'assets', f));
 }
 cpSync('v5-simple/assets/fonts', join(out, 'assets/fonts'), { recursive: true });
@@ -69,7 +64,7 @@ const pickPublic = (code) => {
     inteligente: { assess: c.inteligente.assess },
   };
 };
-for (const code of ['es', 'en']) {
+for (const code of LANGS) {
   writeFileSync(join(out, `content/${code}.json`), JSON.stringify(pickPublic(code)));
 }
 
@@ -95,75 +90,85 @@ const save = (routePath, text) => {
   writeFileSync(full, text);
 };
 
-save(
-  'assets/mark.svg',
-  mark.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#B82A14')
-);
+const markSvg = mark.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#B82A14');
+save('assets/mark.svg', markSvg);
+// Production serves the favicon at /mark.svg today; keep that URL alive.
+save('mark.svg', markSvg);
 
-// Production serves the favicon at /mark.svg today; keep that URL alive after migration.
-save('mark.svg', mark.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#B82A14'));
+// ---------------------------------------------------------------------------------------------
+// Routes. Every key exists in both languages so the language switch always lands on the equivalent page.
+// ---------------------------------------------------------------------------------------------
+const prefix = (code) => (code === 'en' ? '/en/' : '/');
+const routeMap = { es: {}, en: {} };
+for (const code of LANGS) {
+  const base = prefix(code);
+  const r = routeMap[code];
+  r.home = base;
+  r.services = code === 'es' ? '/servicios/' : '/en/services/';
+  r.review = '/' + core.review[code].slug;
+  r.work = '/' + core.projects[code].slug;
+  r.about = '/' + core.about[code].slug;
+  r.contact = '/' + core.contact[code].slug;
+  r.peru = '/' + core.markets[code].peru.slug;
+  r.us = '/' + core.markets[code].us.slug;
+  r.privacy = '/' + core.legal[code].privacy.slug;
+  r.terms = '/' + core.legal[code].terms.slug;
+  r.guides = '/' + guides[code].index.slug;
+  r.dental = base + 'dental/';
+  for (const id of serviceOrder) r['svc-' + id] = '/' + services[code][id].slug;
+  for (const id of guideOrder) r['guide-' + id] = '/' + guides[code][id].slug;
+}
 
-const routeMap = {
-  es: {
-    home: '/',
-    services: '/servicios/',
-    work: '/proyectos/',
-    about: '/nosotros/',
-    tools: '/herramientas/',
-    dental: '/dental/',
-    ...Object.fromEntries(svcIds.map((id) => [`svc-${id}`, `/${seoCopy.es.pages[id].slug}`])),
-  },
-  en: {
-    home: '/en/',
-    services: '/en/services/',
-    work: '/en/work/',
-    about: '/en/about/',
-    tools: '/en/tools/',
-    dental: '/en/dental/',
-    ...Object.fromEntries(svcIds.map((id) => [`svc-${id}`, `/${seoCopy.en.pages[id].slug}`])),
-  },
-};
-
-const indexableKeys = ['home', 'services', 'work', 'about', 'tools', 'dental', ...svcIds.map((id) => `svc-${id}`)];
-const allIndexable = ['es', 'en'].flatMap((code) => indexableKeys.map((k) => routeMap[code][k]));
+const indexableKeys = [
+  'home', 'services', 'review', ...serviceOrder.map((id) => 'svc-' + id), 'peru', 'us', 'work', 'about', 'contact',
+  'guides', ...guideOrder.map((id) => 'guide-' + id), 'dental', 'privacy', 'terms',
+];
 
 const sitemapEntry = (key, code) => {
   const es = site.origin + routeMap.es[key];
   const en = site.origin + routeMap.en[key];
-  return `<url><loc>${site.origin + routeMap[code][key]}</loc><xhtml:link rel="alternate" hreflang="es-PE" href="${es}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${es}"/></url>`;
+  return `<url><loc>${site.origin + routeMap[code][key]}</loc><lastmod>${published}</lastmod><xhtml:link rel="alternate" hreflang="es-PE" href="${es}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${es}"/></url>`;
 };
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['es', 'en']
-  .flatMap((code) => indexableKeys.map((k) => sitemapEntry(k, code)))
-  .join('')}</urlset>`;
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${LANGS.flatMap(
+  (code) => indexableKeys.map((k) => sitemapEntry(k, code))
+).join('')}</urlset>`;
 
 if (publish) {
   // OAI-SearchBot (ChatGPT search) is named on purpose so the intent is visible in audits.
-  save(
-    'robots.txt',
-    `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`
-  );
+  save('robots.txt', `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
   save('sitemap.xml', sitemapXml);
 } else {
+  // Previews and local builds: never indexable, never advertise a sitemap.
   save('robots.txt', 'User-agent: *\nDisallow: /\n');
   save('sitemap.xml', sitemapXml);
 }
 
-const jsonLd = (data) =>
-  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const waUrl = (text) => wa + '?text=' + encodeURIComponent(text);
 
-function layout({ c, code, pageKey, title, description, mainHtml, extraScripts = [], schema = '', robotsOverride = '', bare = false }) {
-  const s = c.v5Simple;
+// ---------------------------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------------------------
+function layout({ c, code, pageKey, title, description, mainHtml, extraScripts = [], schema = '', robotsOverride = '', bare = false, market = 'general', wide = false }) {
+  const ui = core.ui[code];
+  const f = core.footer[code];
   const r = routeMap[code];
   const esPath = routeMap.es[pageKey];
   const enPath = routeMap.en[pageKey];
-  const currentPath = r[pageKey];
-  const canonical = site.origin + currentPath;
-  const navItems = [
-    ['services', r.services, s.nav.services],
-    ['work', r.work, s.nav.work],
-    ['about', r.about, s.nav.about],
-    ['tools', r.tools, s.nav.tools],
-  ];
+  const canonical = site.origin + r[pageKey];
+  const cur = (key, extra = '') => (pageKey === key ? ' aria-current="page"' : extra);
+  const isSvc = pageKey.startsWith('svc-') || pageKey === 'services';
+  const isGuide = pageKey.startsWith('guide-') || pageKey === 'guides';
+
+  const menuGroups = offerMap
+    .map((o) => {
+      const ov = core.servicesOverview[code].offers.find((x) => x.id === o.id);
+      const links = o.page ? [[r.review, ov.t, 'review']] : o.under.map((id) => [r['svc-' + id], services[code][id].nav, 'svc-' + id]);
+      return `<div class="vs-menu-group"><span class="vs-mono">${esc(ov.t)}</span>${links
+        .map(([href, label, key]) => `<a href="${esc(href)}"${pageKey === key ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
+        .join('')}</div>`;
+    })
+    .join('');
 
   return `<!doctype html>
 <html lang="${esc(c.lang)}">
@@ -186,10 +191,11 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:locale" content="${code === 'es' ? 'es_PE' : 'en_US'}">
+  <meta property="og:locale:alternate" content="${code === 'es' ? 'en_US' : 'es_PE'}">
   <meta property="og:image" content="${esc(site.origin + ogImage)}">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
-  <meta property="og:image:alt" content="${esc(s.hero.photoAlt)}">
+  <meta property="og:image:alt" content="${esc(f.tagline)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -201,6 +207,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   ${schema}
   <script type="module" src="/nav.mjs"></script>
   ${analytics ? '<script type="module" src="/analytics.mjs"></script>' : ''}
+  ${vercelInsights ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}
   ${extraScripts.map((src) => `<script type="module" src="${esc(src)}"></script>`).join('')}
 </head>
 <body id="top">
@@ -208,47 +215,50 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
   <header class="vs-header">
     <div class="vs-wrap vs-header-inner">
       <a class="vs-brand" href="${esc(r.home)}">${mark}<span>LIMA SYSTEMS</span></a>
-      <nav id="vs-nav" class="vs-nav" aria-label="${esc(s.nav.services)}">
-        ${navItems
-          .map(
-            ([key, href, label]) => {
-              const current = pageKey === key ? 'page' : key === 'services' && pageKey.startsWith('svc-') ? 'true' : '';
-              return `<a href="${esc(href)}" ${current ? `aria-current="${current}"` : ''}>${esc(label)}</a>`;
-            }
-          )
-          .join('')}
-        <a href="#contact">${esc(s.nav.contact)}</a>
+      <nav id="vs-nav" class="vs-nav" aria-label="${esc(ui.navLabel)}">
+        <details class="vs-svc-menu"${isSvc ? ' data-current' : ''}>
+          <summary${isSvc ? ' class="is-current"' : ''}>${esc(ui.services)} ${caret}</summary>
+          <div class="vs-svc-panel">
+            <a class="vs-menu-all" href="${esc(r.services)}"${cur('services')}>${esc(ui.allServices)} →</a>
+            ${menuGroups}
+          </div>
+        </details>
+        <a href="${esc(r.work)}"${cur('work')}>${esc(ui.projects)}</a>
+        <a href="${esc(r.guides)}"${isGuide ? ' aria-current="page"' : ''}>${esc(ui.guides)}</a>
+        <a href="${esc(r.about)}"${cur('about')}>${esc(ui.about)}</a>
+        <a href="${esc(r.contact)}"${cur('contact')}>${esc(ui.contact)}</a>
       </nav>
       <div class="vs-header-right">
         <div class="vs-lang" role="group" aria-label="${esc(c.nav.language)}">
-          <a href="${esc(esPath)}" lang="es" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
-          <a href="${esc(enPath)}" lang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          <a href="${esc(esPath)}" lang="es-PE" hreflang="es-PE" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
+          <a href="${esc(enPath)}" lang="en" hreflang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
         </div>
-        <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>${esc(s.nav.whatsapp)}</span></a>
+        <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(r.review)}">${esc(ui.ctaShort)}</a>
         <button class="vs-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-market="${esc(market)}">
     ${mainHtml}
 
-    <section class="vs-closing" id="contact">
+    <section class="vs-closing" id="contact-cta">
       <div class="vs-wrap">
-        <span class="vs-mono vs-vermilion-bright">${esc(s.closing.eyebrow)}</span>
-        <h2 class="vs-closing-display">${esc(s.closing.title)}</h2>
+        <span class="vs-mono vs-vermilion-bright">${esc(f.closingEyebrow)}</span>
+        <h2 class="vs-closing-display">${esc(f.closingTitle)}</h2>
         <div class="vs-closing-grid">
           <div>
-            <p class="vs-dark-lead">${esc(s.closing.body)}</p>
+            <p class="vs-dark-lead">${esc(f.closingBody)}</p>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>${esc(c.contact.whatsapp)}</span></a>
+              <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(r.review)}">${esc(ui.cta)}</a>
+              <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(waUrl(core.wa[code][market === 'PE' ? 'pe' : market === 'US' ? 'us' : 'general']))}">${chatIcon}<span>${esc(ui.whatsapp)}</span></a>
               <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(emailLink)}">${esc(site.email)}</a>
             </div>
           </div>
           <div class="vs-closing-meta">
-            <div><span class="vs-mono vs-muted-light">${esc(s.footer.callLabel)}</span><a href="${esc(tel)}">${esc(site.phone)}</a></div>
-            <div><span class="vs-mono vs-muted-light">${esc(s.footer.emailLabel)}</span><a href="${esc(emailLink)}">${esc(site.email)}</a></div>
-            <div><span class="vs-mono vs-muted-light">${esc(s.footer.locationLabel)}</span><p>${esc(s.footer.location)}</p></div>
+            <div><span class="vs-mono vs-muted-light">${esc(f.callLabel)}</span><a href="${esc(tel)}">${esc(site.phone)}</a></div>
+            <div><span class="vs-mono vs-muted-light">${esc(f.emailLabel)}</span><a href="${esc(emailLink)}">${esc(site.email)}</a></div>
+            <div><span class="vs-mono vs-muted-light">${esc(f.locationLabel)}</span><p>${esc(ui.footerLocation)}</p></div>
           </div>
         </div>
       </div>
@@ -259,22 +269,39 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
     <div class="vs-wrap vs-footer-inner">
       <div class="vs-footer-top">
         <a class="vs-brand vs-brand--light" href="${esc(r.home)}">${mark}<span>LIMA SYSTEMS</span></a>
-        <div class="vs-footer-links">
-          <a href="${esc(r.services)}">${esc(s.nav.services)}</a>
-          <a href="${esc(r.work)}">${esc(s.nav.work)}</a>
-          <a href="${esc(r.about)}">${esc(s.nav.about)}</a>
-          <a href="${esc(r.tools)}">${esc(s.nav.tools)}</a>
-        </div>
+        <p class="vs-footer-tag">${esc(f.tagline)}</p>
       </div>
-      <nav class="vs-footer-svc" aria-label="${esc(seoCopy[code].index.footerLabel)}">
-        ${svcIds.map((id) => `<a href="${esc(r['svc-' + id])}">${esc(seoCopy[code].pages[id].nav)}</a>`).join('')}
+      <nav class="vs-footer-cols" aria-label="${esc(ui.footerNav)}">
+        <div>
+          <span class="vs-mono">${esc(ui.services)}</span>
+          <a href="${esc(r.review)}">${esc(core.review[code].h1)}</a>
+          ${serviceOrder.map((id) => `<a href="${esc(r['svc-' + id])}">${esc(services[code][id].nav)}</a>`).join('')}
+        </div>
+        <div>
+          <span class="vs-mono">${esc(ui.markets)}</span>
+          <a href="${esc(r.peru)}">${esc(ui.peru)}</a>
+          <a href="${esc(r.us)}">${esc(ui.us)}</a>
+          <a href="${esc(r.work)}">${esc(ui.projects)}</a>
+          <a href="${esc(r.dental)}">${esc(code === 'es' ? 'Clínicas dentales' : 'Dental clinics')}</a>
+        </div>
+        <div>
+          <span class="vs-mono">${esc(ui.guidesLabel)}</span>
+          <a href="${esc(r.guides)}">${esc(ui.allServices === 'Todos los servicios' ? 'Todas las guías' : 'All guides')}</a>
+          ${guideOrder.map((id) => `<a href="${esc(r['guide-' + id])}">${esc(guides[code][id].nav)}</a>`).join('')}
+        </div>
+        <div>
+          <span class="vs-mono">${esc(ui.contact)}</span>
+          <a href="${esc(r.contact)}">${esc(ui.contact)}</a>
+          <a href="${esc(r.about)}">${esc(ui.about)}</a>
+          <a href="${esc(emailLink)}">${esc(site.email)}</a>
+          <a href="${esc(tel)}">${esc(site.phone)}</a>
+          <span class="vs-mono">${esc(ui.legal)}</span>
+          <a href="${esc(r.privacy)}">${esc(ui.privacy)}</a>
+          <a href="${esc(r.terms)}">${esc(ui.terms)}</a>
+        </div>
       </nav>
       <div class="vs-footer-bottom">
-        <span>${esc(site.name)} · ${esc(s.footer.location)} · <span data-lima-clock>PET</span></span>
-        <details class="vs-privacy">
-          <summary>${esc(c.nav.privacy)}</summary>
-          <div>${c.inteligente.privacy.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-        </details>
+        <span>© 2026 ${esc(site.name)} · ${esc(ui.footerLocation)} · <span data-lima-clock>PET</span></span>
       </div>
     </div>
   </footer>
@@ -282,91 +309,198 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
 </html>`;
 }
 
+// ---------------------------------------------------------------------------------------------
+// Shared building blocks
+// ---------------------------------------------------------------------------------------------
+const org = (code) => ({
+  '@type': 'Organization',
+  '@id': orgId,
+  name: site.name,
+  url: site.origin,
+  telephone: site.phone,
+  email: site.email,
+  description: core.home[code].metaDescription,
+  slogan: core.footer[code].tagline,
+  areaServed: [
+    { '@type': 'Country', name: 'Peru' },
+    { '@type': 'Country', name: 'United States' },
+  ],
+  knowsLanguage: ['es-PE', 'en'],
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer support', telephone: site.phone, email: site.email, availableLanguage: ['es', 'en'] },
+  ],
+});
+
+const breadcrumb = (code, trail) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, path], idx) => ({ '@type': 'ListItem', position: idx + 1, name, item: site.origin + path })),
+});
+const faqSchema = (faq) => ({
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, text]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text } })),
+});
+
+const subhero = (code, { back, backHref, h1, lead, extra = '', eyebrow = '' }) => `
+    <section class="vs-subhero">
+      <div class="vs-wrap">
+        ${back ? `<a class="vs-back" href="${esc(backHref)}">← ${esc(back)}</a>` : ''}
+        ${eyebrow ? `<span class="vs-mono vs-vermilion-text vs-block">${esc(eyebrow)}</span>` : ''}
+        <h1 class="vs-display-sm">${esc(h1)}</h1>
+        <p class="vs-lead">${esc(lead)}</p>
+        ${extra}
+      </div>
+    </section>`;
+
+const faqBlock = (title, faq, tint = false) => `
+    <section class="vs-section${tint ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(title)}</h2>
+        <div class="vs-faq-list">
+          ${faq.map(([q, ans]) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
+        </div>
+      </div>
+    </section>`;
+
+const answerBlock = (code, text) => `
+    <section class="vs-section vs-section--tint" id="answer">
+      <div class="vs-wrap vs-faq-wrap">
+        <span class="vs-mono vs-vermilion-text">${esc(core.ui[code].answerLabel)}</span>
+        <p class="vs-lead vs-answer">${esc(text)}</p>
+      </div>
+    </section>`;
+
+const box = (b) => {
+  const fictional = /FICTI/i.test(b.label);
+  return `<aside class="vs-box${fictional ? ' vs-box--fictional' : ''}"><span class="vs-mono ${fictional ? 'vs-vermilion-text' : ''}">${esc(b.label)}</span>${(b.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${b.ul ? `<ul>${b.ul.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</aside>`;
+};
+const table = (t) =>
+  `<div class="vs-table-wrap" tabindex="0" role="region" aria-label="${esc(t.caption || t.head.join(', '))}"><table class="vs-table"><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows
+    .map((row) => `<tr>${row.map((cell, k) => (k === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td>${esc(cell)}</td>`)).join('')}</tr>`)
+    .join('')}</tbody></table></div>`;
+
+// Generic content section: h2 + paragraphs + lists + callout boxes + table + external links.
+const sectionBody = (sec) => `
+        ${sec.h2 ? `<h2>${esc(sec.h2)}</h2>` : ''}
+        ${(sec.p || []).map((t) => `<p class="vs-body-p">${esc(t)}</p>`).join('')}
+        ${sec.ul && sec.ul.length ? `<ul class="vs-limits-ul">${sec.ul.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${sec.ol && sec.ol.length ? `<ol class="vs-limits-ul vs-limits-ol">${sec.ol.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+        ${sec.box ? box(sec.box) : ''}
+        ${sec.table ? table(sec.table) : ''}
+        ${sec.box2 ? box(sec.box2) : ''}
+        ${(sec.p2 || []).map((t) => `<p class="vs-body-p">${esc(t)}</p>`).join('')}
+        ${sec.links && sec.links.length ? `<ul class="vs-limits-ul">${sec.links.map(([label, href]) => `<li><a class="vs-text-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrowUpRight}</a></li>`).join('')}</ul>` : ''}`;
+
+const sectionWrap = (sec, idx, narrow = true) => `
+    <section class="vs-section${idx % 2 === 1 ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap${narrow ? ' vs-faq-wrap' : ''}">${sectionBody(sec)}
+      </div>
+    </section>`;
+
 const svcCard = (code, id, numberIndex) => {
-  const p = seoCopy[code].pages[id];
+  const p = services[code][id];
   return `
             <a class="vs-way-card" href="${esc(routeMap[code]['svc-' + id])}">
               ${numberIndex === undefined ? '' : `<span class="vs-mono vs-vermilion-text">0${numberIndex + 1}</span>`}
               <h3>${esc(p.nav)}</h3>
               <p>${esc(p.cardBody)}</p>
-              <span class="vs-mono vs-vermilion-text">${esc(seoCopy[code].index.readMore)} →</span>
+              <span class="vs-mono vs-vermilion-text">${esc(core.ui[code].seePage)} →</span>
             </a>`;
 };
-const svcIndexSection = (code, r, seo, tint) => `
-    <section class="vs-section${tint ? ' vs-section--tint' : ''}" id="guides">
-      <div class="vs-wrap">
-        <span class="vs-mono vs-vermilion-text">${esc(seo.index.eyebrow)}</span>
-        <h2>${esc(seo.index.title)}</h2>
-        <p class="vs-lead">${esc(seo.index.intro)}</p>
-        <div class="vs-four-grid vs-svc-grid">${svcIds.map((id, k) => svcCard(code, id, k)).join('')}
-        </div>
-      </div>
-    </section>`;
+const guideCard = (code, id) => {
+  const g = guides[code][id];
+  return `
+            <a class="vs-way-card" href="${esc(routeMap[code]['guide-' + id])}">
+              <span class="vs-mono vs-vermilion-text">${esc(core.ui[code].guideBy)}</span>
+              <h3>${esc(g.nav)}</h3>
+              <p>${esc(g.metaDescription)}</p>
+              <span class="vs-mono vs-vermilion-text">${esc(core.ui[code].readGuide)} →</span>
+            </a>`;
+};
 
-for (const code of ['es', 'en']) {
+const flowDiagram = (code, id = 'flow-label') => `
+        <figure class="vs-flow" aria-labelledby="${id}">
+          <figcaption id="${id}" class="vs-mono vs-vermilion-text">${esc(core.ui[code].flowLabel)}</figcaption>
+          <ol class="vs-flow-list">
+            ${core.flow[code].map((step, k) => `<li${k === 3 ? ' class="is-human"' : ''}><span class="vs-flow-n">0${k + 1}</span><span>${esc(step)}</span></li>`).join('')}
+          </ol>
+        </figure>`;
+
+const reviewPrimary = (code, cls = 'vs-btn vs-btn--black vs-btn--lg') => `<a class="${cls}" href="${esc(routeMap[code].review)}">${esc(core.ui[code].cta)}</a>`;
+const waButton = (code, text, cls = 'vs-btn vs-btn--line vs-btn--lg') => `<a class="${cls}" href="${esc(waUrl(text))}">${chatIcon}<span>${esc(core.ui[code].whatsapp)}</span></a>`;
+
+// ---------------------------------------------------------------------------------------------
+// Pages
+// ---------------------------------------------------------------------------------------------
+for (const code of LANGS) {
   const c = language(code);
-  const s = c.v5Simple;
-  const i = c.inteligente;
-  const w = i.work;
-  const a = i.assess;
+  const ui = core.ui[code];
   const r = routeMap[code];
-  const seo = seoCopy[code];
+  const a = c.inteligente.assess;
+  const H = core.home[code];
+  const crumbHome = [ui.home, r.home];
+  const orgNode = org(code);
 
-  const org = {
-    '@type': 'Organization',
-    '@id': orgId,
-    name: site.name,
-    url: site.origin,
-    telephone: site.phone,
-    email: site.email,
-    description: s.metaDescription,
-    areaServed: 'Peru',
-    knowsLanguage: ['es-PE', 'en'],
-  };
-
-  // 1. SIMPLE HOMEPAGE
+  // 1. HOME ---------------------------------------------------------------------------------
+  const offerLink = { review: r.review, web: r['svc-websites'], inquiries: r['svc-automation'], support: r['svc-support'] };
   const homeMain = `
     <section class="vs-hero">
       <div class="vs-wrap">
         <div class="vs-hero-meta">
-          <span class="vs-mono vs-vermilion-text">${esc(s.hero.eyebrow)}</span>
-          <a class="vs-mono vs-top-phone" href="${esc(tel)}">${esc(site.phone)}</a>
+          <span class="vs-mono vs-vermilion-text">${esc(H.eyebrow)}</span>
         </div>
-        <h1 class="vs-display">${esc(s.hero.title)}</h1>
-        <div class="vs-hero-lower">
+        <div class="vs-hero-grid">
           <div class="vs-hero-copy">
-            <p class="vs-hero-body">${esc(s.hero.subtitle)}</p>
+            <h1 class="vs-display">${esc(H.h1)}</h1>
+            <p class="vs-hero-body">${esc(H.sub)}</p>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--black vs-btn--lg" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>${esc(s.hero.primaryCta)}</span></a>
-              <a class="vs-btn vs-btn--line vs-btn--lg" href="#services">${esc(s.hero.secondaryCta)}</a>
+              ${reviewPrimary(code)}
+              ${waButton(code, core.wa[code].general)}
             </div>
-            <p class="vs-reassurance">${esc(s.hero.reassurance)}</p>
+            <p class="vs-reassurance">${esc(H.reassurance)}</p>
           </div>
-          <figure class="vs-hero-photo">
-            <img src="/assets/miraflores-coast.webp" srcset="/assets/miraflores-coast-800.webp 800w, /assets/miraflores-coast.webp 1344w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(s.hero.photoAlt)}" width="1344" height="756" fetchpriority="high" decoding="async">
-            <figcaption>${esc(s.hero.photoCaption)}</figcaption>
-          </figure>
+          ${flowDiagram(code)}
         </div>
       </div>
     </section>
 
-    <section class="vs-section vs-section--tint" id="services">
+    <section class="vs-section vs-section--tint" id="markets">
+      <div class="vs-wrap">
+        <h2>${esc(H.marketsTitle)}</h2>
+        <div class="vs-market-grid">
+          <a class="vs-market-card" href="${esc(r.peru)}">
+            <span class="vs-mono vs-vermilion-text">${esc(H.marketsPe.k)}</span>
+            <h3>${esc(H.marketsPe.t)}</h3>
+            <p>${esc(H.marketsPe.d)}</p>
+            <span class="vs-mono vs-vermilion-text">${esc(ui.seePage)} →</span>
+          </a>
+          <a class="vs-market-card" href="${esc(r.us)}">
+            <span class="vs-mono vs-vermilion-text">${esc(H.marketsUs.k)}</span>
+            <h3>${esc(H.marketsUs.t)}</h3>
+            <p>${esc(H.marketsUs.d)}</p>
+            <span class="vs-mono vs-vermilion-text">${esc(ui.seePage)} →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="vs-section" id="services">
       <div class="vs-wrap">
         <div class="vs-head-row">
           <div>
-            <span class="vs-mono vs-vermilion-text">${esc(s.fourWays.eyebrow)}</span>
-            <h2>${esc(s.fourWays.title)}</h2>
+            <span class="vs-mono vs-vermilion-text">${esc(H.offersEyebrow)}</span>
+            <h2>${esc(H.offersTitle)}</h2>
           </div>
-          <a class="vs-text-cta" href="${esc(r.services)}">${esc(s.fourWays.moreCta)} ${arrowRight}</a>
+          <a class="vs-text-cta" href="${esc(r.services)}">${esc(ui.allServices)} ${arrowRight}</a>
         </div>
         <div class="vs-four-grid">
-          ${s.fourWays.cards
+          ${H.offers
             .map(
-              (card, k) => `
-            <a class="vs-way-card" href="${esc(r.services)}#cat-${esc(s.categories[k].id)}">
-              <span class="vs-mono vs-vermilion-text">${esc(card.num)}</span>
-              <h3>${esc(card.title)}</h3>
-              <p>${esc(card.body)}</p>
+              (o, k) => `
+            <a class="vs-way-card" href="${esc(offerLink[o.id])}">
+              <span class="vs-mono vs-vermilion-text">0${k + 1}</span>
+              <h3>${esc(o.t)}</h3>
+              <p>${esc(o.d)}</p>
+              <span class="vs-mono vs-vermilion-text">${esc(o.cta || ui.seePage)} →</span>
             </a>`
             )
             .join('')}
@@ -374,64 +508,29 @@ for (const code of ['es', 'en']) {
       </div>
     </section>
 
-    ${svcIndexSection(code, r, seo, false)}
-
     <section class="vs-dark-band">
       <div class="vs-wrap">
-        <div class="vs-head-row">
-          <div>
-            <span class="vs-mono vs-vermilion-bright">${esc(s.proof.eyebrow)}</span>
-            <h2>${esc(s.proof.title)}</h2>
-          </div>
-          <a class="vs-link-light" href="${esc(r.work)}">${esc(s.proof.moreCta)} ${arrowRight}</a>
-        </div>
-
-        <article class="vs-feature-spread">
-          <div class="vs-feature-media">
-            <img src="/assets/proof-dreamglade.webp" srcset="/assets/proof-dreamglade-700.webp 700w, /assets/proof-dreamglade.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(w.dreamglade.name)}" loading="lazy" width="1200" height="658" decoding="async">
-          </div>
-          <div class="vs-feature-copy">
-            <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
-            <h3>${esc(w.dreamglade.name)}</h3>
-            <p>${esc(w.dreamglade.body)}</p>
-            <a class="vs-link-light" href="${esc(site.projects.dreamglade)}" target="_blank" rel="noopener noreferrer">${esc(w.visit)} ${arrowUpRight}</a>
-          </div>
-        </article>
-
-        <div class="vs-proof-mini">
-          <article class="vs-proof-row">
-            <div>
-              <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
-              <h3>${esc(w.atlas.name)}</h3>
-            </div>
-            <p>${esc(w.atlas.body)}</p>
-            <a class="vs-link-light" href="${esc(site.projects.atlas)}" target="_blank" rel="noopener noreferrer">${esc(w.visit)} ${arrowUpRight}</a>
-          </article>
-          <article class="vs-proof-row">
-            <div>
-              <span class="vs-pill-tag vs-pill-tag--internal">${esc(w.tags.internal)}</span>
-              <h3>${esc(w.rigging.name)}</h3>
-            </div>
-            <p>${esc(w.rigging.body)}</p>
-          </article>
-        </div>
+        <span class="vs-mono vs-vermilion-bright">${esc(H.principleEyebrow)}</span>
+        <h2>${esc(H.principleTitle)}</h2>
+        <p class="vs-dark-lead">${esc(H.principleLead)}</p>
+        <ol class="vs-principle-grid">
+          ${H.principles.map(([t, d], k) => `<li><span class="vs-mono vs-vermilion-bright">0${k + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}
+        </ol>
+        <p class="vs-dark-link"><a class="vs-link-light" href="${esc(r.work)}">${esc(H.projectsLine)} ${arrowRight}</a></p>
       </div>
     </section>
 
-    <section class="vs-section">
-      <div class="vs-wrap vs-founder-grid">
-        <figure class="vs-founder-photo">
-          <img src="/assets/team-workspace.webp" alt="${esc(s.founder.photoAlt)}" loading="lazy" width="605" height="756" decoding="async">
-          <figcaption>${esc(s.hero.photoCaption)}</figcaption>
-        </figure>
-        <div>
-          <span class="vs-mono vs-vermilion-text">${esc(s.founder.eyebrow)}</span>
-          <h2>${esc(s.founder.title)}</h2>
-          <p class="vs-lead">${esc(s.founder.body)}</p>
-          <div class="vs-founder-links">
-            <a class="vs-btn vs-btn--line" href="${esc(r.about)}">${esc(s.founder.aboutCta)} ${arrowRight}</a>
-            <a class="vs-text-cta" href="${esc(r.tools)}">${esc(s.founder.toolCta)} ${arrowRight}</a>
+    <section class="vs-section vs-section--tint" id="guides">
+      <div class="vs-wrap">
+        <div class="vs-head-row">
+          <div>
+            <span class="vs-mono vs-vermilion-text">${esc(H.guidesEyebrow)}</span>
+            <h2>${esc(H.guidesTitle)}</h2>
+            <p class="vs-lead">${esc(H.guidesLead)}</p>
           </div>
+          <a class="vs-text-cta" href="${esc(r.guides)}">${esc(H.moreGuides)} ${arrowRight}</a>
+        </div>
+        <div class="vs-four-grid vs-svc-grid">${guideOrder.slice(0, 3).map((id) => guideCard(code, id)).join('')}
         </div>
       </div>
     </section>`;
@@ -439,283 +538,103 @@ for (const code of ['es', 'en']) {
   save(
     (code === 'en' ? 'en/' : '') + 'index.html',
     layout({
-      c,
-      code,
-      pageKey: 'home',
-      title: s.metaTitle,
-      description: s.metaDescription,
-      mainHtml: homeMain,
-      schema: jsonLd({ '@context': 'https://schema.org', '@graph': [org] }),
-    })
-  );
-
-  // 2. SERVICES SUBPAGE (all verified services from content/*.json)
-  const catPages = { web: ['websites', 'visibility'], whatsapp: ['automation'], ia: ['consulting', 'training'], software: ['software'] };
-  const servicesMain = `
-    <section class="vs-subhero">
-      <div class="vs-wrap">
-        <a class="vs-back" href="${esc(r.home)}">← ${esc(s.nav.backHome)}</a>
-        <h1 class="vs-display-sm">${esc(s.subpages.servicesTitle)}</h1>
-        <p class="vs-lead">${esc(s.subpages.servicesSubtitle)}</p>
-      </div>
-    </section>
-    <section class="vs-section">
-      <div class="vs-wrap">
-        <div class="vs-ledger">
-          ${s.categories
-            .map(
-              (cat) => `
-            <details class="vs-ledger-row" id="cat-${esc(cat.id)}" open>
-              <summary>
-                <span class="vs-mono vs-vermilion-text">${esc(cat.num)}</span>
-                <h2 class="vs-ledger-title">${esc(cat.title)}</h2>
-              </summary>
-              <div class="vs-ledger-body">
-                <div class="vs-ledger-intro">
-                  <p>${esc(cat.body)}</p>
-                  <p class="vs-ledger-example"><strong>${esc(i.exampleLabel)}:</strong> ${esc(cat.example)}</p>
-                  <a class="vs-btn vs-btn--black" href="${esc(whatsapp(c, cat.intent))}">${chatIcon}<span>${esc(cat.cta)}</span></a>
-                  <p class="vs-small">${(catPages[cat.id] || [])
-                    .map((id) => `<a class="vs-text-cta" href="${esc(r['svc-' + id])}">${esc(seo.pages[id].nav)} →</a>`)
-                    .join(' ')}</p>
-                </div>
-                <ul class="vs-ledger-items">
-                  ${cat.items
-                    .map(([g, k]) => i.services[g].items[k])
-                    .map(([name, detail]) => `<li><strong>${esc(name)}</strong><span>${esc(detail)}</span></li>`)
-                    .join('')}
-                </ul>
-              </div>
-            </details>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-    ${svcIndexSection(code, r, seo, true)}
-    <section class="vs-section" id="industries">
-      <div class="vs-wrap">
-        <h2>${esc(i.industriesTitle)}</h2>
-        <p class="vs-lead">${esc(i.industriesIntro)}</p>
-        <ul class="vs-industry-list">
-          ${i.industries.map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`).join('')}
-        </ul>
-      </div>
-    </section>
-    <section class="vs-section vs-section--tint vs-audit">
-      <div class="vs-wrap vs-audit-grid">
-        <div>
-          <span class="vs-mono vs-vermilion-text">${esc(i.services[5].items[0][0])}</span>
-          <h2>${esc(s.audit.title)}</h2>
-          <p class="vs-lead">${esc(s.audit.body)}</p>
-        </div>
-        <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'diagnostic'))}">${chatIcon}<span>${esc(s.audit.cta)}</span></a>
-      </div>
-    </section>
-    <section class="vs-section vs-section--tint">
-      <div class="vs-wrap">
-        <h2>${esc(i.pricing.title)}</h2>
-        <p class="vs-lead">${esc(i.pricing.intro)}</p>
-        <ol class="vs-four-grid vs-process-ol">
-          ${i.pricing.steps
-            .map(
-              (st, idx) =>
-                `<li class="vs-way-card"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><p>${esc(st)}</p></li>`
-            )
-            .join('')}
-        </ol>
-      </div>
-    </section>`;
-
-  save(
-    r.services.slice(1) + 'index.html',
-    layout({
-      c,
-      code,
-      pageKey: 'services',
-      title: s.subpages.servicesMetaTitle,
-      description: s.subpages.servicesMetaDescription,
-      mainHtml: servicesMain,
+      c, code, pageKey: 'home', title: H.metaTitle, description: H.metaDescription, mainHtml: homeMain,
       schema: jsonLd({
         '@context': 'https://schema.org',
         '@graph': [
-          org,
-          ...i.services.flatMap((svc) =>
-            svc.items.map(([name, description]) => ({ '@type': 'Service', name, description, provider: org }))
-          ),
+          orgNode,
+          { '@type': 'WebSite', '@id': `${site.origin}/#website`, url: site.origin, name: site.name, inLanguage: ['es-PE', 'en'], publisher: { '@id': orgId } },
         ],
       }),
     })
   );
 
-  // 3. PROJECTS SUBPAGE (ONLY the 4 approved projects — zero JARVIS, zero Pulse)
-  const workMain = `
-    <section class="vs-subhero">
-      <div class="vs-wrap">
-        <a class="vs-back" href="${esc(r.home)}">← ${esc(s.nav.backHome)}</a>
-        <h1 class="vs-display-sm">${esc(s.subpages.workTitle)}</h1>
-        <p class="vs-lead">${esc(s.subpages.workSubtitle)}</p>
-      </div>
-    </section>
-    <section class="vs-dark-band">
-      <div class="vs-wrap">
-        <article class="vs-feature-spread">
-          <div class="vs-feature-media">
-            <img src="/assets/proof-dreamglade.webp" srcset="/assets/proof-dreamglade-700.webp 700w, /assets/proof-dreamglade.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(w.dreamglade.name)}" width="1200" height="658" decoding="async">
-          </div>
-          <div class="vs-feature-copy">
-            <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
-            <h2>${esc(w.dreamglade.name)}</h2>
-            <p>${esc(w.dreamglade.body)}</p>
-            <a class="vs-link-light" href="${esc(site.projects.dreamglade)}" target="_blank" rel="noopener noreferrer">${esc(w.visit)} ${arrowUpRight}</a>
-          </div>
-        </article>
-
-        <div class="vs-archive-list">
-          <article class="vs-archive-row">
-            <div class="vs-archive-left">
-              <span class="vs-mono vs-muted-light">02</span>
-              <div>
-                <span class="vs-pill-tag vs-pill-tag--live">${esc(w.tags.live)}</span>
-                <h3>${esc(w.atlas.name)}</h3>
-              </div>
-            </div>
-            <div class="vs-archive-right">
-              <p>${esc(w.atlas.body)}</p>
-              <a class="vs-link-light" href="${esc(site.projects.atlas)}" target="_blank" rel="noopener noreferrer">${esc(w.visit)} ${arrowUpRight}</a>
-            </div>
-          </article>
-
-          <article class="vs-archive-row">
-            <div class="vs-archive-left">
-              <span class="vs-mono vs-muted-light">03</span>
-              <div>
-                <span class="vs-pill-tag vs-pill-tag--internal">${esc(w.tags.internal)}</span>
-                <h3>${esc(w.rigging.name)}</h3>
-              </div>
-            </div>
-            <div class="vs-archive-right">
-              <p>${esc(w.rigging.body)}</p>
-            </div>
-          </article>
-
-          <article class="vs-archive-row">
-            <div class="vs-archive-left">
-              <span class="vs-mono vs-muted-light">04</span>
-              <div>
-                <span class="vs-pill-tag vs-pill-tag--demo">${esc(w.tags.demo)}</span>
-                <h3>${esc(w.demo.name)}</h3>
-              </div>
-            </div>
-            <div class="vs-archive-right">
-              <p>${esc(w.demo.body)}</p>
-              <a class="vs-link-light" href="${esc(r.dental)}demo/">${esc(w.demo.visit)} ${arrowRight}</a>
-              <a class="vs-link-light" href="${esc(r.dental)}">${esc(w.demo.resource)} ${arrowRight}</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>`;
-
-  save(
-    r.work.slice(1) + 'index.html',
-    layout({
-      c,
-      code,
-      pageKey: 'work',
-      title: s.subpages.workMetaTitle,
-      description: s.subpages.workSubtitle,
-      mainHtml: workMain,
-    })
-  );
-
-  // 4. ABOUT, PROCESS & FAQ SUBPAGE
-  const aboutMain = `
-    <section class="vs-subhero">
-      <div class="vs-wrap">
-        <a class="vs-back" href="${esc(r.home)}">← ${esc(s.nav.backHome)}</a>
-        <h1 class="vs-display-sm">${esc(s.subpages.aboutTitle)}</h1>
-        <p class="vs-lead">${esc(s.subpages.aboutSubtitle)}</p>
-      </div>
-    </section>
+  // 2. SERVICES OVERVIEW -------------------------------------------------------------------
+  const SO = core.servicesOverview[code];
+  const servicesMain = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: SO.h1, lead: SO.lead })}
     <section class="vs-section">
-      <div class="vs-wrap vs-founder-grid">
-        <figure class="vs-founder-photo">
-          <img src="/assets/team-workspace.webp" alt="${esc(s.founder.photoAlt)}" width="605" height="756" decoding="async">
-          <figcaption>${esc(s.hero.photoCaption)}</figcaption>
-        </figure>
-        <div>
-          <h2>${esc(i.about.title)}</h2>
-          <p class="vs-body-p">${esc(i.about.body)}</p>
-          <p class="vs-body-p">${esc(i.about.principles)}</p>
-          <ol class="vs-principles">
-            ${i.about.process
-              .map((p, idx) => `<li><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><span>${esc(p)}</span></li>`)
-              .join('')}
-          </ol>
-        </div>
-      </div>
-    </section>
-    <section class="vs-section vs-section--tint" id="faq">
-      <div class="vs-wrap vs-faq-wrap">
-        <span class="vs-mono vs-vermilion-text">${esc(c.nav.faq)}</span>
-        <h2>${esc(c.nav.faq)}</h2>
-        <div class="vs-faq-list">
-          ${i.faq
-            .map(([q, ans], k) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(k === 1 ? s.faqStart : ans)}</p></details>`)
+      <div class="vs-wrap">
+        <div class="vs-ledger">
+          ${SO.offers
+            .map((o) => {
+              const meta = offerMap.find((x) => x.id === o.id);
+              const pageIds = o.pages || [];
+              return `
+          <article class="vs-offer-row" id="${esc(o.id)}">
+            <span class="vs-mono vs-vermilion-text">${esc(o.n)}</span>
+            <div>
+              <h2 class="vs-offer-title">${esc(o.t)}</h2>
+              <p class="vs-body-p">${esc(o.d)}</p>
+              ${
+                o.page
+                  ? `<div class="vs-actions">${reviewPrimary(code, 'vs-btn vs-btn--black')}</div>`
+                  : `<ul class="vs-offer-links">${meta.under
+                      .map((id) => `<li><a href="${esc(r['svc-' + id])}"><strong>${esc(services[code][id].nav)}</strong><span>${esc(services[code][id].cardBody)}</span></a></li>`)
+                      .join('')}</ul>`
+              }
+            </div>
+          </article>`;
+            })
             .join('')}
         </div>
       </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(SO.sectorsTitle)}</h2>
+          <p class="vs-small">${esc(SO.sectorsNote)}</p>
+        </div>
+        <div class="vs-sector-cols">
+          <div><span class="vs-mono vs-vermilion-text">${esc(ui.peru)}</span><ul class="vs-limits-ul">${SO.sectorsPe.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+          <div><span class="vs-mono vs-vermilion-text">${esc(ui.us)}</span><ul class="vs-limits-ul">${SO.sectorsUs.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap">
+        <h2>${esc(SO.howTitle)}</h2>
+        <ol class="vs-four-grid vs-process-ol">
+          ${SO.how.map((st, idx) => `<li class="vs-way-card"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><p>${esc(st)}</p></li>`).join('')}
+        </ol>
+        <p class="vs-small">${esc(SO.noPrices)}</p>
+      </div>
     </section>`;
-
   save(
-    r.about.slice(1) + 'index.html',
+    r.services.slice(1) + 'index.html',
     layout({
-      c,
-      code,
-      pageKey: 'about',
-      title: s.subpages.aboutMetaTitle,
-      description: s.subpages.aboutSubtitle,
-      mainHtml: aboutMain,
+      c, code, pageKey: 'services', title: SO.slugTitle, description: SO.metaDescription, mainHtml: servicesMain,
       schema: jsonLd({
         '@context': 'https://schema.org',
         '@graph': [
-          org,
+          orgNode,
+          breadcrumb(code, [crumbHome, [ui.services, r.services]]),
           {
-            '@type': 'FAQPage',
-            mainEntity: i.faq.map(([q, text], k) => ({
-              '@type': 'Question',
-              name: q,
-              acceptedAnswer: { '@type': 'Answer', text: k === 1 ? s.faqStart : text },
-            })),
+            '@type': 'ItemList',
+            name: SO.h1,
+            itemListElement: serviceOrder.map((id, k) => ({ '@type': 'ListItem', position: k + 1, name: services[code][id].nav, url: site.origin + r['svc-' + id] })),
           },
         ],
       }),
     })
   );
 
-  // 5. QUICK ASSESSMENT SUBPAGE (reuses repo's exact inteligente/assess.mjs!)
+  // 3. FREE REVIEW (assessment) ------------------------------------------------------------
+  const RV = core.review[code];
   const firstGoal = a.goals[Object.keys(a.goals)[0]];
   const firstAud = a.audiences[Object.keys(a.audiences)[0]];
   const initialMsg = a.message.replace('{goal}', firstGoal.phrase).replace('{audience}', firstAud.phrase);
-  const options = (obj) =>
-    Object.entries(obj)
-      .map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`)
-      .join('');
-
-  const toolsMain = `
-    <section class="vs-subhero">
+  const options = (obj) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`).join('');
+  const reviewMain = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: RV.h1, lead: RV.lead, eyebrow: '20 min · ' + (code === 'es' ? 'sin costo' : 'no cost') })}
+    ${answerBlock(code, RV.answer)}
+    <section class="vs-section vs-section--tint" id="prepare">
       <div class="vs-wrap">
-        <a class="vs-back" href="${esc(r.home)}">← ${esc(s.nav.backHome)}</a>
-        <h1 class="vs-display-sm">${esc(s.subpages.toolsTitle)}</h1>
-        <p class="vs-lead">${esc(s.subpages.toolsSubtitle)}</p>
-      </div>
-    </section>
-    <section class="vs-section vs-section--tint">
-      <div class="vs-wrap">
+        <h2>${esc(RV.toolTitle)}</h2>
+        <p class="vs-lead">${esc(RV.toolSub)}</p>
         <form class="vs-brief-sheet" data-assess autocomplete="off">
           <div>
-            <span class="vs-mono vs-vermilion-text">${esc(s.subpages.toolsTitle)}</span>
             <div class="vs-field">
               <label for="vs-goal">${esc(a.goalLabel)}</label>
               <select id="vs-goal" name="goal">${options(a.goals)}</select>
@@ -736,159 +655,493 @@ for (const code of ['es', 'en']) {
               <p class="fine">${esc(firstAud.note)}</p>
             </div>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--vermilion" data-send href="${esc(wa + '?text=' + encodeURIComponent(initialMsg))}">${chatIcon}<span>${esc(a.send)}</span></a>
+              <a class="vs-btn vs-btn--vermilion" data-send href="${esc(waUrl(initialMsg))}">${chatIcon}<span>${esc(a.send)}</span></a>
               <button class="vs-btn vs-btn--line" type="button" data-copy>${esc(a.copy)}</button>
+              <a class="vs-btn vs-btn--line" href="${esc(emailLink)}">${esc(site.email)}</a>
             </div>
             <div class="vs-status" role="status" data-copied></div>
           </div>
         </form>
       </div>
-    </section>`;
-
-  save(
-    r.tools.slice(1) + 'index.html',
-    layout({
-      c,
-      code,
-      pageKey: 'tools',
-      title: s.subpages.toolsMetaTitle,
-      description: s.subpages.toolsSubtitle,
-      mainHtml: toolsMain,
-      extraScripts: ['/assess.mjs'],
-    })
-  );
-
-  // 7. SERVICE-INTENT PAGES (one per distinct search need; copy lives in content/*.json -> v5Simple.seo)
-  svcIds.forEach((id) => {
-    const p = seo.pages[id];
-    const key = `svc-${id}`;
-    const canonical = site.origin + r[key];
-    const blocks = p.sections
-      .map(
-        (sec, idx) => `
-    <section class="vs-section${idx % 2 === 1 ? ' vs-section--tint' : ''}">
-      <div class="vs-wrap vs-faq-wrap">
-        <h2>${esc(sec.h2)}</h2>
-        ${sec.p.map((text) => `<p class="vs-body-p">${esc(text)}</p>`).join('')}
-        ${sec.ul && sec.ul.length ? `<ul class="vs-limits-ul">${sec.ul.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
-        ${
-          sec.links && sec.links.length
-            ? `<ul class="vs-limits-ul">${sec.links
-                .map(
-                  ([label, href]) =>
-                    `<li><a class="vs-text-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrowUpRight}</a></li>`
-                )
-                .join('')}</ul>`
-            : ''
-        }
-      </div>
-    </section>`
-      )
-      .join('');
-    const main = `
-    <section class="vs-subhero">
-      <div class="vs-wrap">
-        <a class="vs-back" href="${esc(r.services)}">← ${esc(seo.index.back)}</a>
-        <h1 class="vs-display-sm">${esc(p.h1)}</h1>
-        <p class="vs-lead">${esc(p.lead)}</p>
-        <div class="vs-actions">
-          <a class="vs-btn vs-btn--black vs-btn--lg" href="${esc(whatsapp(c, p.intent))}">${chatIcon}<span>${esc(p.cta)}</span></a>
-          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(emailLink)}">${esc(seo.index.emailCta)}</a>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(RV.reviewTitle)}</h2>
+          <ul class="vs-editorial-list">${RV.review.map(([t, d]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h2>${esc(RV.stepsTitle)}</h2>
+          <ol class="vs-limits-ul vs-limits-ol">${RV.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
         </div>
       </div>
     </section>
-    <section class="vs-section vs-section--tint" id="answer">
-      <div class="vs-wrap vs-faq-wrap">
-        <span class="vs-mono vs-vermilion-text">${esc(seo.index.answerLabel)}</span>
-        <p class="vs-lead">${esc(p.answer)}</p>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(RV.getTitle)}</h2>
+          <ul class="vs-limits-ul">${RV.get.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <span class="vs-mono vs-vermilion-text">${code === 'es' ? 'No incluye' : 'Not included'}</span>
+          <ul class="vs-limits-ul">${RV.notGet.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
       </div>
     </section>
-    ${blocks}
     <section class="vs-section">
       <div class="vs-wrap vs-faq-wrap">
-        <h2>${esc(p.examplesTitle)}</h2>
-        <p class="vs-small">${esc(seo.index.examplesNote)}</p>
+        <h2>${esc(RV.sampleTitle)}</h2>
+        <p class="vs-body-p">${esc(RV.sampleBody)}</p>
+        <p><a class="vs-text-cta" href="${esc(r['guide-review-sample'])}">${esc(RV.sampleCta)} ${arrowRight}</a></p>
+      </div>
+    </section>
+    ${faqBlock(ui.faq, RV.faq, true)}`;
+  save(
+    r.review.slice(1) + 'index.html',
+    layout({
+      c, code, pageKey: 'review', title: RV.metaTitle, description: RV.metaDescription, mainHtml: reviewMain, extraScripts: ['/assess.mjs'],
+      schema: jsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          breadcrumb(code, [crumbHome, [RV.h1, r.review]]),
+          {
+            '@type': 'Service', '@id': `${site.origin + r.review}#service`, name: RV.h1, serviceType: RV.h1,
+            description: RV.metaDescription, url: site.origin + r.review, provider: { '@id': orgId },
+            areaServed: [{ '@type': 'Country', name: 'Peru' }, { '@type': 'Country', name: 'United States' }],
+          },
+          faqSchema(RV.faq),
+        ],
+      }),
+    })
+  );
+
+  // 4. SERVICE PAGES -----------------------------------------------------------------------
+  for (const id of serviceOrder) {
+    const p = services[code][id];
+    const key = 'svc-' + id;
+    const canonical = site.origin + r[key];
+    const sections = [p.problem, p.how, ...(p.extra || [])].filter(Boolean);
+    const main = `
+    ${subhero(code, {
+      back: ui.backServices, backHref: r.services, h1: p.h1, lead: p.lead,
+      extra: `<div class="vs-actions">${reviewPrimary(code)}${waButton(code, p.wa)}</div>`,
+    })}
+    ${answerBlock(code, p.answer)}
+    ${sections.map((sec, idx) => sectionWrap(sec, idx)).join('')}
+    <section class="vs-section${sections.length % 2 === 1 ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(ui.included)}</h2>
+          <ul class="vs-limits-ul">${p.included.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h2>${esc(ui.suitable)}</h2>
+          <ul class="vs-limits-ul">${p.suitable.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="vs-section${sections.length % 2 === 1 ? '' : ' vs-section--tint'}">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(ui.examples)}</h2>
+        <p class="vs-small">${esc(ui.examplesNote)}</p>
         <ul class="vs-editorial-list">
           ${p.examples.map(([name, text]) => `<li><strong>${esc(name)}.</strong> ${esc(text)}</li>`).join('')}
         </ul>
       </div>
     </section>
+    <section class="vs-section${sections.length % 2 === 1 ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap">
+        <h2>${esc(ui.steps)}</h2>
+        <ol class="vs-four-grid vs-process-ol">
+          ${p.steps.map((st, idx) => `<li class="vs-way-card"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><p>${esc(st)}</p></li>`).join('')}
+        </ol>
+      </div>
+    </section>
+    ${faqBlock(ui.faq, p.faq, sections.length % 2 === 0)}
+    <section class="vs-section${sections.length % 2 === 0 ? '' : ' vs-section--tint'}">
+      <div class="vs-wrap">
+        <h2>${esc(ui.related)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${p.related.map((rid) => svcCard(code, rid)).join('')}
+        </div>
+        ${
+          p.guides && p.guides.length
+            ? `<h2 class="vs-h2-gap">${esc(ui.relatedGuides)}</h2><div class="vs-four-grid vs-svc-grid">${p.guides.map((gid) => guideCard(code, gid)).join('')}</div>`
+            : ''
+        }
+      </div>
+    </section>`;
+    save(
+      r[key].slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: key, title: p.metaTitle, description: p.metaDescription, mainHtml: main,
+        schema: jsonLd({
+          '@context': 'https://schema.org',
+          '@graph': [
+            orgNode,
+            {
+              '@type': 'Service', '@id': `${canonical}#service`, name: p.nav, serviceType: p.nav, description: p.metaDescription,
+              url: canonical, provider: { '@id': orgId },
+              areaServed: [{ '@type': 'Country', name: 'Peru' }, { '@type': 'Country', name: 'United States' }],
+            },
+            breadcrumb(code, [crumbHome, [ui.services, r.services], [p.nav, r[key]]]),
+            faqSchema(p.faq),
+          ],
+        }),
+      })
+    );
+  }
+
+  // 5. MARKET PAGES ------------------------------------------------------------------------
+  {
+    const M = core.markets[code].peru;
+    const sectorLink = (s) => (s.link === 'work' ? ` <a class="vs-text-cta" href="${esc(r.work)}">${esc(ui.projects)} →</a>` : '');
+    const main = `
+    ${subhero(code, {
+      back: ui.back, backHref: r.home, h1: M.h1, lead: M.lead, eyebrow: M.eyebrow,
+      extra: `<div class="vs-actions">${reviewPrimary(code)}${waButton(code, core.wa[code].pe)}</div>`,
+    })}
+    ${answerBlock(code, M.answer)}
+    <section class="vs-section">
+      <div class="vs-wrap">
+        <h2>${esc(M.problemsTitle)}</h2>
+        <ul class="vs-industry-list">${M.problems.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ul>
+      </div>
+    </section>
     <section class="vs-section vs-section--tint">
       <div class="vs-wrap">
-        <h2>${esc(seo.index.stepsTitle)}</h2>
-        <ol class="vs-four-grid vs-process-ol">
-          ${p.steps
-            .map(
-              (st, idx) =>
-                `<li class="vs-way-card"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><p>${esc(st)}</p></li>`
-            )
-            .join('')}
+        <h2>${esc(M.sectorsTitle)}</h2>
+        <p class="vs-small">${esc(M.sectorsNote)}</p>
+        <ul class="vs-industry-list">${M.sectors.map((s) => `<li><strong>${esc(s.t)}</strong><span>${esc(s.p)}${sectorLink(s)}</span></li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(M.lima.title)}</h2>
+        <p class="vs-body-p">${esc(M.lima.body)}</p>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(M.aiTitle)}</h2>
+        ${M.aiBody.map((t) => `<p class="vs-body-p">${esc(t)}</p>`).join('')}
+        ${box({ label: code === 'es' ? 'Importante' : 'Important', p: [M.aiBox] })}
+        <span class="vs-mono vs-vermilion-text">${esc(M.aiLinksLabel)}</span>
+        <ul class="vs-limits-ul">${M.aiLinks.map(([label, href]) => `<li><a class="vs-text-cta" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrowUpRight}</a></li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap">
+        <h2>${esc(M.servicesTitle)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${M.servicesList.map((sid) => svcCard(code, sid)).join('')}
+        </div>
+      </div>
+    </section>
+    ${faqBlock(M.faqTitle, M.faq, true)}`;
+    save(
+      r.peru.slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: 'peru', title: M.metaTitle, description: M.metaDescription, mainHtml: main, market: 'PE',
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [orgNode, breadcrumb(code, [crumbHome, [ui.peru, r.peru]]), faqSchema(M.faq)] }),
+      })
+    );
+  }
+  {
+    const M = core.markets[code].us;
+    const main = `
+    ${subhero(code, {
+      back: ui.back, backHref: r.home, h1: M.h1, lead: M.lead, eyebrow: M.eyebrow,
+      extra: `<div class="vs-actions">${reviewPrimary(code)}${waButton(code, core.wa[code].us)}</div>`,
+    })}
+    ${answerBlock(code, M.answer)}
+    <section class="vs-section">
+      <div class="vs-wrap">
+        <h2>${esc(M.industriesTitle)}</h2>
+        <ul class="vs-industry-list">${M.industries.map((s) => `<li><strong>${esc(s.t)}</strong><span>${esc(s.p)}</span></li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap">
+        <h2>${esc(M.exampleTitle)}</h2>
+        ${box({ label: ui.fictional, p: [M.exampleNote] })}
+        <ol class="vs-four-grid vs-process-ol vs-example-steps">
+          ${M.exampleSteps.map(([t, d], idx) => `<li class="vs-way-card${idx === 3 ? ' is-human' : ''}"><span class="vs-mono vs-vermilion-text">0${idx + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}
         </ol>
       </div>
     </section>
     <section class="vs-section">
       <div class="vs-wrap vs-faq-wrap">
-        <h2>${esc(seo.index.faqTitle)}</h2>
-        <div class="vs-faq-list">
-          ${p.faq.map(([q, ans]) => `<details class="vs-faq-item"><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
+        <h2>${esc(M.bilingualTitle)}</h2>
+        <p class="vs-body-p">${esc(M.bilingualBody)}</p>
+        <ul class="vs-limits-ul">${M.bilingualItems.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(M.agenciesTitle)}</h2>
+          <p class="vs-body-p">${esc(M.agenciesBody)}</p>
         </div>
+        <div>
+          <h2>${esc(M.remoteTitle)}</h2>
+          <ul class="vs-limits-ul">${M.remote.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(M.relatedTitle)}</h2>
+        <p class="vs-body-p">${esc(M.relatedBody)}</p>
+        <p><a class="vs-text-cta" href="${esc(r.work)}">${esc(ui.projects)} ${arrowRight}</a></p>
       </div>
     </section>
     <section class="vs-section vs-section--tint">
       <div class="vs-wrap">
-        <h2>${esc(seo.index.relatedTitle)}</h2>
-        <div class="vs-four-grid">${p.related.map((rid) => svcCard(code, rid)).join('')}
+        <h2>${esc(M.servicesTitle)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${M.servicesList.map((sid) => svcCard(code, sid)).join('')}
+        </div>
+      </div>
+    </section>
+    ${faqBlock(M.faqTitle, M.faq)}`;
+    save(
+      r.us.slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: 'us', title: M.metaTitle, description: M.metaDescription, mainHtml: main, market: 'US',
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [orgNode, breadcrumb(code, [crumbHome, [ui.us, r.us]]), faqSchema(M.faq)] }),
+      })
+    );
+  }
+
+  // 6. PROJECTS ----------------------------------------------------------------------------
+  {
+    const P = core.projects[code];
+    const main = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: P.h1, lead: P.lead })}
+    <section class="vs-dark-band">
+      <div class="vs-wrap">
+        <div class="vs-archive-list">
+          ${P.items
+            .map(
+              (it, k) => `
+          <article class="vs-archive-row" id="${esc(it.id)}">
+            <div class="vs-archive-left">
+              <span class="vs-mono vs-muted-light">0${k + 1}</span>
+              <div>
+                <span class="vs-pill-tag vs-pill-tag--${it.tag}">${esc(P.tags[it.tag])}</span>
+                <h2 class="vs-archive-title">${esc(it.name)}</h2>
+              </div>
+            </div>
+            <div class="vs-archive-right">
+              <p>${esc(it.body)}</p>
+              ${it.url ? `<a class="vs-link-light" href="${esc(site.projects[it.url])}" target="_blank" rel="noopener noreferrer">${esc(P.visit)} ${arrowUpRight}</a>` : ''}
+              ${it.demo ? `<a class="vs-link-light" href="${esc(r.dental)}demo/">${esc(P.demoCta)} ${arrowRight}</a><a class="vs-link-light" href="${esc(r.dental)}">${esc(P.dentalCta)} ${arrowRight}</a>` : ''}
+            </div>
+          </article>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(P.notesTitle)}</h2>
+          <ul class="vs-limits-ul">${P.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h2>${esc(P.moreTitle)}</h2>
+          <ul class="vs-limits-ul">
+            <li><a class="vs-text-cta" href="${esc(r['guide-review-sample'])}">${esc(guides[code]['review-sample'].nav)} →</a></li>
+            <li><a class="vs-text-cta" href="${esc(r.dental)}">${esc(P.dentalCta)} →</a></li>
+            <li><a class="vs-text-cta" href="${esc(r.guides)}">${esc(H.moreGuides)} →</a></li>
+          </ul>
         </div>
       </div>
     </section>`;
-
     save(
-      r[key].slice(1) + 'index.html',
+      r.work.slice(1) + 'index.html',
       layout({
-        c,
-        code,
-        pageKey: key,
-        title: p.metaTitle,
-        description: p.metaDescription,
-        mainHtml: main,
+        c, code, pageKey: 'work', title: P.metaTitle, description: P.metaDescription, mainHtml: main,
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [orgNode, breadcrumb(code, [crumbHome, [ui.projects, r.work]])] }),
+      })
+    );
+  }
+
+  // 7. ABOUT -------------------------------------------------------------------------------
+  {
+    const A = core.about[code];
+    const main = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: A.h1, lead: A.lead })}
+    <section class="vs-section">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(A.whoTitle)}</h2>
+          ${A.who.map((t) => `<p class="vs-body-p">${esc(t)}</p>`).join('')}
+        </div>
+        <div>
+          <h2>${esc(A.processTitle)}</h2>
+          <ol class="vs-principles">${A.process.map((t, k) => `<li><span class="vs-mono vs-vermilion-text">0${k + 1}</span><span>${esc(t)}</span></li>`).join('')}</ol>
+        </div>
+      </div>
+    </section>
+    <section class="vs-dark-band">
+      <div class="vs-wrap">
+        <h2>${esc(A.principlesTitle)}</h2>
+        <ol class="vs-principle-grid">${A.principles.map((t, k) => `<li><span class="vs-mono vs-vermilion-bright">0${k + 1}</span><p>${esc(t)}</p></li>`).join('')}</ol>
+      </div>
+    </section>
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${esc(A.whereTitle)}</h2>
+        <p class="vs-body-p">${esc(A.where)}</p>
+      </div>
+    </section>
+    ${faqBlock(A.faqTitle, A.faq, true)}`;
+    save(
+      r.about.slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: 'about', title: A.metaTitle, description: A.metaDescription, mainHtml: main,
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [orgNode, { '@type': 'AboutPage', url: site.origin + r.about, about: { '@id': orgId } }, breadcrumb(code, [crumbHome, [ui.about, r.about]]), faqSchema(A.faq)] }),
+      })
+    );
+  }
+
+  // 8. CONTACT -----------------------------------------------------------------------------
+  {
+    const K = core.contact[code];
+    const main = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: K.h1, lead: K.lead, extra: `<div class="vs-actions">${reviewPrimary(code)}</div>` })}
+    <section class="vs-section">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(K.waTitle)}</h2>
+          <p class="vs-body-p">${esc(K.waBody)}</p>
+          <div class="vs-actions vs-actions--stack">
+            <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(waUrl(core.wa[code].pe))}">${chatIcon}<span>${esc(K.waPe)}</span></a>
+            <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(waUrl(core.wa[code].us))}">${chatIcon}<span>${esc(K.waUs)}</span></a>
+          </div>
+        </div>
+        <dl class="vs-contact-list">
+          <div><dt class="vs-mono vs-vermilion-text">${esc(K.emailTitle)}</dt><dd><a href="${esc(emailLink)}">${esc(site.email)}</a></dd></div>
+          <div><dt class="vs-mono vs-vermilion-text">${esc(K.phoneTitle)}</dt><dd><a href="${esc(tel)}">${esc(site.phone)}</a></dd></div>
+          <div><dt class="vs-mono vs-vermilion-text">${esc(K.locationTitle)}</dt><dd>${esc(K.location)}</dd></div>
+          <div><dt class="vs-mono vs-vermilion-text">${esc(K.hoursTitle)}</dt><dd>${esc(K.hours)}</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-two-col">
+        <div>
+          <h2>${esc(K.firstTitle)}</h2>
+          <ul class="vs-limits-ul">${K.first.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <p class="vs-small">${esc(K.avoid)}</p>
+        </div>
+        <div>
+          <h2>${esc(K.nextTitle)}</h2>
+          <ol class="vs-limits-ul vs-limits-ol">${K.next.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+          <p><a class="vs-text-cta" href="${esc(r.review)}">${esc(K.reviewCta)} ${arrowRight}</a></p>
+        </div>
+      </div>
+    </section>`;
+    save(
+      r.contact.slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: 'contact', title: K.metaTitle, description: K.metaDescription, mainHtml: main,
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [orgNode, { '@type': 'ContactPage', url: site.origin + r.contact, about: { '@id': orgId } }, breadcrumb(code, [crumbHome, [ui.contact, r.contact]])] }),
+      })
+    );
+  }
+
+  // 9. LEGAL -------------------------------------------------------------------------------
+  for (const kind of ['privacy', 'terms']) {
+    const L = core.legal[code][kind];
+    const main = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: L.h1, lead: L.lead })}
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap vs-legal">
+        <p class="vs-small">${esc(ui.updated)}</p>
+        ${L.sections.map((sec) => `<div class="vs-legal-block">${sectionBody(sec)}</div>`).join('')}
+      </div>
+    </section>`;
+    save(
+      r[kind].slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: kind, title: L.metaTitle, description: L.metaDescription, mainHtml: main,
+        schema: jsonLd({ '@context': 'https://schema.org', '@graph': [breadcrumb(code, [crumbHome, [L.h1, r[kind]]])] }),
+      })
+    );
+  }
+
+  // 10. GUIDES -----------------------------------------------------------------------------
+  {
+    const G = guides[code].index;
+    const main = `
+    ${subhero(code, { back: ui.back, backHref: r.home, h1: G.h1, lead: G.lead })}
+    <section class="vs-section">
+      <div class="vs-wrap">
+        <h2 class="vs-sr">${esc(ui.guidesLabel)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${guideOrder.map((id) => guideCard(code, id)).join('')}
+        </div>
+        <p class="vs-small">${esc(G.note)}</p>
+      </div>
+    </section>`;
+    save(
+      r.guides.slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: 'guides', title: G.metaTitle, description: G.metaDescription, mainHtml: main,
         schema: jsonLd({
           '@context': 'https://schema.org',
           '@graph': [
-            org,
-            {
-              '@type': 'Service',
-              '@id': `${canonical}#service`,
-              name: p.nav,
-              serviceType: p.nav,
-              description: p.metaDescription,
-              url: canonical,
-              provider: { '@id': orgId },
-              areaServed: [
-                { '@type': 'City', name: 'Lima' },
-                { '@type': 'Country', name: 'Peru' },
-              ],
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: s.nav.backHome, item: site.origin + r.home },
-                { '@type': 'ListItem', position: 2, name: s.nav.services, item: site.origin + r.services },
-                { '@type': 'ListItem', position: 3, name: p.nav, item: canonical },
-              ],
-            },
-            {
-              '@type': 'FAQPage',
-              mainEntity: p.faq.map(([q, text]) => ({
-                '@type': 'Question',
-                name: q,
-                acceptedAnswer: { '@type': 'Answer', text },
-              })),
-            },
+            orgNode,
+            breadcrumb(code, [crumbHome, [ui.guides, r.guides]]),
+            { '@type': 'ItemList', name: G.h1, itemListElement: guideOrder.map((id, k) => ({ '@type': 'ListItem', position: k + 1, name: guides[code][id].nav, url: site.origin + r['guide-' + id] })) },
           ],
         }),
       })
     );
-  });
+  }
+  for (const id of guideOrder) {
+    const g = guides[code][id];
+    const key = 'guide-' + id;
+    const canonical = site.origin + r[key];
+    const market = id === 'quotes-pe' ? 'PE' : id === 'quotes-us' ? 'US' : 'general';
+    const main = `
+    ${subhero(code, { back: ui.backGuides, backHref: r.guides, h1: g.h1, lead: g.lead, eyebrow: `${ui.guideBy} · ${ui.updated.replace(/^[^:]+: /, '')}` })}
+    ${answerBlock(code, g.answer)}
+    <article class="vs-article">
+      ${g.sections.map((sec, idx) => sectionWrap(sec, idx)).join('')}
+    </article>
+    ${faqBlock(ui.faq, g.faq, g.sections.length % 2 === 0)}
+    <section class="vs-section${g.sections.length % 2 === 0 ? '' : ' vs-section--tint'}">
+      <div class="vs-wrap">
+        <h2>${esc(ui.related)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${g.services.map((sid) => svcCard(code, sid)).join('')}
+        </div>
+        <h2 class="vs-h2-gap">${esc(ui.relatedGuides)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${g.guides.map((gid) => guideCard(code, gid)).join('')}
+        </div>
+      </div>
+    </section>`;
+    save(
+      r[key].slice(1) + 'index.html',
+      layout({
+        c, code, pageKey: key, title: g.metaTitle, description: g.metaDescription, mainHtml: main, market,
+        schema: jsonLd({
+          '@context': 'https://schema.org',
+          '@graph': [
+            orgNode,
+            {
+              '@type': 'Article', '@id': `${canonical}#article`, headline: g.h1, description: g.metaDescription,
+              inLanguage: code === 'es' ? 'es-PE' : 'en', datePublished: published, dateModified: published,
+              author: { '@id': orgId }, publisher: { '@id': orgId }, mainEntityOfPage: canonical,
+            },
+            breadcrumb(code, [crumbHome, [ui.guides, r.guides], [g.nav, r[key]]]),
+            faqSchema(g.faq),
+          ],
+        }),
+      })
+    );
+  }
 }
 
 // 404 page (bilingual, never indexed). Vercel serves /404.html for unknown URLs.
@@ -898,28 +1151,16 @@ for (const code of ['es', 'en']) {
     <section class="vs-subhero">
       <div class="vs-wrap">
         <h1 class="vs-display-sm">No encontramos esa página / We could not find that page</h1>
-        <p class="vs-lead">Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos por WhatsApp. / The link may have changed. Go back to the home page or message us on WhatsApp.</p>
+        <p class="vs-lead">Puede que el enlace haya cambiado. Vuelve al inicio o solicita la revisión gratuita. / The link may have changed. Go back to the home page or request the free review.</p>
         <div class="vs-actions">
           <a class="vs-btn vs-btn--black vs-btn--lg" href="/">Inicio</a>
           <a class="vs-btn vs-btn--line vs-btn--lg" href="/en/">Home (English)</a>
-          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(whatsapp(c, 'general'))}">${chatIcon}<span>WhatsApp</span></a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(routeMap.es.review)}">Revisión gratuita</a>
         </div>
       </div>
     </section>`;
-  save(
-    '404.html',
-    layout({
-      c,
-      code: 'es',
-      pageKey: 'home',
-      title: 'Página no encontrada | Lima Systems',
-      description: 'Página no encontrada.',
-      mainHtml: notFound,
-      robotsOverride: 'noindex, follow',
-      bare: true,
-    })
-  );
+  save('404.html', layout({ c, code: 'es', pageKey: 'home', title: 'Página no encontrada | Lima Systems', description: 'Página no encontrada.', mainHtml: notFound, robotsOverride: 'noindex, follow', bare: true }));
 }
 
 await import('./dental.mjs');
-console.log(`Built Lima Systems v5-simple (+ redesigned dental pages) into ${out}/`);
+console.log(`Built Lima Systems website into ${out}/ (${LANGS.length * indexableKeys.length} indexable URLs in sitemap)`);

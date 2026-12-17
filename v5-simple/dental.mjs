@@ -92,13 +92,15 @@ for (const code of ['es', 'en']) {
           ['/servicios/', s.nav.services],
           ['/proyectos/', s.nav.work],
           ['/nosotros/', s.nav.about],
-          ['/herramientas/', s.nav.tools],
+          ['/revision-gratuita/', 'Revisión gratuita'],
+          ['/guias/', 'Guías'],
         ]
       : [
           ['/en/services/', s.nav.services],
           ['/en/work/', s.nav.work],
           ['/en/about/', s.nav.about],
-          ['/en/tools/', s.nav.tools],
+          ['/en/free-review/', 'Free review'],
+          ['/en/guides/', 'Guides'],
         ];
 
   const planCards = dentalPilot
@@ -180,8 +182,8 @@ for (const code of ['es', 'en']) {
       </nav>
       <div class="vs-header-right">
         <div class="vs-lang" role="group" aria-label="${esc(c.nav.language)}">
-          <a href="${esc(esLanding)}" lang="es" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
-          <a href="${esc(enLanding)}" lang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          <a href="${esc(esLanding)}" lang="es-PE" hreflang="es-PE" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
+          <a href="${esc(enLanding)}" lang="en" hreflang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
         </div>
         <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(s.nav.whatsapp)}</span></a>
         <button class="vs-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
@@ -337,6 +339,8 @@ for (const code of ['es', 'en']) {
         <div class="vs-footer-links">
           <a href="${esc(home)}">← ${esc(i.dental.backHome)}</a>
           <a href="${esc(demo)}">${esc(d.demo)}</a>
+          <a href="${esc(code === 'es' ? '/privacidad/' : '/en/privacy/')}">${esc(code === 'es' ? 'Privacidad' : 'Privacy')}</a>
+          <a href="${esc(code === 'es' ? '/terminos/' : '/en/terms/')}">${esc(code === 'es' ? 'Términos' : 'Terms')}</a>
         </div>
       </div>
       <div class="vs-footer-bottom">

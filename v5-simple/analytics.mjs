@@ -48,7 +48,9 @@ function setup() {
 function start() {
   const q = window.dataLayer = window.dataLayer || [];
   function tag(){ q.push(arguments); }
-  const emit = (name,params={}) => tag('event',name,params);
+  // Every event carries only the page language and market (PE, US or general). Never form values, message text or contact targets.
+  const market = () => ['PE','US'].includes(document.querySelector('main')?.dataset.market) ? document.querySelector('main').dataset.market : 'general';
+  const emit = (name,params={}) => tag('event',name,{...params,language:es?'es':'en',market:market()});
   let ref;
   try { ref = new URL(document.referrer); } catch {}
   const hosts = {'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','gemini.google.com':'gemini','copilot.microsoft.com':'copilot','claude.ai':'claude'};
@@ -71,20 +73,30 @@ function start() {
   script.referrerPolicy='origin';
   script.src='https://www.googletagmanager.com/gtag/js?id='+id;
   document.head.append(script);
+  let started = false;
   let complete = false;
   const touched = new Set();
+  function begin(){
+    if(!started) emit('assessment_start');
+    started=true;
+  }
   function finish(){
+    begin();
     if(!complete) emit('assessment_complete');
     complete=true;
   }
   document.addEventListener('change',({target})=>{
-    if(target.closest('[data-assess]') && ['goal','audience'].includes(target.name)) touched.add(target.name);
+    if(target.closest('[data-assess]') && ['goal','audience'].includes(target.name)){
+      begin();
+      touched.add(target.name);
+    }
     if(touched.size===2) finish();
   });
   document.addEventListener('click',({target})=>{
     if(target.closest('[data-assess] [data-copy], [data-assess] [data-send]')) finish();
     const link=target.closest('a[href]');
     if(!link) return;
+    if(link.origin===location.origin && ['/revision-gratuita/','/en/free-review/'].includes(link.pathname)) emit('free_review_cta_click');
     if(link.hostname==='wa.me' || link.hostname==='api.whatsapp.com') emit('whatsapp_click');
     else if(link.protocol==='mailto:') emit('email_click');
     else if(link.protocol==='tel:') emit('phone_click');

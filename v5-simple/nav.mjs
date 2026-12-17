@@ -14,7 +14,7 @@ if (toggle && menu) {
   toggle.addEventListener('click', () => {
     const next = !menu.classList.contains('is-open');
     setOpen(next);
-    if (next) menu.querySelector('a')?.focus();
+    if (next) menu.querySelector('summary, a')?.focus();
   });
   menu.addEventListener('click', (e) => {
     if (e.target.closest('a')) setOpen(false);
@@ -29,6 +29,24 @@ if (toggle && menu) {
     if (menu.classList.contains('is-open') && !menu.contains(e.target) && !toggle.contains(e.target)) {
       setOpen(false);
     }
+  });
+}
+
+// Services dropdown: closes on Escape (focus returns to the trigger), outside click, or when focus leaves it.
+const svc = document.querySelector('.vs-svc-menu');
+if (svc) {
+  const trigger = svc.querySelector('summary');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && svc.open) {
+      svc.open = false;
+      trigger.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (svc.open && !svc.contains(e.target)) svc.open = false;
+  });
+  svc.addEventListener('focusout', (e) => {
+    if (svc.open && e.relatedTarget && !svc.contains(e.relatedTarget)) svc.open = false;
   });
 }
 
