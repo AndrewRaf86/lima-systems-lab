@@ -70,10 +70,19 @@ for (const code of ['es', 'en']) {
     '@graph': [
       {
         '@type': 'Service',
+        '@id': `${site.origin}${landing}#service`,
         name: d.link,
         description: d.body,
+        url: site.origin + landing,
         provider: org,
         areaServed: 'Lima, Peru',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: code === 'es' ? 'Inicio' : 'Home', item: site.origin + home },
+          { '@type': 'ListItem', position: 2, name: d.link, item: site.origin + landing },
+        ],
       },
       {
         '@type': 'FAQPage',
@@ -311,6 +320,17 @@ for (const code of ['es', 'en']) {
       </div>
     </section>
 
+    <section class="vs-section">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${code === 'es' ? 'Servicios relacionados' : 'Related services'}</h2>
+        <ul class="vs-limits-ul">
+          <li><a class="vs-text-cta" href="${esc(code === 'es' ? '/servicios/paginas-web/' : '/en/services/websites/')}">${code === 'es' ? 'Páginas web para negocios' : 'Websites for businesses'} →</a></li>
+          <li><a class="vs-text-cta" href="${esc(code === 'es' ? '/servicios/automatizacion/' : '/en/services/automation/')}">${code === 'es' ? 'Consultas por WhatsApp y seguimiento de cotizaciones' : 'WhatsApp inquiries and quote follow-up'} →</a></li>
+          <li><a class="vs-text-cta" href="${esc(code === 'es' ? '/revision-gratuita/' : '/en/free-review/')}">${code === 'es' ? 'Solicita tu revisión gratuita' : 'Request your free review'} →</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="vs-closing" id="contact">
       <div class="vs-wrap">
         <h2 class="vs-closing-display">${esc(d.finalTitle)}</h2>
@@ -391,7 +411,7 @@ for (const code of ['es', 'en']) {
 </head>
 <body id="top">
   <a class="skip-link" href="#main">${esc(c.nav.skip)}</a>
-  <div class="notice">${esc(d.demoLabel)}</div>
+  <aside class="notice" aria-label="${esc(d.demoLabel)}">${esc(d.demoLabel)}</aside>
 
   <header class="bc-header">
     <div class="bc-wrap bc-header-inner">

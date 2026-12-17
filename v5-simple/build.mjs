@@ -417,6 +417,14 @@ const guideCard = (code, id) => {
             </a>`;
 };
 
+const guidesSection = (code, ids, tint = false) => `
+    <section class="vs-section${tint ? ' vs-section--tint' : ''}">
+      <div class="vs-wrap">
+        <h2>${esc(core.ui[code].relatedGuides)}</h2>
+        <div class="vs-four-grid vs-svc-grid">${ids.map((gid) => guideCard(code, gid)).join('')}</div>
+      </div>
+    </section>`;
+
 const flowDiagram = (code, id = 'flow-label') => `
         <figure class="vs-flow" aria-labelledby="${id}">
           <figcaption id="${id}" class="vs-mono vs-vermilion-text">${esc(core.ui[code].flowLabel)}</figcaption>
@@ -600,7 +608,8 @@ for (const code of LANGS) {
         </ol>
         <p class="vs-small">${esc(SO.noPrices)}</p>
       </div>
-    </section>`;
+    </section>
+    ${guidesSection(code, ['whatsapp-api', 'quotes-pe', 'search'], true)}`;
   save(
     r.services.slice(1) + 'index.html',
     layout({
@@ -837,7 +846,8 @@ for (const code of LANGS) {
         </div>
       </div>
     </section>
-    ${faqBlock(M.faqTitle, M.faq, true)}`;
+    ${guidesSection(code, ['whatsapp-api', 'quotes-pe', 'search'], true)}
+    ${faqBlock(M.faqTitle, M.faq)}`;
     save(
       r.peru.slice(1) + 'index.html',
       layout({
@@ -902,7 +912,8 @@ for (const code of LANGS) {
         </div>
       </div>
     </section>
-    ${faqBlock(M.faqTitle, M.faq)}`;
+    ${guidesSection(code, ['quotes-us', 'automation-checklist', 'search'])}
+    ${faqBlock(M.faqTitle, M.faq, true)}`;
     save(
       r.us.slice(1) + 'index.html',
       layout({
@@ -996,7 +1007,17 @@ for (const code of LANGS) {
         <p class="vs-body-p">${esc(A.where)}</p>
       </div>
     </section>
-    ${faqBlock(A.faqTitle, A.faq, true)}`;
+    <section class="vs-section vs-section--tint">
+      <div class="vs-wrap vs-faq-wrap">
+        <h2>${code === 'es' ? 'Dónde seguir leyendo' : 'Where to read next'}</h2>
+        <ul class="vs-limits-ul">
+          <li><a class="vs-text-cta" href="${esc(r.services)}">${esc(ui.allServices)} ${arrowRight}</a></li>
+          <li><a class="vs-text-cta" href="${esc(r.guides)}">${esc(ui.guidesLabel)} ${arrowRight}</a></li>
+          <li><a class="vs-text-cta" href="${esc(r.work)}">${esc(ui.projects)} ${arrowRight}</a></li>
+        </ul>
+      </div>
+    </section>
+    ${faqBlock(A.faqTitle, A.faq)}`;
     save(
       r.about.slice(1) + 'index.html',
       layout({
