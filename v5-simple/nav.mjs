@@ -32,6 +32,24 @@ if (toggle && menu) {
   });
 }
 
+// Services dropdown: closes on Escape (focus returns to the trigger), outside click, or when focus leaves it.
+const svc = document.querySelector('.vs-svc-menu');
+if (svc) {
+  const trigger = svc.querySelector('summary');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && svc.open) {
+      svc.open = false;
+      trigger.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (svc.open && !svc.contains(e.target)) svc.open = false;
+  });
+  svc.addEventListener('focusout', (e) => {
+    if (svc.open && e.relatedTarget && !svc.contains(e.relatedTarget)) svc.open = false;
+  });
+}
+
 document.querySelectorAll('[data-lima-clock]').forEach((el) => {
   const update = () => {
     try {

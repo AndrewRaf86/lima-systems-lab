@@ -5,24 +5,44 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/herramientas",
+      "destination": "/revision-gratuita/",
+      "permanent": true
+    },
+    {
+      "source": "/herramientas/",
+      "destination": "/revision-gratuita/",
+      "permanent": true
+    },
+    {
       "source": "/auditoria",
-      "destination": "/#services",
-      "permanent": false
+      "destination": "/revision-gratuita/",
+      "permanent": true
     },
     {
       "source": "/auditoria/",
-      "destination": "/#services",
-      "permanent": false
+      "destination": "/revision-gratuita/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools",
+      "destination": "/en/free-review/",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/",
+      "destination": "/en/free-review/",
+      "permanent": true
     },
     {
       "source": "/en/audit",
-      "destination": "/en/#services",
-      "permanent": false
+      "destination": "/en/free-review/",
+      "permanent": true
     },
     {
       "source": "/en/audit/",
-      "destination": "/en/#services",
-      "permanent": false
+      "destination": "/en/free-review/",
+      "permanent": true
     }
   ],
   "rewrites": [
