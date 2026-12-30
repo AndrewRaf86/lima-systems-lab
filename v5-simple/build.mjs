@@ -109,7 +109,7 @@ const routeMap = { es: {}, en: {} };
 for (const code of LANGS) {
   const base = prefix(code);
   const r = routeMap[code];
-  r.home = base;
+  r.home = code === 'en' ? '/' : '/es/';
   r.services = code === 'es' ? '/servicios/' : '/en/services/';
   r.review = '/' + core.review[code].slug;
   r.work = '/' + core.projects[code].slug;
@@ -135,7 +135,7 @@ const indexableKeys = [
 const sitemapEntry = (key, code) => {
   const es = site.origin + routeMap.es[key];
   const en = site.origin + routeMap.en[key];
-  return `<url><loc>${site.origin + routeMap[code][key]}</loc><lastmod>${updated.keys.has(key) ? updated.date : published}</lastmod><xhtml:link rel="alternate" hreflang="es-PE" href="${es}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${es}"/></url>`;
+  return `<url><loc>${site.origin + routeMap[code][key]}</loc><lastmod>${updated.keys.has(key) ? updated.date : published}</lastmod><xhtml:link rel="alternate" hreflang="es-PE" href="${es}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/></url>`;
 };
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${LANGS.flatMap(
   (code) => indexableKeys.map((k) => sitemapEntry(k, code))
@@ -192,7 +192,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
       : `<link rel="canonical" href="${esc(canonical)}">
   <link rel="alternate" hreflang="es-PE" href="${esc(site.origin + esPath)}">
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enPath)}">
-  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + esPath)}">
+  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + enPath)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
@@ -239,8 +239,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
       </nav>
       <div class="vs-header-right">
         <div class="vs-lang" role="group" aria-label="${esc(c.nav.language)}">
-          <a href="${esc(esPath)}" lang="es-PE" hreflang="es-PE" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
-          <a href="${esc(enPath)}" lang="en" hreflang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          ${code === 'en' ? `<a href="${esc(esPath)}" lang="es-PE" hreflang="es-PE">Español</a>` : `<a href="${esc(enPath)}" lang="en" hreflang="en">English</a>`}
         </div>
         <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(r.review)}">${esc(ui.ctaShort)}</a>
         <button class="vs-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
@@ -267,7 +266,6 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
           <div class="vs-closing-meta">
             <div><span class="vs-mono vs-muted-light">${esc(f.callLabel)}</span><a href="${esc(tel)}">${esc(site.phone)}</a></div>
             <div><span class="vs-mono vs-muted-light">${esc(f.emailLabel)}</span><a href="${esc(emailLink)}">${esc(site.email)}</a></div>
-            <div><span class="vs-mono vs-muted-light">${esc(f.locationLabel)}</span><p>${esc(ui.footerLocation)}</p></div>
           </div>
         </div>
       </div>
@@ -312,7 +310,7 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
         </div>
       </nav>
       <div class="vs-footer-bottom">
-        <span>© 2026 ${esc(site.name)} · ${esc(ui.footerLocation)} · <span data-lima-clock>PET</span></span>
+        <span>© 2026 ${esc(site.name)}</span>
       </div>
     </div>
   </footer>
@@ -595,7 +593,7 @@ for (const code of LANGS) {
     </section>`;
 
   save(
-    (code === 'en' ? 'en/' : '') + 'index.html',
+    r.home.slice(1) + 'index.html',
     layout({
       c, code, pageKey: 'home', title: H.metaTitle, description: H.metaDescription, mainHtml: homeMain,
       schema: jsonLd({
@@ -883,12 +881,6 @@ for (const code of LANGS) {
         <ul class="vs-industry-list">${M.sectors.map((s) => `<li><strong>${esc(s.t)}</strong><span>${esc(s.p)}${sectorLink(s)}</span></li>`).join('')}</ul>
       </div>
     </section>
-    <section class="vs-section vs-section--tint">
-      <div class="vs-wrap vs-faq-wrap">
-        <h2>${esc(M.lima.title)}</h2>
-        <p class="vs-body-p">${esc(M.lima.body)}</p>
-      </div>
-    </section>
     <section class="vs-section">
       <div class="vs-wrap vs-faq-wrap">
         <h2>${esc(M.aiTitle)}</h2>
@@ -952,10 +944,6 @@ for (const code of LANGS) {
         <div>
           <h2>${esc(M.agenciesTitle)}</h2>
           <p class="vs-body-p">${esc(M.agenciesBody)}</p>
-        </div>
-        <div>
-          <h2>${esc(M.remoteTitle)}</h2>
-          <ul class="vs-limits-ul">${M.remote.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         </div>
       </div>
     </section>
@@ -1202,12 +1190,6 @@ for (const code of LANGS) {
         <ol class="vs-principle-grid">${A.principles.map((t, k) => `<li><span class="vs-mono vs-vermilion-bright">0${k + 1}</span><p>${esc(t)}</p></li>`).join('')}</ol>
       </div>
     </section>
-    <section class="vs-section">
-      <div class="vs-wrap vs-faq-wrap">
-        <h2>${esc(A.whereTitle)}</h2>
-        <p class="vs-body-p">${esc(A.where)}</p>
-      </div>
-    </section>
     <section class="vs-section vs-section--tint">
       <div class="vs-wrap vs-faq-wrap">
         <h2>${code === 'es' ? 'Dónde seguir leyendo' : 'Where to read next'}</h2>
@@ -1246,8 +1228,6 @@ for (const code of LANGS) {
         <dl class="vs-contact-list">
           <div><dt class="vs-mono vs-vermilion-text">${esc(K.emailTitle)}</dt><dd><a href="${esc(emailLink)}">${esc(site.email)}</a></dd></div>
           <div><dt class="vs-mono vs-vermilion-text">${esc(K.phoneTitle)}</dt><dd><a href="${esc(tel)}">${esc(site.phone)}</a></dd></div>
-          <div><dt class="vs-mono vs-vermilion-text">${esc(K.locationTitle)}</dt><dd>${esc(K.location)}</dd></div>
-          <div><dt class="vs-mono vs-vermilion-text">${esc(K.hoursTitle)}</dt><dd>${esc(K.hours)}</dd></div>
         </dl>
       </div>
     </section>
@@ -1372,16 +1352,16 @@ for (const code of LANGS) {
   const notFound = `
     <section class="vs-subhero">
       <div class="vs-wrap">
-        <h1 class="vs-display-sm">No encontramos esa página / We could not find that page</h1>
-        <p class="vs-lead">Puede que el enlace haya cambiado. Vuelve al inicio o solicita la revisión gratuita. / The link may have changed. Go back to the home page or request the free review.</p>
+        <h1 class="vs-display-sm">We could not find that page / No encontramos esa página</h1>
+        <p class="vs-lead">The link may have changed. Go back to the home page or request the free review. / Puede que el enlace haya cambiado.</p>
         <div class="vs-actions">
-          <a class="vs-btn vs-btn--black vs-btn--lg" href="/">Inicio</a>
-          <a class="vs-btn vs-btn--line vs-btn--lg" href="/en/">Home (English)</a>
-          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(routeMap.es.review)}">Revisión gratuita</a>
+          <a class="vs-btn vs-btn--black vs-btn--lg" href="/">Home</a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="/es/">Inicio (Español)</a>
+          <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(routeMap.en.review)}">Free review</a>
         </div>
       </div>
     </section>`;
-  save('404.html', layout({ c, code: 'es', pageKey: 'home', title: 'Página no encontrada | Lima Systems', description: 'Página no encontrada.', mainHtml: notFound, robotsOverride: 'noindex, follow', bare: true }));
+  save('404.html', layout({ c, code: 'en', pageKey: 'home', title: 'Page not found | Lima Systems', description: 'Page not found.', mainHtml: notFound, robotsOverride: 'noindex, follow', bare: true }));
 }
 
 await import('./dental.mjs');

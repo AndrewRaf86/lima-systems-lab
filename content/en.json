@@ -267,7 +267,7 @@
   "dental": {
     "link": "For dental clinics",
     "title": "From local search to a dental visit.",
-    "body": "We help Lima clinics explain their services and receive clear appointment requests on WhatsApp. We start with what people see when they search on a phone.",
+    "body": "We help dental clinics explain their services and receive clear appointment requests on WhatsApp. We start with what people see when they search on a phone.",
     "alt": "Illustrative dental office (AI-generated image)",
     "demo": "View the sample clinic",
     "free": "Get a free review",
@@ -317,7 +317,7 @@
       "Morning",
       "Afternoon"
     ],
-    "template": "Hi, I’d like to request a visit in {district}. Visit: {visit}. Preferred time: {time}. Could you confirm available times?",
+    "template": "Hi, I’d like to request a visit. Visit: {visit}. Preferred time: {time}. Could you confirm available times?",
     "faqs": [
       [
         "Do I already have an appointment?",
@@ -337,7 +337,7 @@
       "Are services and appointment steps easy to find?",
       "Can reception tell a request from a confirmed appointment?"
     ],
-    "lead": "The team in Lima reviews your case. No access to your accounts and no patient data.",
+    "lead": "Our team reviews your case. No access to your accounts and no patient data.",
     "demoNote": "Fictional clinic: no phone, no reviews and no data sent.",
     "problemTitle": "Where an appointment gets lost",
     "problems": [
@@ -507,7 +507,7 @@
       ]
     ],
     "placeTitle": "Example location and hours",
-    "placeBody": "Fictional address in Surco, Lima. Example hours: Monday to Friday, 9:00 a.m. to 6:00 p.m. At a real clinic, this would show details verified by the clinic itself.",
+    "placeBody": "Fictional address. Example hours: Monday to Friday, 9:00 a.m. to 6:00 p.m. At a real clinic, this would show details verified by the clinic itself.",
     "teamTitle": "Team",
     "teamBody": "Space reserved to introduce the clinic’s professionals. Their names and professional details come from, and are verified by, the clinic. This demonstration does not invent any.",
     "reviewsTitle": "Patient reviews",
@@ -874,7 +874,7 @@
       "title": "Tell us what you need",
       "body": "Write to us on WhatsApp or by email. We work with businesses, teams and individuals. If you don’t know where to start, tell us what you want to achieve and we’ll work it out together."
     },
-    "dentalTitle": "Website and WhatsApp for Dental Clinics in Lima | Lima Systems",
+    "dentalTitle": "Website and WhatsApp for Dental Clinics | Lima Systems",
     "dental": {
       "quote": "By quote",
       "terms": "Each proposal is quoted for your case. Before you hire us, you receive in writing the scope, the timeline, the total price with applicable taxes and any third-party costs or renewals.",

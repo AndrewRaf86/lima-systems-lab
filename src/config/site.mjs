@@ -2,7 +2,7 @@
 export const site = Object.freeze({
   name: 'Lima Systems', origin: 'https://limasystems.digital',
   phone: '+51 964 312 984', email: 'hello@limasystems.digital',
-  defaultLanguage: 'es', paths: Object.freeze({es:'/', en:'/en/'}),
+  defaultLanguage: 'en', paths: Object.freeze({es:'/', en:'/en/'}),
   robots: 'noindex, nofollow', complaintsUrl: null,
   projects: Object.freeze({dreamglade:'https://dreamglade.com/', atlas:'https://www.atlasjourneys.world/private-guide-lima/'})
 })

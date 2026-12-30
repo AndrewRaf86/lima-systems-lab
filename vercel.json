@@ -43,6 +43,16 @@
       "source": "/en/audit/",
       "destination": "/en/free-review/",
       "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [

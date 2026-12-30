@@ -267,7 +267,7 @@
   "dental": {
     "link": "Para clínicas dentales",
     "title": "Del mapa a la cita dental.",
-    "body": "Ayudamos a clínicas de Lima a mostrar sus servicios y recibir solicitudes de cita claras por WhatsApp. Empezamos con lo que ve una persona al buscarte desde su celular.",
+    "body": "Ayudamos a clínicas dentales a mostrar sus servicios y recibir solicitudes de cita claras por WhatsApp. Empezamos con lo que ve una persona al buscarte desde su celular.",
     "alt": "Consultorio dental ilustrativo (imagen generada con IA)",
     "demo": "Ver clínica de ejemplo",
     "free": "Pedir revisión gratis",
@@ -317,7 +317,7 @@
       "Mañana",
       "Tarde"
     ],
-    "template": "Hola, quisiera solicitar una cita en {district}. Motivo: {visit}. Turno: {time}. ¿Podrían confirmarme los horarios disponibles?",
+    "template": "Hola, quisiera solicitar una cita. Motivo: {visit}. Turno: {time}. ¿Podrían confirmarme los horarios disponibles?",
     "faqs": [
       [
         "¿Ya tengo una cita?",
@@ -337,7 +337,7 @@
       "¿Se entiende qué servicios ofrecen y cómo pedir una cita?",
       "¿Recepción distingue una solicitud de una cita confirmada?"
     ],
-    "lead": "El equipo de Lima revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
+    "lead": "Nuestro equipo revisa tu caso. Sin acceso a tus cuentas y sin datos de pacientes.",
     "demoNote": "Clínica ficticia: sin teléfono, sin reseñas y sin envío de datos.",
     "problemTitle": "Dónde se pierde una cita",
     "problems": [
@@ -507,7 +507,7 @@
       ]
     ],
     "placeTitle": "Sede y horario de ejemplo",
-    "placeBody": "Dirección ficticia en Surco, Lima. Horario de ejemplo: lunes a viernes, de 9:00 a 18:00. En una clínica real, aquí se mostrarían datos verificados por la propia clínica.",
+    "placeBody": "Dirección ficticia. Horario de ejemplo: lunes a viernes, de 9:00 a 18:00. En una clínica real, aquí se mostrarían datos verificados por la propia clínica.",
     "teamTitle": "Equipo",
     "teamBody": "Espacio reservado para presentar a los profesionales. Sus nombres y datos profesionales los aporta y verifica la clínica. Esta demostración no inventa ninguno.",
     "reviewsTitle": "Opiniones de pacientes",
@@ -874,7 +874,7 @@
       "title": "Cuéntanos qué necesitas",
       "body": "Escríbenos por WhatsApp o por correo. Atendemos a negocios, equipos y personas. Si no sabes por dónde empezar, dinos qué quieres lograr y lo vemos juntos."
     },
-    "dentalTitle": "Web y WhatsApp para clínicas dentales en Lima | Lima Systems",
+    "dentalTitle": "Web y WhatsApp para clínicas dentales | Lima Systems",
     "dental": {
       "quote": "A cotizar",
       "terms": "Cada propuesta se cotiza según tu caso. Antes de contratar recibes por escrito el alcance, el plazo, el precio total con los impuestos que correspondan y cualquier costo de terceros o renovación.",

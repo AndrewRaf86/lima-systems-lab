@@ -53,6 +53,7 @@ for (const code of ['es', 'en']) {
   const s = c.v5Simple;
   const home = site.paths[code];
   const landing = home + 'dental/';
+  const homeHref = code === 'en' ? '/' : '/es/';
   const demo = landing + 'demo/';
   const esLanding = '/dental/';
   const enLanding = '/en/dental/';
@@ -75,12 +76,11 @@ for (const code of ['es', 'en']) {
         description: d.body,
         url: site.origin + landing,
         provider: org,
-        areaServed: 'Lima, Peru',
-      },
+              },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: code === 'es' ? 'Inicio' : 'Home', item: site.origin + home },
+          { '@type': 'ListItem', position: 1, name: code === 'es' ? 'Inicio' : 'Home', item: site.origin + homeHref },
           { '@type': 'ListItem', position: 2, name: d.link, item: site.origin + landing },
         ],
       },
@@ -161,7 +161,7 @@ for (const code of ['es', 'en']) {
   <link rel="canonical" href="${esc(site.origin + landing)}">
   <link rel="alternate" hreflang="es-PE" href="${esc(site.origin + esLanding)}">
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enLanding)}">
-  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + esLanding)}">
+  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + enLanding)}">
   <meta property="og:title" content="${esc(i.dentalTitle)}">
   <meta property="og:description" content="${esc(d.body)}">
   <meta property="og:url" content="${esc(site.origin + landing)}">
@@ -184,15 +184,14 @@ for (const code of ['es', 'en']) {
   <a class="skip-link" href="#main">${esc(c.nav.skip)}</a>
   <header class="vs-header">
     <div class="vs-wrap vs-header-inner">
-      <a class="vs-brand" href="${esc(home)}">${mark}<span>LIMA SYSTEMS</span></a>
+      <a class="vs-brand" href="${esc(homeHref)}">${mark}<span>LIMA SYSTEMS</span></a>
       <nav id="vs-nav" class="vs-nav" aria-label="${esc(s.nav.services)}">
         ${navLinks.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join('')}
         <a href="#contact">${esc(s.nav.contact)}</a>
       </nav>
       <div class="vs-header-right">
         <div class="vs-lang" role="group" aria-label="${esc(c.nav.language)}">
-          <a href="${esc(esLanding)}" lang="es-PE" hreflang="es-PE" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
-          <a href="${esc(enLanding)}" lang="en" hreflang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          ${code === 'en' ? `<a href="${esc(esLanding)}" lang="es-PE" hreflang="es-PE">Español</a>` : `<a href="${esc(enLanding)}" lang="en" hreflang="en">English</a>`}
         </div>
         <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(s.nav.whatsapp)}</span></a>
         <button class="vs-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
@@ -204,8 +203,8 @@ for (const code of ['es', 'en']) {
     <section class="vs-dental-hero">
       <div class="vs-wrap">
         <div class="vs-hero-meta">
-          <span class="vs-mono vs-vermilion-text">${esc(d.link)} · ${esc(s.footer.location)}</span>
-          <a class="vs-back" href="${esc(home)}">← ${esc(i.dental.backHome)}</a>
+          <span class="vs-mono vs-vermilion-text">${esc(d.link)}</span>
+          <a class="vs-back" href="${esc(homeHref)}">← ${esc(i.dental.backHome)}</a>
         </div>
 
         <div class="vs-dental-hero-grid">
@@ -345,7 +344,6 @@ for (const code of ['es', 'en']) {
           <div class="vs-closing-meta">
             <div><span class="vs-mono vs-muted-light">${esc(s.footer.callLabel)}</span><a href="${esc(tel)}">${esc(site.phone)}</a></div>
             <div><span class="vs-mono vs-muted-light">${esc(s.footer.emailLabel)}</span><a href="${esc(emailLink)}">${esc(site.email)}</a></div>
-            <div><span class="vs-mono vs-muted-light">${esc(s.footer.locationLabel)}</span><p>${esc(s.footer.location)}</p></div>
           </div>
         </div>
       </div>
@@ -355,16 +353,16 @@ for (const code of ['es', 'en']) {
   <footer class="vs-footer">
     <div class="vs-wrap vs-footer-inner">
       <div class="vs-footer-top">
-        <a class="vs-brand vs-brand--light" href="${esc(home)}">${mark}<span>LIMA SYSTEMS</span></a>
+        <a class="vs-brand vs-brand--light" href="${esc(homeHref)}">${mark}<span>LIMA SYSTEMS</span></a>
         <div class="vs-footer-links">
-          <a href="${esc(home)}">← ${esc(i.dental.backHome)}</a>
+          <a href="${esc(homeHref)}">← ${esc(i.dental.backHome)}</a>
           <a href="${esc(demo)}">${esc(d.demo)}</a>
           <a href="${esc(code === 'es' ? '/privacidad/' : '/en/privacy/')}">${esc(code === 'es' ? 'Privacidad' : 'Privacy')}</a>
           <a href="${esc(code === 'es' ? '/terminos/' : '/en/terms/')}">${esc(code === 'es' ? 'Términos' : 'Terms')}</a>
         </div>
       </div>
       <div class="vs-footer-bottom">
-        <span>${esc(site.name)} · ${esc(s.footer.location)}</span>
+        <span>${esc(site.name)}</span>
         <details class="vs-privacy">
           <summary>${esc(c.nav.privacy)}</summary>
           <div>${c.inteligente.privacy.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
@@ -402,7 +400,7 @@ for (const code of ['es', 'en']) {
   <link rel="canonical" href="${esc(site.origin + demo)}">
   <link rel="alternate" hreflang="es-PE" href="${esc(site.origin + esDemo)}">
   <link rel="alternate" hreflang="en" href="${esc(site.origin + enDemo)}">
-  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + esDemo)}">
+  <link rel="alternate" hreflang="x-default" href="${esc(site.origin + enDemo)}">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   ${demoFontPreload}
   <link rel="stylesheet" href="/demo.css">
@@ -424,8 +422,7 @@ for (const code of ['es', 'en']) {
       </nav>
       <div class="bc-header-right">
         <div class="bc-lang" role="group" aria-label="${esc(c.nav.language)}">
-          <a href="${esc(esDemo)}" lang="es" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
-          <a href="${esc(enDemo)}" lang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          ${code === 'en' ? `<a href="${esc(esDemo)}" lang="es-PE" hreflang="es-PE">Español</a>` : `<a href="${esc(enDemo)}" lang="en" hreflang="en">English</a>`}
         </div>
         <button class="bc-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
       </div>
@@ -436,7 +433,6 @@ for (const code of ['es', 'en']) {
     <section class="bc-hero">
       <div class="bc-hero-panel">
         <div class="bc-hero-copy">
-          <p class="bc-place">${esc(d.where)} ${esc(clinic.district)}, Lima</p>
           <h1>${esc(d.demoTitle)}</h1>
           <p class="bc-hero-body">${esc(d.demoBody)}</p>
           <div class="bc-hero-actions">
@@ -444,7 +440,6 @@ for (const code of ['es', 'en']) {
             <a class="bc-link-underline" href="#services">${esc(d.servicesTitle)}</a>
           </div>
           <dl class="bc-fact-row">
-            <div><dt>${esc(d.placeTitle)}</dt><dd>${esc(clinic.district)}, Lima</dd></div>
             <div><dt>${esc(d.time)}</dt><dd>${esc(d.times.join(' / '))}</dd></div>
           </dl>
         </div>

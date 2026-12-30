@@ -102,8 +102,8 @@ export const guides = {
           h2: 'Paso 1: elige las preguntas',
           p: ['Escribe como escribiría tu cliente, no como escribirías tú. Mezcla preguntas con y sin tu nombre.'],
           ul: [
-            'Con nombre: «[tu negocio] Miraflores opiniones», «[tu negocio] horario».',
-            'Sin nombre: «¿quién ofrece traslados privados desde el aeropuerto de Lima con atención en inglés?», «clínica dental cerca de Surco con cita por WhatsApp».',
+            'Con nombre: «[tu negocio] [tu zona] opiniones», «[tu negocio] horario».',
+            'Sin nombre: «¿quién ofrece traslados privados desde el aeropuerto con atención en inglés?», «clínica dental cerca de mí con cita por WhatsApp».',
             'Una pregunta en inglés si atiendes a extranjeros.',
           ],
         },
@@ -260,7 +260,7 @@ export const guides = {
       slug: 'guias/ejemplo-revision-negocio/',
       nav: '¿Qué incluye una revisión de negocio?',
       metaTitle: 'Revisión de negocio: ejemplo ficticio | Lima Systems',
-      metaDescription: 'Qué revisamos en una revisión de negocio y cómo se ve el resultado, con un ejemplo ficticio claramente identificado de un hospedaje en Lima.',
+      metaDescription: 'Qué revisamos en una revisión de negocio y cómo se ve el resultado, con un ejemplo ficticio claramente identificado de un hospedaje.',
       h1: '¿Qué incluye una revisión de negocio?',
       lead: 'La revisión gratuita dura 20 minutos. Esta guía explica qué miramos y cómo se ve el resultado con un ejemplo inventado para ilustrar el método.',
       answer: 'Miramos cinco cosas: tu web y presencia en línea, cómo se atienden las consultas, cómo apareces en Google, qué trabajo administrativo se repite y dónde podría ayudar la IA con revisión humana. Terminas con una lista corta de pasos priorizados. La conversación inicial no es una auditoría escrita completa ni genera un contrato.',
@@ -279,7 +279,7 @@ export const guides = {
           h2: 'Ejemplo ficticio',
           box: {
             label: 'EJEMPLO FICTICIO · No es un cliente ni presenta resultados reales',
-            p: ['Hospedaje Ejemplo es un hospedaje boutique inventado en Miraflores con ocho habitaciones. Recibe consultas de viajeros por Google, por correo y por WhatsApp.'],
+            p: ['Hospedaje Ejemplo es un hospedaje boutique inventado con ocho habitaciones. Recibe consultas de viajeros por Google, por correo y por WhatsApp.'],
           },
           table: {
             head: ['Área', 'Lo que se observa', 'Primer paso sugerido'],
@@ -634,7 +634,7 @@ export const guides = {
       slug: 'en/guides/sample-business-assessment/',
       nav: 'What a business assessment includes',
       metaTitle: 'Business Assessment: A Fictional Example | Lima Systems',
-      metaDescription: 'What we look at in a business assessment and how the result reads, with a clearly labeled fictional example of a guesthouse in Lima.',
+      metaDescription: 'What we look at in a business assessment and how the result reads, with a clearly labeled fictional example of a guesthouse.',
       h1: 'What does a business assessment include?',
       lead: 'The free review takes 20 minutes. This guide explains what we look at and how the result reads, using an invented example to illustrate the method.',
       answer: 'We look at five things: your website and online presence, how inquiries are handled, how you appear on Google, which administrative work repeats and where AI could help with human review. You leave with a short prioritized list. The introductory conversation is not a full written audit and does not create a contract.',
@@ -653,7 +653,7 @@ export const guides = {
           h2: 'Fictional example',
           box: {
             label: 'FICTIONAL EXAMPLE · Not a client and not real results',
-            p: ['Hospedaje Ejemplo is an invented boutique guesthouse in Miraflores with eight rooms. It receives traveler inquiries through Google, email and WhatsApp.'],
+            p: ['Hospedaje Ejemplo is an invented boutique guesthouse with eight rooms. It receives traveler inquiries through Google, email and WhatsApp.'],
           },
           table: {
             head: ['Area', 'What is observed', 'Suggested first step'],

@@ -6,12 +6,12 @@ const pe1 = {
   quote: {
     number: 'COT-0318', date: '2027-01-11', from: 'Confecciones Ejemplo', to: 'Hotel Ficticio',
     lines: [{ code: 'A1', item: 'Polo bordado', qty: 120, price: 28 }, { code: 'A2', item: 'Casaca', qty: 40, price: 95 }, { code: 'A3', item: 'Gorro', qty: 120, price: 12.5 }],
-    delivery: '2027-02-15', services: ['Bordado de logo', 'Entrega en Lima', 'Una prueba de tallas'], payment: '50\u00a0% de adelanto y 50\u00a0% contra entrega', tax: 'Precios sin IGV',
+    delivery: '2027-02-15', services: ['Bordado de logo', 'Entrega en tienda', 'Una prueba de tallas'], payment: '50\u00a0% de adelanto y 50\u00a0% contra entrega', tax: 'Precios sin IGV',
   },
   order: {
     number: 'OC-7781', date: '2027-01-14', from: 'Hotel Ficticio', to: 'Confecciones Ejemplo',
     lines: [{ code: 'A1', item: 'Polo bordado', qty: 150, price: 28 }, { code: 'A2', item: 'Casaca', qty: 40, price: 88 }, { code: 'A3', item: 'Gorro', qty: 120, price: 12.5 }],
-    delivery: '2027-02-05', services: ['Bordado de logo', 'Entrega en Lima'], payment: 'Factura a 30 días', tax: 'Precios con IGV incluido',
+    delivery: '2027-02-05', services: ['Bordado de logo', 'Entrega en tienda'], payment: 'Factura a 30 días', tax: 'Precios con IGV incluido',
   },
 };
 const pe2 = {
@@ -75,8 +75,8 @@ export const demos = {
       lead: 'Un cliente deja un audio largo. Alguien tiene que escucharlo, anotar los datos y preguntar lo que falta. Mira cómo se vería ese trabajo ya preparado.',
       step1: '1. Elige un mensaje de ejemplo',
       samples: [
-        { label: 'Movilidad desde el aeropuerto', text: 'Hola, buenas tardes, soy Carla Quispe. Quisiera cotizar una movilidad del aeropuerto a Miraflores para cuatro personas, el viernes 15 de enero en la noche. ¿Aceptan Yape? Quedo atenta, gracias.' },
-        { label: 'Polos con logo', text: 'Buenas, soy Renzo. Necesito 120 polos con el logo de mi empresa para fin de mes. ¿Cuánto saldría? Estamos en Surco.' },
+        { label: 'Movilidad desde el aeropuerto', text: 'Hola, buenas tardes, soy Carla Quispe. Quisiera cotizar una movilidad del aeropuerto a Urubamba para cuatro personas, el viernes 15 de enero en la noche. ¿Aceptan Yape? Quedo atenta, gracias.' },
+        { label: 'Polos con logo', text: 'Buenas, soy Renzo. Necesito 120 polos con el logo de mi empresa para fin de mes. ¿Cuánto saldría? Estamos en Urubamba.' },
         { label: 'Audio con pocos datos', text: 'Hola, vi su página. Quisiera saber cuánto cuesta el servicio para el sábado. Me avisan, por favor.' },
       ],
       transcriptLabel: 'Transcripción del audio (ficticia)',
@@ -283,7 +283,7 @@ export const demos = {
     dental: {
       eyebrow: 'Demo 3 · 1 minute',
       title: 'Request a visit at a dental clinic',
-      lead: 'Brisa Clara Dental is a fictional clinic in Lima. Choose a type of visit and see how the message to the front desk is prepared.',
+      lead: 'Brisa Clara Dental is a fictional clinic. Choose a type of visit and see how the message to the front desk is prepared.',
       cta: 'Open the fictional clinic',
       more: 'See the proposal for clinics',
     },

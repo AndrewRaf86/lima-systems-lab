@@ -1,4 +1,4 @@
-// Accessible mobile navigation drawer + live Lima (PET) clock for v5-simple.
+// Accessible mobile navigation drawer for v5-simple.
 import { language } from './src/demos.mjs';
 
 const c = language((document.documentElement.lang || 'es').split('-')[0]);
@@ -49,21 +49,3 @@ if (svc) {
     if (svc.open && e.relatedTarget && !svc.contains(e.relatedTarget)) svc.open = false;
   });
 }
-
-document.querySelectorAll('[data-lima-clock]').forEach((el) => {
-  const update = () => {
-    try {
-      const now = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'America/Lima',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(new Date());
-      el.textContent = `${now} PET`;
-    } catch {
-      el.textContent = 'UTC-5';
-    }
-  };
-  update();
-  setInterval(update, 30000);
-});

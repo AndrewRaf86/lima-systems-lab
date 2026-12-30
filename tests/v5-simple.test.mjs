@@ -28,7 +28,7 @@ const file = (slug) => `${slug}index.html`;
 
 // Page inventory comes from the content modules, so a rename cannot go unnoticed.
 const slugs = {
-  home: { es: '', en: 'en/' },
+  home: { es: 'es/', en: '' },
   services: { es: 'servicios/', en: 'en/services/' },
   review: { es: core.review.es.slug, en: core.review.en.slug },
   peru: { es: core.markets.es.peru.slug, en: core.markets.en.peru.slug },
@@ -125,8 +125,8 @@ test('language switch lands on the equivalent page and hreflang pairs are recipr
       assert.ok(html.includes(`rel="canonical" href="https://limasystems.digital${l === 'es' ? es : en}"`), `${k} ${l} canonical`);
       assert.ok(html.includes(`hreflang="es-PE" href="https://limasystems.digital${es}"`), `${k} ${l} es-PE`);
       assert.ok(html.includes(`hreflang="en" href="https://limasystems.digital${en}"`), `${k} ${l} en`);
-      assert.ok(html.includes(`hreflang="x-default" href="https://limasystems.digital${es}"`), `${k} ${l} x-default`);
-      assert.ok(html.includes(`<a href="${es}" lang="es-PE"`) && html.includes(`<a href="${en}" lang="en"`), `${k} ${l} switcher`);
+      assert.ok(html.includes(`hreflang="x-default" href="https://limasystems.digital${en}"`), `${k} ${l} x-default`);
+      assert.ok(html.includes(l === 'en' ? `<a href="${es}" lang="es-PE" hreflang="es-PE">Español</a>` : `<a href="${en}" lang="en" hreflang="en">English</a>`), `${k} ${l} switcher`);
       assert.ok(html.includes(`<html lang="${l === 'es' ? 'es-PE' : 'en'}">`), `${k} ${l} lang`);
     }
   }
@@ -416,7 +416,7 @@ test('migration safety: every URL of the current production site still resolves 
   assert.ok(routes.length >= 6);
   for (const r of routes) {
     const route = r.replace(/index\.html$/, '');
-    if (redirected.has(route)) continue; // moved on purpose: covered by the redirect test above
+    if (redirected.has(route) || route === '/') continue; // moved on purpose; the root is now the English home
     const a = readFileSync(join(prod, r), 'utf8');
     const b = readFileSync(join(next, r), 'utf8'); // throws if the URL disappears
     for (const re of [/rel="canonical" href="([^"]*)"/, /name="robots" content="([^"]*)"/, /<html lang="([^"]*)"/]) {
@@ -445,7 +445,7 @@ test('social sharing tags, typographic OG image, branded 404', () => {
     assert.match(html, /property="og:image" content="https:\/\/[^"]+\.(jpg|webp)"/, f);
     assert.match(html, /property="og:locale" content="(es_PE|en_US)"/, f);
   }
-  for (const f of ['index.html', 'en/index.html', 'servicios/index.html', 'en/services/index.html']) {
+  for (const f of ['es/index.html', 'index.html', 'servicios/index.html', 'en/services/index.html']) {
     assert.match(read(f), /og-lima-systems\.jpg/, f);
   }
   const notFound = read('404.html');
@@ -567,11 +567,11 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     // Campaign tags survive without the query string reaching page_location; unsafe values are dropped.
     const config = (pg) => pg.evaluate(() => [...window.dataLayer].find((a) => a[0] === 'set')[1]);
     const camp = await ctx.newPage();
-    await camp.goto('https://limasystems.digital/en/?utm_source=Instagram&utm_medium=social&utm_campaign=launch_us');
+    await camp.goto('https://limasystems.digital/?utm_source=Instagram&utm_medium=social&utm_campaign=launch_us');
     const c1 = await config(camp);
     assert.deepEqual([c1.campaign_source, c1.campaign_medium, c1.campaign_name], ['instagram', 'social', 'launch_us']);
-    assert.equal(c1.page_location, 'https://limasystems.digital/en/');
-    await camp.goto('https://limasystems.digital/en/?utm_source=someone@example.com&utm_campaign=51999888777');
+    assert.equal(c1.page_location, 'https://limasystems.digital/');
+    await camp.goto('https://limasystems.digital/?utm_source=someone@example.com&utm_campaign=51999888777');
     const c2 = await config(camp);
     assert.ok(!('campaign_source' in c2) && !('campaign_name' in c2));
 
@@ -633,7 +633,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
         }
       });
       const p = await c.newPage();
-      await p.goto('https://limasystems.digital/en/?utm_source=google&utm_medium=cpc&utm_campaign=2027-launch');
+      await p.goto('https://limasystems.digital/?utm_source=google&utm_medium=cpc&utm_campaign=2027-launch');
       return p;
     };
     const queued = (pg) => pg.evaluate(() => (window.dataLayer || []).length);
@@ -675,7 +675,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
       }
     });
     const rej = await ctx2.newPage();
-    await rej.goto('https://limasystems.digital/');
+    await rej.goto('https://limasystems.digital/es/');
     await rej.getByRole('button', { name: 'Rechazar' }).click();
     await rej.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
     await rej.locator('main a[href^="https://wa.me/"]').first().click();
@@ -702,7 +702,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
   const google = `setTimeout(() => { if (!window['ga-disable-G-XSRCZKJMWM']) fetch('https://www.google-analytics.com/g/collect?en=page_view&dl=' + encodeURIComponent(location.href), { mode: 'no-cors' }); }, 20);`;
   const started = (p) => p.waitForFunction(() => [...(window.dataLayer || [])].some((x) => x[0] === 'event'));
   // `old` is the stored v1 answer. Every request that leaves the site is recorded and stubbed.
-  const visit = async (old, { path = '/en/', init, cookies = false } = {}) => {
+  const visit = async (old, { path = '/', init, cookies = false } = {}) => {
     const ctx = await browser.newContext({ storageState: { cookies: [], origins: old ? [{ origin, localStorage: [{ name: 'ls-analytics-v1', value: old }] }] : [] } });
     if (cookies) await ctx.addCookies(ga.map((name) => ({ name, value: 'x', domain: '.limasystems.digital', path: '/', secure: true })));
     if (init) await ctx.addInitScript(init);
@@ -741,7 +741,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
   };
   try {
     // Previous acceptance: asked again, off until the new answer.
-    for (const path of ['/', '/en/']) {
+    for (const path of ['/es/', '/']) {
       const v = await visit('yes', { path });
       assert.equal(await v.asked(), 1, 'an earlier yes is asked again');
       await silent(v, 'an earlier yes does not start analytics');
@@ -770,7 +770,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
     assert.ok((await v.queued()) > 0, 'a visitor can change a no into a yes');
 
     // New acceptance: asked once, starts, remembered.
-    v = await visit(null, { path: '/en/?utm_source=news&utm_campaign=dec&name=secretname' });
+    v = await visit(null, { path: '/?utm_source=news&utm_campaign=dec&name=secretname' });
     assert.equal(await v.asked(), 1);
     await silent(v, 'off before an answer');
     await click(v, 'Accept');
@@ -778,8 +778,8 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
     await started(v.page);
     assert.deepEqual(v.outside.map((x) => new URL(x.trim()).hostname), ['www.googletagmanager.com'], "Google's own page view with the full address is held back");
     const set = await v.page.evaluate(() => [...window.dataLayer].find((x) => x[0] === 'set')[1]);
-    assert.deepEqual([set.campaign_source, set.campaign_name, set.page_location, set.cookie_expires], ['news', 'dec', `${origin}/en/`, 7776000]);
-    assert.equal(v.page.url(), `${origin}/en/`, 'the query string is gone before Google loads');
+    assert.deepEqual([set.campaign_source, set.campaign_name, set.page_location, set.cookie_expires], ['news', 'dec', `${origin}/`, 7776000]);
+    assert.equal(v.page.url(), `${origin}/`, 'the query string is gone before Google loads');
     assert.equal(await v.page.evaluate(() => window['ga-disable-G-XSRCZKJMWM']), false);
     await v.page.reload();
     assert.equal(await v.asked(), 0);
@@ -855,7 +855,7 @@ test('every indexable page except the two home pages has valid BreadcrumbList st
   for (const f of publicPages) {
     const html = read(f);
     const crumbs = graph(html).filter((n) => n['@type'] === 'BreadcrumbList');
-    const isHome = f === 'index.html' || f === 'en/index.html';
+    const isHome = f === 'index.html' || f === 'es/index.html';
     if (isHome) {
       assert.equal(crumbs.length, 0, f);
       continue;
@@ -868,7 +868,7 @@ test('every indexable page except the two home pages has valid BreadcrumbList st
       assert.ok(it.name && it.item.startsWith('https://limasystems.digital/'), f);
     });
     assert.equal(items.at(-1).item, `https://limasystems.digital/${f.replace('index.html', '')}`, `${f} last crumb is the page itself`);
-    assert.equal(items[0].item, f.startsWith('en/') ? 'https://limasystems.digital/en/' : 'https://limasystems.digital/', f);
+    assert.equal(items[0].item, f.startsWith('en/') ? 'https://limasystems.digital/' : 'https://limasystems.digital/es/', f);
   }
 });
 
@@ -927,7 +927,7 @@ test('message demo: extracts with evidence, reports what is missing and never pr
   assert.equal(hvac.found.date.value, 'before March 15');
   assert.deepEqual(hvac.missing, ['contact']);
   const van = get('es', 0);
-  assert.deepEqual([van.found.name.value, van.found.location.value, van.found.quantity.value, van.found.payment.value], ['Carla Quispe', 'Miraflores', 'cuatro personas', 'Yape']);
+  assert.deepEqual([van.found.name.value, van.found.location.value, van.found.quantity.value, van.found.payment.value], ['Carla Quispe', 'Urubamba', 'cuatro personas', 'Yape']);
   assert.deepEqual(get('es', 1).missing, ['contact']);
   assert.ok(get('es', 2).missing.length >= 4 && get('en', 2).missing.length >= 4, 'the vague sample leaves gaps');
   assert.deepEqual(extract('', 'es').missing, REQUIRED);

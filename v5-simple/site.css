@@ -367,7 +367,7 @@ a.vs-way-card:hover { transform: translateY(-2px); background: var(--bone); }
   .vs-header-inner { gap: 8px; }
   .vs-brand { font-size: 15px; gap: 6px; letter-spacing: 0.05em; }
   .vs-brand svg { width: 22px; height: 19px; }
-  .vs-lang a { min-width: 34px; min-height: 38px; font-size: 12px; }
+  .vs-lang a { min-width: 34px; min-height: 38px; padding: 0 8px; font-size: 12px; }
   .vs-menu-btn { width: 40px; height: 40px; }
 }
 
