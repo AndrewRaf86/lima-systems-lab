@@ -1,13 +1,14 @@
 // Single contact and commercial source. Public renderers must use approvedOffers().
 export const site = Object.freeze({
   name: 'Lima Systems', origin: 'https://limasystems.digital',
-  phone: '+51 964 312 984', email: 'hello@limasystems.digital',
+  phone: '+51 964 312 984', phoneUS: '+1 347 520 6792', email: 'hello@limasystems.digital',
   defaultLanguage: 'en', paths: Object.freeze({es:'/', en:'/en/'}),
   robots: 'noindex, nofollow', complaintsUrl: null,
   projects: Object.freeze({dreamglade:'https://dreamglade.com/', atlas:'https://www.atlasjourneys.world/private-guide-lima/'})
 })
 export const digits = site.phone.replace(/\D/g,'')
 export const tel = 'tel:+' + digits
+export const digitsUS = site.phoneUS.replace(/\D/g,'')
 export const wa = 'https://wa.me/' + digits
 export const emailLink = 'mailto:' + site.email
 export const pending = 'pending approval'

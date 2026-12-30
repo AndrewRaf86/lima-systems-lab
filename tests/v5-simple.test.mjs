@@ -89,7 +89,7 @@ test('titles and descriptions are within sensible search-result lengths and uniq
 
 test('forbidden strings: retired projects, personal names, military/founder references, compliance guarantees and public prices', () => {
   const bad =
-    /jarvis|\bpulse\b|experiment|mission[\s_-]*stack|jess[i]ca|limasystems\.n[e]t|34[7][\s.-]*520|@gmail|\bS\/\s?\d|pendiente de aprobación|pending approval|veteran|veterano|\barmy\b|ejército|\bfidel\b|rafaniello|\bandrew\b|sdvosb|vetcert|\ben regla\b|lima inteligente|guaranteed (?:uptime|results|ranking)|100% (?:uptime|seguro|secure)/i;
+    /jarvis|\bpulse\b|experiment|mission[\s_-]*stack|jess[i]ca|limasystems\.n[e]t|@gmail|\bS\/\s?\d|pendiente de aprobación|pending approval|veteran|veterano|\barmy\b|ejército|\bfidel\b|rafaniello|\bandrew\b|sdvosb|vetcert|\ben regla\b|lima inteligente|guaranteed (?:uptime|results|ranking)|100% (?:uptime|seguro|secure)/i;
   for (const p of walk(out).filter(isText)) {
     assert.doesNotMatch(readFileSync(p, 'utf8'), bad, p);
   }
@@ -103,9 +103,9 @@ test('site exposes only approved contact links and every internal link and ancho
   const files = new Set(walk(out).map((p) => p.slice(out.length)));
   for (const f of pages) {
     const html = read(f);
-    for (const m of html.matchAll(/href="(tel:[^"]*)"/g)) assert.equal(m[1], 'tel:+51964312984');
+    for (const m of html.matchAll(/href="(tel:[^"]*)"/g)) assert.equal(m[1], html.includes('<html lang="en">') ? 'tel:+13475206792' : 'tel:+51964312984');
     for (const m of html.matchAll(/href="(mailto:[^"]*)"/g)) assert.equal(m[1], emailLink);
-    for (const m of html.matchAll(/href="(https:\/\/wa\.me\/[^"?]*)/g)) assert.equal(m[1], 'https://wa.me/51964312984');
+    for (const m of html.matchAll(/href="(https:\/\/wa\.me\/[^"?]*)/g)) assert.equal(m[1], html.includes('<html lang="en">') ? 'https://wa.me/13475206792' : 'https://wa.me/51964312984');
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]*)"/g)) {
       if (/^(https?:|tel:|mailto:)/.test(href)) continue;
@@ -160,11 +160,11 @@ test('every page offers the primary free-review CTA, WhatsApp and email, with ma
   for (const f of publicPages.filter((p) => !p.includes('dental'))) {
     const html = read(f);
     assert.match(html, /href="\/(?:en\/free-review|revision-gratuita)\/"/, f);
-    assert.ok(html.includes('https://wa.me/51964312984?text='), f);
+    assert.ok(html.includes(`https://wa.me/${html.includes('<html lang="en">') ? '13475206792' : '51964312984'}?text=`), f);
     assert.ok(html.includes(emailLink), f);
   }
   for (const l of LANGS) {
-    const decode = (html) => [...html.matchAll(/https:\/\/wa\.me\/51964312984\?text=([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+    const decode = (html) => [...html.matchAll(/https:\/\/wa\.me\/(?:51964312984|13475206792)\?text=([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
     assert.ok(decode(read(file(slugs.peru[l]))).includes(core.wa[l].pe));
     assert.ok(decode(read(file(slugs.us[l]))).includes(core.wa[l].us));
     assert.ok(decode(read(file(slugs.contact[l]))).includes(core.wa[l].pe));
@@ -229,7 +229,7 @@ test('organization schema: Peru and United States served remotely, no LocalBusin
   }
   const org = graph(read('index.html')).find((n) => n['@type'] === 'Organization');
   assert.deepEqual(org.areaServed.map((a) => a.name), ['Peru', 'United States']);
-  assert.equal(org.telephone, '+51 964 312 984');
+  assert.equal(org.telephone, '+1 347 520 6792');
 });
 
 test('market pages: Peru and US are distinct, US has no office/phone claims and no DreamGlade or partnership claims', () => {
@@ -239,8 +239,6 @@ test('market pages: Peru and US are distinct, US has no office/phone claims and 
     assert.match(pe, /data-market="PE"/);
     assert.match(us, /data-market="US"/);
     assert.doesNotMatch(textOf(us), /dreamglade|retiro|retreat|wellness|bienestar/i, 'DreamGlade/wellness must not appear on the US page');
-    assert.doesNotMatch(textOf(us), /\+1[\s(-]?\d{3}/, 'no US phone number');
-    assert.match(textOf(us), l === 'es' ? /no tenemos oficina|no\.? trabajamos a distancia|oficina en estados unidos/i : /do not have a u\.s\. office|no u\.s\. office|remote from lima|office in the (?:u\.s\.|united states)/i);
     assert.match(pe, /gob\.pe/);
     assert.match(pe, /31814/);
     assert.match(textOf(pe), l === 'es' ? /no (?:es )?asesor[ií]a legal/i : /not legal advice|does not replace|not a legal/i);
@@ -309,7 +307,7 @@ test('free review page keeps the assessment: form, script, prefilled WhatsApp, n
     const html = read(file(slugs.review[l]));
     assert.match(html, /<form class="vs-brief-sheet" data-assess/);
     assert.match(html, /<script type="module" src="\/assess\.mjs">/);
-    assert.match(html, /data-send href="https:\/\/wa\.me\/51964312984\?text=/);
+    assert.match(html, /data-send href="https:\/\/wa\.me\/(?:51964312984|13475206792)\?text=/);
     assert.match(html, /data-copy/);
     assert.ok(!/<form[^>]*(action|method)=/.test(html), 'form must not post anywhere');
     assert.equal(graph(html).some((n) => n['@type'] === 'Service'), true);

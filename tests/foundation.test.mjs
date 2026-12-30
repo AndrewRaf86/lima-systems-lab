@@ -102,7 +102,7 @@ test('unfinished-marker detector flags real placeholders but not the Spanish wor
 test('shared public source excludes obsolete branding, old numbers and placeholders',async()=>{
   for(const path of ['content/es.json','content/en.json','src/demos.mjs','src/config/site.mjs']){
     const s=await readFile(new URL('../'+path,import.meta.url),'utf8')
-    assert.doesNotMatch(s,/mission[\s_-]*stack|jess[i]ca|34[7]\D*520\D*6792|limasystems\.n[e]t|lorem ipsum|placeholder/i)
+    assert.doesNotMatch(s,/mission[\s_-]*stack|jess[i]ca|limasystems\.n[e]t|lorem ipsum|placeholder/i)
     assert.ok(!hasUnfinished(s),path+' contains an unfinished-work marker')
     if(!path.endsWith('site.mjs')) assert.doesNotMatch(s,/@gmail|51964312984/)
   }

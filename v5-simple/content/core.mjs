@@ -409,7 +409,7 @@ export const markets = {
       eyebrow: 'Estados Unidos',
       h1: 'Socio técnico bilingüe para negocios en Estados Unidos',
       lead: 'Ayudamos a contratistas y empresas de servicios a dar seguimiento a cotizaciones, atender clientes en español e inglés y quitar trabajo administrativo repetido, con una persona de tu equipo aprobando lo importante.',
-      answer: 'Trabajamos con empresas de Estados Unidos en seguimiento de cotizaciones, atención de consultas, páginas web, automatización de procesos e integración de IA con el software que ya usan, y en soporte técnico continuo. No tenemos oficina ni número de teléfono en Estados Unidos: nos comunicamos por videollamada, correo y WhatsApp.',
+      answer: 'Trabajamos con empresas de Estados Unidos en seguimiento de cotizaciones, atención de consultas, páginas web, automatización de procesos e integración de IA con el software que ya usan, y en soporte técnico continuo.',
       industriesTitle: 'Industrias que atendemos',
       industries: [
         { t: 'Construcción y oficios', p: 'Solicitudes de cotización desde el celular, versiones de cada cotización y seguimiento de las que siguen abiertas.' },
@@ -505,7 +505,7 @@ export const markets = {
       eyebrow: 'United States',
       h1: 'A bilingual technology partner for U.S. service businesses',
       lead: 'We help contractors and service companies follow up on estimates, serve customers in English and Spanish and cut repetitive admin work, with someone on your team approving what matters.',
-      answer: 'We work with U.S. businesses on estimate follow-up, customer inquiry handling, websites, process automation and AI integration with software you already use, plus ongoing technical support. We do not have a U.S. office or a U.S. phone number: we work by video call, email and WhatsApp.',
+      answer: 'We work with U.S. businesses on estimate follow-up, customer inquiry handling, websites, process automation and AI integration with software you already use, plus ongoing technical support.',
       industriesTitle: 'Industries we work with',
       industries: [
         { t: 'Construction and skilled trades', p: 'Estimate requests from a phone, estimate versions and follow-up on the ones still open.' },

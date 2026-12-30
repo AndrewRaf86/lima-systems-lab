@@ -2,9 +2,9 @@
 // Static output, no framework. Content lives in v5-simple/content/*.mjs (services, guides, core pages)
 // and content/*.json (shared UI strings, assessment copy, dental pages).
 // LIMA_OUT sets the output folder (default: dist/v5-simple). LIMA_PUBLISH=1 makes non-demo pages indexable.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { site, tel, emailLink, digits, wa, clinicPreview, sprintLabel } from '../src/config/site.mjs';
+import { site, tel, emailLink, digits, digitsUS, wa, clinicPreview, sprintLabel } from '../src/config/site.mjs';
 import { language } from '../src/demos.mjs';
 import { serviceOrder, offers as offerMap, services } from './content/services.mjs';
 import { guideOrder, guides } from './content/guides.mjs';
@@ -85,7 +85,8 @@ export const emailLink=${JSON.stringify(emailLink)}
 export const clinicPreview=Object.freeze(${JSON.stringify(clinicPreview)})
 export function whatsapp(copy,intent='general'){
   if(!Object.hasOwn(copy.messages,intent)) throw new RangeError('Unknown contact intent')
-  return wa+'?text='+encodeURIComponent(copy.messages[intent])
+  const base=copy.lang.startsWith('en') ? ${JSON.stringify('https://wa.me/' + digitsUS)} : wa
+  return base+'?text='+encodeURIComponent(copy.messages[intent])
 }
 `
 );
@@ -1365,4 +1366,11 @@ for (const code of LANGS) {
 }
 
 await import('./dental.mjs');
+
+// English pages show the U.S. number for calls and WhatsApp; Spanish pages keep the Peru number.
+for (const f of readdirSync(out, { recursive: true }).filter((p) => p.endsWith('.html'))) {
+  const html = readFileSync(join(out, f), 'utf8');
+  if (!html.includes('<html lang="en">')) continue;
+  writeFileSync(join(out, f), html.replaceAll(site.phone, site.phoneUS).replaceAll(digits, digitsUS));
+}
 console.log(`Built Lima Systems website into ${out}/ (${LANGS.length * indexableKeys.length} indexable URLs in sitemap)`);

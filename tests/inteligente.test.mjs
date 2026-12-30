@@ -15,11 +15,11 @@ const content={es:JSON.parse(readFileSync('content/es.json','utf8')),en:JSON.par
 before(()=>{execFileSync('node',['inteligente/build.mjs'],{env:{...process.env,LIMA_OUT:out},stdio:'pipe'})})
 
 test('no retired branding, old contact or personal data in the built site',()=>{
-  const bad=/mission[\s_-]*stack|mission[s]tack|jess[i]ca|limasystems\.n[e]t|34[7][\s.-]*520|@gmail|\+1[\s-]?34[7]/i
+  const bad=/mission[\s_-]*stack|mission[s]tack|jess[i]ca|limasystems\.n[e]t|@gmail|\+1[\s-]?34[7]/i
   for(const p of walk(out).filter(text)) assert.doesNotMatch(readFileSync(p,'utf8'),bad,p)
 })
 test('no retired branding in tracked public and config files',()=>{
-  const bad=/mission[\s_-]*stack|mission[s]tack|34[7][\s.-]*520/i
+  const bad=/mission[\s_-]*stack|mission[s]tack/i
   for(const f of ['README.md','package.json','site.webmanifest','robots.txt','sitemap.xml','favicon.svg','vercel.json','content/es.json','content/en.json','src/config/site.mjs','scripts/build-site.mjs'])
     assert.doesNotMatch(readFileSync(f,'utf8'),bad,f)
 })
