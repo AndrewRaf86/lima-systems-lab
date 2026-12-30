@@ -41,7 +41,7 @@ function setup() {
       }
       if (choice === 'yes') location.reload();
     }
-    if (choice !== 'yes' && next === 'yes') { window['ga-disable-'+id] = false; start(); }
+    if (choice !== 'yes' && next === 'yes') start();
     choice = next;
   }
   const controls = document.createElement('div');
@@ -60,7 +60,14 @@ function start() {
   function tag(){ q.push(arguments); }
   // Every event carries only the page language and market (PE, US or general). Never form values, message text or contact targets.
   const market = () => ['PE','US'].includes(document.querySelector('main')?.dataset.market) ? document.querySelector('main').dataset.market : 'general';
-  const emit = (name,params={}) => tag('event',name,{...params,language:es?'es':'en',market:market()});
+  // Google's script starts itself with the property's own settings and ignores a `config` command: it would send the
+  // full address, a second page view and one-year cookies. So it stays disabled until it has started, our values
+  // are applied with `set`, and events wait here until then.
+  let waiting = [];
+  const emit = (name,params={}) => {
+    const event = ['event',name,{...params,language:es?'es':'en',market:market()}];
+    if(waiting) waiting.push(event); else tag(...event);
+  };
   let ref;
   try { ref = new URL(document.referrer); } catch {}
   const hosts = {'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','gemini.google.com':'gemini','copilot.microsoft.com':'copilot','claude.ai':'claude'};
@@ -74,26 +81,38 @@ function start() {
   };
   const source = tagValue('utm_source');
   const ai = identify(ref?.hostname||'') || hosts[source] || (Object.values(hosts).includes(source) ? source : '');
-  const config = {
+  const settings = {
     page_location: location.origin+location.pathname, page_referrer:ref?.origin||'',
     allow_google_signals:false, allow_ad_personalization_signals:false,
-    cookie_expires:7776000, cookie_update:false, send_page_view:false
+    cookie_expires:7776000, cookie_update:false
   };
   if(source) {
-    config.campaign_source=source;
-    config.campaign_medium=tagValue('utm_medium')||'referral';
-    if(tagValue('utm_campaign')) config.campaign_name=tagValue('utm_campaign');
+    settings.campaign_source=source;
+    settings.campaign_medium=tagValue('utm_medium')||'referral';
+    if(tagValue('utm_campaign')) settings.campaign_name=tagValue('utm_campaign');
   }
-  if(ai) Object.assign(config,{campaign_source:ai,campaign_medium:'referral'});
+  if(ai) Object.assign(settings,{campaign_source:ai,campaign_medium:'referral'});
   tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   tag('js',new Date());
-  tag('config',id,config);
+  tag('set',settings);
+  // The campaign is already read above. Without its query string the address cannot carry anything typed or personal.
+  window['ga-disable-'+id] = true;
+  if(location.search) history.replaceState(history.state,'',location.pathname+location.hash);
   emit('page_view');
   if(ai) emit('ai_referral',{ai_source:ai});
   const script = document.createElement('script');
   script.async=true;
   script.referrerPolicy='origin';
   script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  script.onload = () => setTimeout(()=>{
+    let allowed;
+    try { allowed = localStorage.getItem(key)==='yes'; } catch {}
+    if(!allowed) return;
+    window['ga-disable-'+id] = false;
+    const events = waiting;
+    waiting = null;
+    events.forEach(event=>tag(...event));
+  },300);
   document.head.append(script);
   let started = false;
   let complete = false;

@@ -505,6 +505,8 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
         return route.fulfill({ status: 404, body: '' });
       }
     });
+    // Events wait until Google's script has started; this waits for the first one.
+    const started = (pg) => pg.waitForFunction(() => [...(window.dataLayer || [])].some((a) => a[0] === 'event'));
     const page = await ctx.newPage();
     await page.goto('https://limasystems.digital/en/united-states/');
     assert.equal(await page.evaluate(() => (window.dataLayer || []).length), 0, 'nothing is queued before consent');
@@ -514,6 +516,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     await page.locator('main a[href^="https://wa.me/"]').first().click();
     await page.locator('main a[href^="mailto:"]').first().click();
     await page.locator('main a[href^="tel:"]').first().click();
+    await started(page);
     const events = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => [a[1], a[2]]));
     const names = events.map((e) => e[0]);
     for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click', 'contact_click']) assert.ok(names.includes(n), n);
@@ -536,6 +539,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     assert.equal(again, 2);
     // Reloading with the stored choice starts tracking once, not twice.
     await page.reload();
+    await started(page);
     const afterReload = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1] === 'page_view').length);
     assert.equal(afterReload, 1, 'one page_view per page load');
 
@@ -548,6 +552,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     const audValue = await audience.locator('option').nth(1).getAttribute('value');
     await goal.selectOption(goalValue);
     await audience.selectOption(audValue);
+    await started(es);
     const aEvents = await es.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => [a[1], a[2]]));
     const aNames = aEvents.map((e) => e[0]);
     assert.ok(aNames.includes('assessment_start') && aNames.includes('assessment_complete'), aNames.join());
@@ -560,7 +565,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     assert.equal(aAgain.filter((n) => n === 'assessment_start').length, 1);
     assert.equal(aAgain.filter((n) => n === 'assessment_complete').length, 1);
     // Campaign tags survive without the query string reaching page_location; unsafe values are dropped.
-    const config = (pg) => pg.evaluate(() => [...window.dataLayer].find((a) => a[0] === 'config')[2]);
+    const config = (pg) => pg.evaluate(() => [...window.dataLayer].find((a) => a[0] === 'set')[1]);
     const camp = await ctx.newPage();
     await camp.goto('https://limasystems.digital/en/?utm_source=Instagram&utm_medium=social&utm_campaign=launch_us');
     const c1 = await config(camp);
@@ -591,6 +596,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
       await d.locator('.vs-finding').nth(k).locator('button').first().click();
     }
     assert.equal(await d.locator('[data-summary]').isVisible(), true);
+    await started(dm);
     const dEvents = await demoEvents();
     assert.deepEqual(dEvents.map(([name, p]) => `${name}:${p.demo}`), ['demo_start:voice', 'demo_complete:voice', 'demo_start:docs', 'demo_complete:docs']);
     for (const [, p] of dEvents) assert.deepEqual(Object.keys(p).sort(), ['demo', 'language', 'market']);
@@ -692,6 +698,9 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
   const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
   const origin = 'https://limasystems.digital';
   const ga = ['_ga', '_ga_XSRCZKJMWM'];
+  // Behaves like Google's real script: it starts itself and sends the full address unless it is disabled, whatever `config` says.
+  const google = `setTimeout(() => { if (!window['ga-disable-G-XSRCZKJMWM']) fetch('https://www.google-analytics.com/g/collect?en=page_view&dl=' + encodeURIComponent(location.href), { mode: 'no-cors' }); }, 20);`;
+  const started = (p) => p.waitForFunction(() => [...(window.dataLayer || [])].some((x) => x[0] === 'event'));
   // `old` is the stored v1 answer. Every request that leaves the site is recorded and stubbed.
   const visit = async (old, { path = '/en/', init, cookies = false } = {}) => {
     const ctx = await browser.newContext({ storageState: { cookies: [], origins: old ? [{ origin, localStorage: [{ name: 'ls-analytics-v1', value: old }] }] : [] } });
@@ -704,6 +713,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
       if (u.hostname !== 'limasystems.digital') {
         outside.push(`${q.url()} ${q.postData() || ''}`);
         // A page for WhatsApp, so that a link that opens really creates a tab.
+        if (u.hostname === 'www.googletagmanager.com') return route.fulfill({ status: 200, contentType: 'text/javascript', body: google });
         return route.fulfill(u.hostname === 'wa.me' ? { status: 200, contentType: 'text/html', body: 'ok' } : { status: 204, body: '' });
       }
       const target = join(pub, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
@@ -760,12 +770,17 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
     assert.ok((await v.queued()) > 0, 'a visitor can change a no into a yes');
 
     // New acceptance: asked once, starts, remembered.
-    v = await visit(null);
+    v = await visit(null, { path: '/en/?utm_source=news&utm_campaign=dec&name=secretname' });
     assert.equal(await v.asked(), 1);
     await silent(v, 'off before an answer');
     await click(v, 'Accept');
     await v.page.waitForTimeout(100);
-    assert.deepEqual(v.outside.map((x) => new URL(x.trim()).hostname), ['www.googletagmanager.com']);
+    await started(v.page);
+    assert.deepEqual(v.outside.map((x) => new URL(x.trim()).hostname), ['www.googletagmanager.com'], "Google's own page view with the full address is held back");
+    const set = await v.page.evaluate(() => [...window.dataLayer].find((x) => x[0] === 'set')[1]);
+    assert.deepEqual([set.campaign_source, set.campaign_name, set.page_location, set.cookie_expires], ['news', 'dec', `${origin}/en/`, 7776000]);
+    assert.equal(v.page.url(), `${origin}/en/`, 'the query string is gone before Google loads');
+    assert.equal(await v.page.evaluate(() => window['ga-disable-G-XSRCZKJMWM']), false);
     await v.page.reload();
     assert.equal(await v.asked(), 0);
     assert.ok((await v.queued()) > 0);
@@ -810,6 +825,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
     for (const button of ['left', 'middle']) for (const s of ['https://wa.me', 'mailto:', 'tel:']) await p.locator(`main a[href^="${s}"]`).first().click({ button });
     await p.waitForTimeout(200);
     assert.deepEqual(await p.evaluate(() => window.seen), [], 'contact addresses and prefilled messages are not visible to later listeners');
+    await started(p);
     const sent = await p.evaluate(() => JSON.stringify([...window.dataLayer].map((x) => [...x])));
     assert.match(sent, /contact_click/);
     for (const x of [sent, ...v.outside.filter((u) => !u.startsWith('https://wa.me/'))]) assert.doesNotMatch(x, /secret|713|555|houston|two fans|@|text=/i);
@@ -823,6 +839,7 @@ test('analytics consent v2: earlier yes is asked again, earlier no is kept, and 
     assert.ok(popup, 'the WhatsApp link opens');
     await r.page.waitForTimeout(100);
     assert.ok(r.outside.some((u) => u.startsWith('https://wa.me/51964312984?text=')), 'WhatsApp receives the message the visitor chose to open');
+    await started(r.page);
     for (const [, params] of await r.page.evaluate(() => [...window.dataLayer].filter((x) => x[0] === 'event').map((x) => [x[1], x[2]]))) {
       assert.deepEqual(Object.keys(params).filter((k) => !['language', 'market', 'method'].includes(k)), []);
     }
