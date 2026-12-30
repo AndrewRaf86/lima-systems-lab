@@ -143,7 +143,7 @@ for (const code of ['es', 'en']) {
           </div>
         </div>
         <div class="vs-plan-foot">
-          <a class="vs-btn ${featured ? 'vs-btn--vermilion' : 'vs-btn--black'} vs-btn--full" href="${esc(whatsapp(c, id))}">${chatIcon}<span>${esc(d.talk)}</span></a>
+          <a class="vs-btn ${featured ? 'vs-btn--vermilion' : 'vs-btn--black'} vs-btn--full" data-consult href="${esc(whatsapp(c, id))}">${chatIcon}<span>${esc(d.talk)}</span></a>
         </div>
       </article>`;
     })
@@ -194,7 +194,7 @@ for (const code of ['es', 'en']) {
           <a href="${esc(esLanding)}" lang="es-PE" hreflang="es-PE" ${code === 'es' ? 'aria-current="page"' : ''}>ES</a>
           <a href="${esc(enLanding)}" lang="en" hreflang="en" ${code === 'en' ? 'aria-current="page"' : ''}>EN</a>
         </div>
-        <a class="vs-btn vs-btn--vermilion vs-hide-sm" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(s.nav.whatsapp)}</span></a>
+        <a class="vs-btn vs-btn--vermilion vs-hide-sm" data-consult href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(s.nav.whatsapp)}</span></a>
         <button class="vs-menu-btn" type="button" id="toggle" aria-controls="vs-nav" aria-expanded="false" aria-label="${esc(c.nav.menu)}">${menuIcon}</button>
       </div>
     </div>
@@ -214,7 +214,7 @@ for (const code of ['es', 'en']) {
             <p class="vs-hero-body">${esc(d.body)}</p>
             <p class="vs-dental-lead">${esc(d.lead)}</p>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
+              <a class="vs-btn vs-btn--vermilion vs-btn--lg" data-consult href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
               <a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} →</a>
             </div>
             <p class="vs-dental-note">${esc(d.demoNote)}</p>
@@ -284,7 +284,7 @@ for (const code of ['es', 'en']) {
           <h2>${esc(d.quoteTitle)}</h2>
           <p class="vs-body-p">${esc(d.quoteBody)}</p>
           <div class="vs-actions">
-            <a class="vs-btn vs-btn--black" href="${esc(whatsapp(c, 'quoteDental'))}">${chatIcon}<span>${esc(d.quoteCta)}</span></a>
+            <a class="vs-btn vs-btn--black" data-consult href="${esc(whatsapp(c, 'quoteDental'))}">${chatIcon}<span>${esc(d.quoteCta)}</span></a>
           </div>
         </article>
 
@@ -292,7 +292,7 @@ for (const code of ['es', 'en']) {
           <h2>${esc(d.support.title)}</h2>
           <p class="vs-body-p">${esc(i.dental.supportBody)}</p>
           <div class="vs-actions">
-            <a class="vs-btn vs-btn--line" href="${esc(whatsapp(c, 'supportDental'))}">${chatIcon}<span>${esc(d.support.cta)}</span></a>
+            <a class="vs-btn vs-btn--line" data-consult href="${esc(whatsapp(c, 'supportDental'))}">${chatIcon}<span>${esc(d.support.cta)}</span></a>
           </div>
         </article>
       </div>
@@ -338,7 +338,7 @@ for (const code of ['es', 'en']) {
           <div>
             <p class="vs-dark-lead">${esc(d.finalBody)}</p>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
+              <a class="vs-btn vs-btn--vermilion vs-btn--lg" data-consult href="${esc(whatsapp(c, 'freeDental'))}">${chatIcon}<span>${esc(d.free)}</span></a>
               <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(demo)}">${esc(d.demo)} →</a>
             </div>
           </div>

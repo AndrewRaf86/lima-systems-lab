@@ -9,6 +9,11 @@ import { emailLink } from '../src/config/site.mjs';
 import { serviceOrder, services } from '../v5-simple/content/services.mjs';
 import { guideOrder, guides } from '../v5-simple/content/guides.mjs';
 import * as core from '../v5-simple/content/core.mjs';
+import { demos } from '../v5-simple/content/demos.mjs';
+import { sprint } from '../v5-simple/content/sprint.mjs';
+import { extract, reply, REQUIRED } from '../v5-simple/demos/voice.mjs';
+import { compare } from '../v5-simple/demos/docs.mjs';
+import { sprintLabel, sprintPrice } from '../src/config/site.mjs';
 
 const out = mkdtempSync(join(tmpdir(), 'lima-v5s-'));
 const read = (p) => readFileSync(join(out, p), 'utf8');
@@ -35,6 +40,8 @@ const slugs = {
   terms: { es: core.legal.es.terms.slug, en: core.legal.en.terms.slug },
   guides: { es: guides.es.index.slug, en: guides.en.index.slug },
   dental: { es: 'dental/', en: 'en/dental/' },
+  demos: { es: demos.es.slug, en: demos.en.slug },
+  sprint: { es: sprint.es.slug, en: sprint.en.slug },
   ...Object.fromEntries(serviceOrder.map((id) => [`svc-${id}`, { es: services.es[id].slug, en: services.en[id].slug }])),
   ...Object.fromEntries(guideOrder.map((id) => [`guide-${id}`, { es: guides.es[id].slug, en: guides.en[id].slug }])),
 };
@@ -50,10 +57,10 @@ before(() => {
   execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: out, LIMA_PUBLISH: '' }, stdio: 'pipe' });
 });
 
-test('site builds every bilingual route (50 public + 2 demo) with noindex outside publish, single h1, and valid metadata', () => {
+test('site builds every bilingual route (54 public + 2 demo) with noindex outside publish, single h1, and valid metadata', () => {
   const titles = new Set();
-  assert.equal(publicPages.length, 50);
-  assert.equal(new Set(pages).size, 52);
+  assert.equal(publicPages.length, 54);
+  assert.equal(new Set(pages).size, 56);
   for (const f of pages) {
     const html = read(f);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
@@ -125,11 +132,17 @@ test('language switch lands on the equivalent page and hreflang pairs are recipr
   }
 });
 
-test('home page: approved typographic hero, human-approval workflow, markets and four commercial offers', () => {
+test('home page: problem-led hero, measurable problems, demos, human-approval workflow, markets and four commercial offers', () => {
   for (const l of LANGS) {
     const html = read(file(slugs.home[l]));
-    const want = l === 'es' ? 'IA que funciona. Personas que responden.' : 'AI that works. People who take responsibility.';
-    assert.ok(html.includes(`<h1 class="vs-display">${want}</h1>`), l);
+    assert.ok(html.includes(`<h1 class="vs-display">${core.home[l].h1}</h1>`), l);
+    // The human-responsibility line stays on the page, in the hero and in the principles band.
+    assert.ok(html.split('</h1>')[0].includes(l === 'es' ? 'IA que funciona. Personas que responden.' : 'AI that works. People who take responsibility.'));
+    assert.ok(html.includes(core.home[l].principleTitle));
+    const problems = html.split('id="problems"')[1].split('</section>')[0];
+    assert.equal((problems.match(/<li>/g) || []).length, 5);
+    assert.equal((problems.match(/class="vs-problem-measure"/g) || []).length, 5);
+    for (const d of core.home[l].demos) assert.ok(html.includes(`href="/${demos[l].slug}#${d.a}"`) && read(file(demos[l].slug)).includes(`id="${d.a}"`), d.a);
     assert.doesNotMatch(html, /<img\b/, 'home hero is typographic: no stock or AI image');
     assert.equal((html.match(/<li class="is-human">/g) || []).length, 1);
     assert.equal((html.match(/class="vs-flow-n"/g) || []).length, 5);
@@ -296,7 +309,7 @@ test('free review page keeps the assessment: form, script, prefilled WhatsApp, n
     const html = read(file(slugs.review[l]));
     assert.match(html, /<form class="vs-brief-sheet" data-assess/);
     assert.match(html, /<script type="module" src="\/assess\.mjs">/);
-    assert.match(html, /data-send href="https:\/\/wa\.me\/51964312984\?text=/);
+    assert.match(html, /data-send data-consult href="https:\/\/wa\.me\/51964312984\?text=/);
     assert.match(html, /data-copy/);
     assert.ok(!/<form[^>]*(action|method)=/.test(html), 'form must not post anywhere');
     assert.equal(graph(html).some((n) => n['@type'] === 'Service'), true);
@@ -328,16 +341,16 @@ test('guides: six indexable bilingual guides with Article and FAQ schema, a labe
   assert.match(read(file(guides.en['quotes-us'].slug)), /data-market="US"/);
 });
 
-test('publish build: sitemap lists 50 public URLs with hreflang alternates, matches canonicals, and the demo stays noindex', () => {
+test('publish build: sitemap lists 54 public URLs with hreflang alternates, matches canonicals, and the demo stays noindex', () => {
   const pub = mkdtempSync(join(tmpdir(), 'lima-v5pub-'));
   execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: pub, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
   const sitemap = readFileSync(join(pub, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 50);
-  assert.equal(new Set(locs).size, 50);
-  assert.equal((sitemap.match(/hreflang="es-PE"/g) || []).length, 50);
-  assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 50);
-  assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 50);
+  assert.equal(locs.length, 54);
+  assert.equal(new Set(locs).size, 54);
+  assert.equal((sitemap.match(/hreflang="es-PE"/g) || []).length, 54);
+  assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 54);
+  assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 54);
   assert.ok(locs.every((u) => u.startsWith('https://limasystems.digital/')));
   assert.ok(!locs.some((u) => u.includes('/demo/')));
   for (const u of locs) {
@@ -453,7 +466,7 @@ test('GA4 only ships on public pages, waits for consent, and the six conversion 
   assert.match(js, /if .*choice.*yes.*start/);
   assert.match(js, /navigator\.globalPrivacyControl/);
   assert.doesNotMatch(js, /form\.elements|innerText|location\.href|link_url|\.value\b/);
-  for (const key of ['free_review_cta_click', 'assessment_start', 'assessment_complete', 'whatsapp_click', 'email_click', 'phone_click', 'ai_referral']) {
+  for (const key of ['free_review_cta_click', 'assessment_start', 'assessment_complete', 'whatsapp_click', 'email_click', 'phone_click', 'ai_referral', 'consultation_request', 'service_engagement']) {
     assert.ok(js.includes(`'${key}'`), key);
   }
   assert.match(js, /\{\.\.\.params,language:es\?'es':'en',market:market\(\)\}/);
@@ -501,7 +514,7 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     await page.locator('main a[href^="tel:"]').first().click();
     const events = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => [a[1], a[2]]));
     const names = events.map((e) => e[0]);
-    for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click']) assert.ok(names.includes(n), n);
+    for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click', 'consultation_request']) assert.ok(names.includes(n), n);
     for (const [, params] of events) {
       assert.equal(params.language, 'en');
       assert.equal(params.market, 'US');
@@ -512,7 +525,9 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     for (const n of ['page_view', 'free_review_cta_click', 'whatsapp_click', 'email_click', 'phone_click']) {
       assert.equal(names.filter((x) => x === n).length, 1, `${n} fires exactly once`);
     }
-    assert.equal(names.length, 5, `no unexpected events: ${names.join()}`);
+    // WhatsApp and email each count once as a consultation request; phone and the review link do not.
+    assert.equal(names.filter((x) => x === 'consultation_request').length, 2);
+    assert.equal(names.length, 7, `no unexpected events: ${names.join()}`);
     // A second click on the same link is a second, single event.
     await page.locator('main a[href^="https://wa.me/"]').first().click();
     const again = await page.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1] === 'whatsapp_click').length);
@@ -542,6 +557,55 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
     const aAgain = await es.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event').map((a) => a[1]));
     assert.equal(aAgain.filter((n) => n === 'assessment_start').length, 1);
     assert.equal(aAgain.filter((n) => n === 'assessment_complete').length, 1);
+    // Campaign tags survive without the query string reaching page_location; unsafe values are dropped.
+    const config = (pg) => pg.evaluate(() => [...window.dataLayer].find((a) => a[0] === 'config')[2]);
+    const camp = await ctx.newPage();
+    await camp.goto('https://limasystems.digital/en/?utm_source=Instagram&utm_medium=social&utm_campaign=launch_us');
+    const c1 = await config(camp);
+    assert.deepEqual([c1.campaign_source, c1.campaign_medium, c1.campaign_name], ['instagram', 'social', 'launch_us']);
+    assert.equal(c1.page_location, 'https://limasystems.digital/en/');
+    await camp.goto('https://limasystems.digital/en/?utm_source=someone@example.com&utm_campaign=51999888777');
+    const c2 = await config(camp);
+    assert.ok(!('campaign_source' in c2) && !('campaign_name' in c2));
+
+    // Demos: started and finished once each, with the demo name only.
+    const dm = await ctx.newPage();
+    const demoEvents = () => dm.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1].startsWith('demo_')).map((a) => [a[1], a[2]]));
+    await dm.goto('https://limasystems.digital/en/demos/');
+    const v = dm.locator('[data-demo="voice"]');
+    await v.locator('[data-transcript]').fill('My name is Private Person, call 555 010 0199');
+    await v.locator('[data-run]').click();
+    assert.equal(await v.locator('[data-copy]').isDisabled(), true, 'copy waits for human approval');
+    await v.locator('[data-approve]').check();
+    assert.equal(await v.locator('[data-copy]').isEnabled(), true);
+    await v.locator('[data-draft]').fill('changed');
+    assert.equal(await v.locator('[data-copy]').isDisabled(), true, 'an edit needs a new approval');
+    const d = dm.locator('[data-demo="docs"]');
+    await d.locator('[data-run]').click();
+    const n = await d.locator('.vs-finding').count();
+    assert.ok(n >= 5);
+    for (let k = 0; k < n; k++) {
+      assert.equal(await d.locator('[data-summary]').isVisible(), false, 'no summary until every difference is decided');
+      await d.locator('.vs-finding').nth(k).locator('button').first().click();
+    }
+    assert.equal(await d.locator('[data-summary]').isVisible(), true);
+    const dEvents = await demoEvents();
+    assert.deepEqual(dEvents.map(([name, p]) => `${name}:${p.demo}`), ['demo_start:voice', 'demo_complete:voice', 'demo_start:docs', 'demo_complete:docs']);
+    for (const [, p] of dEvents) assert.deepEqual(Object.keys(p).sort(), ['demo', 'language', 'market']);
+    assert.doesNotMatch(await dm.evaluate(() => JSON.stringify([...window.dataLayer].map((a) => [...a]))), /Private|555/);
+
+    // Service engagement: once, only after 30 visible seconds and half the page.
+    const sp = await ctx.newPage();
+    await sp.clock.install();
+    await sp.goto('https://limasystems.digital/en/services/ai-training/');
+    const engaged = () => sp.evaluate(() => [...window.dataLayer].filter((a) => a[0] === 'event' && a[1] === 'service_engagement').map((a) => a[2]));
+    await sp.clock.runFor(31000);
+    assert.equal((await engaged()).length, 0, 'time alone is not engagement');
+    await sp.evaluate(() => { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); });
+    await sp.waitForFunction(() => scrollY > 0);
+    await sp.clock.runFor(5000);
+    assert.deepEqual(await engaged(), [{ service: 'training', language: 'en', market: 'general' }]);
+
     // Declining consent in a fresh context queues nothing, even after clicking links.
     const ctx2 = await browser.newContext();
     await ctx2.route('**/*', (route) => {
@@ -631,4 +695,92 @@ test('service, guide, market, about and dental pages have a free-review CTA and 
     check('dental', { svc: 2 });
     assert.ok(read(file(slugs.about[l])).includes(`href="${route('guides', l)}"`), 'about links to guides');
   }
+});
+
+test('message demo: extracts with evidence, reports what is missing and never promises price or availability', () => {
+  const get = (l, k) => extract(demos[l].voice.samples[k].text, l);
+  const hvac = get('en', 0);
+  assert.equal(hvac.found.name.value, 'Mark Ellison');
+  assert.equal(hvac.found.location.value, 'Houston');
+  assert.equal(hvac.found.quantity.value, 'two rooftop air conditioning units');
+  assert.equal(hvac.found.date.value, 'before March 15');
+  assert.deepEqual(hvac.missing, ['contact']);
+  const van = get('es', 0);
+  assert.deepEqual([van.found.name.value, van.found.location.value, van.found.quantity.value, van.found.payment.value], ['Carla Quispe', 'Miraflores', 'cuatro personas', 'Yape']);
+  assert.deepEqual(get('es', 1).missing, ['contact']);
+  assert.ok(get('es', 2).missing.length >= 4 && get('en', 2).missing.length >= 4, 'the vague sample leaves gaps');
+  assert.deepEqual(extract('', 'es').missing, REQUIRED);
+  assert.deepEqual(extract('We are open in March', 'en').found.location, null);
+  assert.equal(extract('Escríbeme a ana@example.com', 'es').found.contact.value, 'ana@example.com');
+  for (const l of LANGS) {
+    for (const s of demos[l].voice.samples) {
+      const r = extract(s.text, l);
+      for (const f of Object.values(r.found).filter(Boolean)) {
+        assert.ok(s.text.includes(f.value), `${f.value} is a verbatim quote`);
+        assert.ok(s.text.includes(f.source.replace(/…/g, '')), 'evidence is verbatim');
+      }
+      const draft = reply(r, demos[l].voice.reply);
+      assert.doesNotMatch(draft, /\{v\}|undefined|null/);
+      for (const id of r.missing) assert.ok(draft.includes(demos[l].voice.reply.questions[id]));
+    }
+  }
+  // Replacement patterns in visitor text are treated as plain text; long input stays bounded and fast.
+  assert.ok(reply(extract("I need $& and $' today", 'en'), demos.en.voice.reply).includes("$& and $'"));
+  const t0 = Date.now();
+  for (const l of LANGS) extract('Aa '.repeat(20000), l);
+  assert.ok(Date.now() - t0 < 500);
+});
+
+test('document demo: differences are computed for quantity, price, date, services and payment, with references on both sides', () => {
+  for (const l of LANGS) {
+    const { ui, scenarios } = demos[l].docs;
+    for (const s of scenarios) {
+      const r = compare(s, l, ui);
+      const types = new Set(r.findings.map((f) => f.type));
+      for (const type of ['quantity', 'price', 'service', 'payment']) assert.ok(types.has(type), `${s.label} ${type}`);
+      for (const f of r.findings) {
+        assert.ok(ui.places[f.at] || s.quote.lines.some((x) => x.code === f.at), f.at);
+        assert.ok(ui.types[f.type] && f.quote !== f.order);
+      }
+      assert.deepEqual(compare({ quote: s.quote, order: s.quote }, l, ui).findings, [], 'identical documents have no differences');
+    }
+    assert.ok(compare(scenarios[0], l, ui).findings.some((f) => f.type === 'date'));
+  }
+  const us = compare(demos.en.docs.scenarios[0], 'en', demos.en.docs.ui);
+  assert.equal(us.quoteTotal, 2 * 4850 + 12 * 18.5 + 2 * 145);
+  assert.equal(us.orderTotal, 2 * 4650 + 20 * 18.5 + 2 * 145);
+});
+
+test('demos page: fictional label, no network calls or storage, and a link to the dental demo', () => {
+  for (const l of LANGS) {
+    const html = read(file(demos[l].slug));
+    assert.match(html, /vs-box--fictional/);
+    assert.equal((html.match(/class="vs-doc-stamp"/g) || []).length, 2);
+    assert.ok(html.includes(`href="${l === 'es' ? '/dental/demo/' : '/en/dental/demo/'}"`));
+    assert.ok(html.includes('<noscript>'));
+  }
+  for (const f of ['page.mjs', 'voice.mjs', 'docs.mjs']) assert.doesNotMatch(read(`demos-js/${f}`), /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|https?:/);
+});
+
+test('sprint: scope is explicit and the proposed price stays off the site until the owner approves it', () => {
+  assert.equal(sprintPrice.status, 'pending approval');
+  assert.deepEqual([sprintPrice.usd, sprintPrice.pen], [null, null], 'this repository is public: no unapproved figures');
+  assert.equal(sprintLabel('es'), null);
+  assert.match(sprintLabel('en', { usd: 111, pen: 222, status: 'approved' }), /111.*222/);
+  for (const p of walk(out).filter(isText)) assert.doesNotMatch(readFileSync(p, 'utf8'), /sprintPrice|sprintLabel/, p);
+  for (const l of LANGS) {
+    const html = read(file(sprint[l].slug));
+    const S = sprint[l];
+    for (const t of [...S.included, ...S.not, S.pricePending]) assert.ok(textOf(html).includes(t), t);
+    assert.doesNotMatch(html, /"offers"|priceCurrency/);
+    for (const key of ['home', 'services', 'peru', 'us']) assert.ok(read(file(slugs[key][l])).includes(`href="/${S.slug}"`), `${key} links to the sprint`);
+  }
+});
+
+test('AI training and consulting cover responsible use, company accounts, admin automation, evaluation and handover', () => {
+  const need = {
+    es: { training: [/uso responsable/i, /cuentas de la empresa/i, /automatización administrativa/i, /al salir/i], consulting: [/cómo evaluamos un proceso/i, /cuentas, accesos y traspaso/i, /automatización administrativa/i] },
+    en: { training: [/responsible use/i, /company accounts/i, /administrative automation/i, /leaving:/i], consulting: [/how we evaluate a workflow/i, /accounts, access and handover/i, /administrative automation/i] },
+  };
+  for (const l of LANGS) for (const id of ['training', 'consulting']) for (const re of need[l][id]) assert.match(textOf(read(file(services[l][id].slug))), re);
 });

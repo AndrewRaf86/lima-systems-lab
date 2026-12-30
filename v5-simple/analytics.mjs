@@ -55,13 +55,25 @@ function start() {
   try { ref = new URL(document.referrer); } catch {}
   const hosts = {'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','gemini.google.com':'gemini','copilot.microsoft.com':'copilot','claude.ai':'claude'};
   const identify = h => Object.entries(hosts).find(([k])=>h===k || h.endsWith('.'+k))?.[1];
-  const source = (new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
+  // page_location drops the query string, so campaign tags are passed on explicitly. Only short tag-like
+  // values are accepted: an email address, a phone number or free text placed in a link is discarded.
+  const query = new URLSearchParams(location.search);
+  const tagValue = name => {
+    const v = (query.get(name)||'').trim().toLowerCase();
+    return /^[a-z][a-z0-9_.-]{0,39}$/.test(v) && !/\d{7}/.test(v) ? v : '';
+  };
+  const source = tagValue('utm_source');
   const ai = identify(ref?.hostname||'') || hosts[source] || (Object.values(hosts).includes(source) ? source : '');
   const config = {
     page_location: location.origin+location.pathname, page_referrer:ref?.origin||'',
     allow_google_signals:false, allow_ad_personalization_signals:false,
     cookie_expires:7776000, cookie_update:false, send_page_view:false
   };
+  if(source) {
+    config.campaign_source=source;
+    config.campaign_medium=tagValue('utm_medium')||'referral';
+    if(tagValue('utm_campaign')) config.campaign_name=tagValue('utm_campaign');
+  }
   if(ai) Object.assign(config,{campaign_source:ai,campaign_medium:'referral'});
   tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   tag('js',new Date());
@@ -92,11 +104,34 @@ function start() {
     }
     if(touched.size===2) finish();
   });
+  // Demos report only which demo and whether it started or finished.
+  const demo = (name,step) => {
+    if(['voice','docs','dental'].includes(name) && ['start','complete'].includes(step)) emit('demo_'+step,{demo:name});
+  };
+  document.addEventListener('ls:demo',({detail})=>demo(detail?.demo,detail?.step));
+  // Service engagement: once per page, after 30 visible seconds and half of the page scrolled.
+  const service = document.querySelector('main')?.dataset.service;
+  if(/^[a-z]{2,20}$/.test(service||'')) {
+    let seconds = 0;
+    let deep = false;
+    const timer = setInterval(()=>{ if(!document.hidden) seconds++; check(); },1000);
+    const scrolled = () => { if((scrollY+innerHeight)/document.documentElement.scrollHeight>=.5) deep=true; check(); };
+    const check = () => {
+      if(seconds<30 || !deep) return;
+      clearInterval(timer);
+      removeEventListener('scroll',scrolled);
+      emit('service_engagement',{service});
+    };
+    addEventListener('scroll',scrolled,{passive:true});
+  }
   document.addEventListener('click',({target})=>{
     if(target.closest('[data-assess] [data-copy], [data-assess] [data-send]')) finish();
     const link=target.closest('a[href]');
     if(!link) return;
     if(link.origin===location.origin && ['/revision-gratuita/','/en/free-review/'].includes(link.pathname)) emit('free_review_cta_click');
+    if(link.origin===location.origin && ['/dental/demo/','/en/dental/demo/'].includes(link.pathname)) demo('dental','start');
+    // A consultation request is a click on a contact link marked in the page. It does not prove that a message was sent.
+    if(link.hasAttribute('data-consult')) emit('consultation_request');
     if(link.hostname==='wa.me' || link.hostname==='api.whatsapp.com') emit('whatsapp_click');
     else if(link.protocol==='mailto:') emit('email_click');
     else if(link.protocol==='tel:') emit('phone_click');
