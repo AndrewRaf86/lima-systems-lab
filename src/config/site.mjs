@@ -18,7 +18,7 @@ export const offers = Object.freeze([
   ['system',2800,'from'], ['training',1500,'from'], ['automation',1200,'from'],
   ['support',350,'monthlyFrom'], ['custom',null,'quote']
 ].map(([id,pen,kind],i)=>Object.freeze({id,pen,kind,featured:i<3,status:pending})))
-// Business Improvement Sprint. Owner proposal: nothing renders while status is pending.
+// Business Improvement Package. Prices stay hidden (owner decision): nothing renders while status is pending.
 export const sprintPrice = Object.freeze({usd:null,pen:null,status:pending})
 export function sprintLabel(code,p=sprintPrice){
   if(p.status!=='approved') return null

@@ -7,7 +7,7 @@ Static, bilingual website (Peruvian Spanish at `/`, US English at `/en/`), gener
 - `v5-simple/content/core.mjs`: home, services overview, free review, Peru and US pages, projects, about, contact, privacy, terms, footer, UI labels, prefilled WhatsApp texts.
 - `v5-simple/content/services.mjs`: the seven service pages (websites, Google and AI visibility, automation, custom software, monthly AI support, AI consulting, AI training) and the four commercial offers.
 - `v5-simple/content/demos.mjs`: copy and fictional data for `/demostraciones/` and `/en/demos/`. `v5-simple/demos/voice.mjs` and `docs.mjs` hold the rules (pure functions, unit tested); `page.mjs` is the page behaviour. Served from `/demos-js/`.
-- `v5-simple/content/sprint.mjs`: the Business Improvement Sprint page (`/servicios/sprint-de-mejora/`, `/en/services/improvement-sprint/`).
+- `v5-simple/content/sprint.mjs`: the Business Improvement Package / Paquete de Mejora Empresarial page. The addresses and the internal key keep the earlier word "sprint" (`/servicios/sprint-de-mejora/`, `/en/services/improvement-sprint/`).
 - `v5-simple/content/guides.mjs`: the six educational guides.
 - `v5-simple/dental.mjs`: dental proposal page and the fictional Brisa Clara Dental demo (always `noindex`).
 - `v5-simple/site.css`, `nav.mjs`, `analytics.mjs`, `inteligente/assess.mjs` (free review form).
@@ -15,8 +15,8 @@ Static, bilingual website (Peruvian Spanish at `/`, US English at `/en/`), gener
 - `inteligente/`: the previous site, kept only for rollback.
 
 ## Rules the content follows
-- Sprint price: the proposed figures are not in this repository because it is public. `sprintPrice` in `src/config/site.mjs` is empty with `status: 'pending approval'`. Once the owner approves, fill in `usd` and `pen`, set `status: 'approved'`, and update the two tests that enforce the no-price rule and the "we do not publish prices" sentences on the services pages.
-- Demos: every person, company and document is fictional and labelled. They use fixed rules, not an AI model, and must keep saying so. Nothing typed is sent or stored, and copying a draft requires a person's approval.
+- Package price: hidden by owner decision; the total goes in a written quotation. The earlier figures are not in this repository because it is public. `sprintPrice` in `src/config/site.mjs` is empty with `status: 'pending approval'`. If the owner ever approves a price, fill in `usd` and `pen`, set `status: 'approved'`, and update the two tests that enforce the no-price rule and the "we do not publish prices" sentences on the services pages.
+- Demos: every person, company and document is fictional and labelled. They use fixed rules, not an AI model, and must keep saying so. Nothing typed is sent or stored, and copying a draft requires a person's approval. Details that are missing, contradictory, approximate or unreadable are marked for human review and are never used as facts in the draft.
 - No prices, testimonials, statistics, awards, certifications, US office, US phone, LocalBusiness schema, founder names or photographs.
 - Claims limited to: free 20-minute review, remote service for Peru and the United States, in-person meetings in Lima by arrangement, Miraflores (Lima) location at district level.
 - Projects: Atlas Private Journeys and DreamGlade (published sites), Master Lifting & Rigging (private internal tool for an affiliated family business), Brisa Clara Dental (fictional demo). DreamGlade never appears on US pages.
@@ -40,18 +40,19 @@ WIDTHS=390,1440 node v5-simple/check.cjs   # needs Playwright and axe-core; omit
 Permanent: `/herramientas` and `/auditoria` to `/revision-gratuita/`; `/en/tools` and `/en/audit` to `/en/free-review/` (with and without trailing slash). Service pages are never redirected.
 
 ## Analytics
-Google Analytics 4 (`G-XSRCZKJMWM`) loads only on `limasystems.digital`, only after opt-in, never with GPC or DNT. Events: `page_view`, `ai_referral`, `free_review_cta_click`, `assessment_start`, `assessment_complete`, `whatsapp_click`, `email_click`, `phone_click`, `consultation_request`, `demo_start`, `demo_complete`, `service_engagement`, each with `language` and `market` (`PE`, `US`, `general`); demo events add `demo` (`voice`, `docs`, `dental`) and engagement adds `service`.
+Google Analytics 4 (`G-XSRCZKJMWM`) loads only on `limasystems.digital`, only after opt-in, never with GPC or DNT. Events: `page_view`, `ai_referral`, `free_review_cta_click`, `assessment_start`, `assessment_complete`, `whatsapp_click`, `email_click`, `phone_click`, `contact_click`, `demo_start`, `demo_complete`, `service_engagement`, each with `language` and `market` (`PE`, `US`, `general`); demo events add `demo` (`voice`, `docs`, `dental`) and engagement adds `service`.
 
-- `consultation_request`: a click on a WhatsApp or email link. It shows intent, not a sent message. `whatsapp_click` and `email_click` fire as well, so do not add them together.
+- **Contact clicks are not inquiries.** `contact_click` (with `method`: `whatsapp`, `email` or `phone`) means that someone pressed a contact link. The site cannot see whether they sent anything. `whatsapp_click`, `email_click` and `phone_click` count the same clicks one by one, so never add them to `contact_click`.
+- **A confirmed inquiry** is a message or call that arrived in WhatsApp, the inbox or the phone. Count those by hand, in the log you already keep for replies. Do not report clicks as leads, and do not use the Google Analytics names `generate_lead` or `qualify_lead` for them.
 - `service_engagement`: once per service page, after 30 visible seconds and half the page scrolled.
 - `demo_complete` for `voice` is the approval tick, and for `docs` the last decision. The dental demo page has no analytics, so only its start is measured.
-- Traffic source: `utm_source`, `utm_medium` and `utm_campaign` are passed as campaign fields after filtering (short plain tags only). Country comes from Google Analytics itself.
-- In Google Analytics, register `market`, `language`, `demo` and `service` as event-scoped custom dimensions, and mark `consultation_request` and `assessment_complete` as key events.
+- Traffic source: `utm_source`, `utm_medium` and `utm_campaign` are passed as campaign fields after filtering (letters, digits, `-`, `_`, `.`; at most 40 characters and six digits; anything else is dropped). A visitor who accepts cookies on a later page, and not on the page they landed on, loses the campaign: nothing is stored before consent. Country comes from Google Analytics itself.
+- In Google Analytics, register `market`, `language`, `demo`, `service` and `method` as event-scoped custom dimensions. If `contact_click` is marked as a key event, read it as intent to contact.
 
  Message text, form values and contact targets are never sent. Vercel Web Analytics is wired but disabled; set `LIMA_VERCEL_ANALYTICS=1` at build time only after enabling it in the Vercel project.
 
 ## Rollback
-Production before the demos, sprint and homepage update is `main` at `3e7fce5`. Before the V5 upgrade it was `22bd95d` (tag `rollback-before-v5-2026-12-15`). Redeploy that commit from Vercel, or revert the merge.
+Production before the demos, improvement package and homepage update is `main` at `3e7fce5`. Before the V5 upgrade it was `22bd95d` (tag `rollback-before-v5-2026-12-15`). Redeploy that commit from Vercel, or revert the merge.
 
 ## Transcription in the browser: decision
 TinyASR (Telegram, Apache 2.0) was tried in headless Chromium on six synthetic clips in English and Spanish, clean and with phone-line noise.

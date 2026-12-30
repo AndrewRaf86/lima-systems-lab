@@ -19,8 +19,8 @@ function setup() {
   const label = es ? 'Preferencias de cookies' : 'Cookie settings';
   panel.setAttribute('aria-label',label);
   panel.textContent = es
-    ? '¿Permites que Lima Systems use cookies de Google Analytics para medir visitas, fuentes y clics? Puedes cambiar tu elección al pie de la página.'
-    : 'Allow Lima Systems to use Google Analytics cookies to measure visits, traffic sources and clicks? Change your choice in the footer.';
+    ? '¿Permites que Lima Systems use cookies de Google Analytics para medir visitas, procedencia, clics y uso de las páginas y demostraciones? Puedes cambiar tu elección al pie de la página.'
+    : 'Allow Lima Systems to use Google Analytics cookies to measure visits, traffic sources, clicks and use of pages and demos? Change your choice in the footer.';
   function decide(next) {
     try { localStorage.setItem(key,next); } catch { panel.remove(); return; }
     panel.remove();
@@ -60,7 +60,7 @@ function start() {
   const query = new URLSearchParams(location.search);
   const tagValue = name => {
     const v = (query.get(name)||'').trim().toLowerCase();
-    return /^[a-z][a-z0-9_.-]{0,39}$/.test(v) && !/\d{7}/.test(v) ? v : '';
+    return /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(v) && (v.match(/\d/g)||[]).length<7 ? v : '';
   };
   const source = tagValue('utm_source');
   const ai = identify(ref?.hostname||'') || hosts[source] || (Object.values(hosts).includes(source) ? source : '');
@@ -130,11 +130,9 @@ function start() {
     if(!link) return;
     if(link.origin===location.origin && ['/revision-gratuita/','/en/free-review/'].includes(link.pathname)) emit('free_review_cta_click');
     if(link.origin===location.origin && ['/dental/demo/','/en/dental/demo/'].includes(link.pathname)) demo('dental','start');
-    // A consultation request is a click on a contact link marked in the page. It does not prove that a message was sent.
-    if(link.hasAttribute('data-consult')) emit('consultation_request');
-    if(link.hostname==='wa.me' || link.hostname==='api.whatsapp.com') emit('whatsapp_click');
-    else if(link.protocol==='mailto:') emit('email_click');
-    else if(link.protocol==='tel:') emit('phone_click');
+    // Clicks only. The site cannot know whether a message was sent or received, so no event here is a lead or an inquiry.
+    const method = ['wa.me','api.whatsapp.com'].includes(link.hostname) ? 'whatsapp' : {'mailto:':'email','tel:':'phone'}[link.protocol];
+    if(method) { emit('contact_click',{method}); emit(method+'_click'); }
   },true);
 }
 setup();

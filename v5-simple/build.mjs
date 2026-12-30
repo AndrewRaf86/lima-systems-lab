@@ -260,8 +260,8 @@ function layout({ c, code, pageKey, title, description, mainHtml, extraScripts =
             <p class="vs-dark-lead">${esc(f.closingBody)}</p>
             <div class="vs-actions">
               <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(r.review)}">${esc(ui.cta)}</a>
-              <a class="vs-btn vs-btn--outline-light vs-btn--lg" data-consult href="${esc(waUrl(core.wa[code][market === 'PE' ? 'pe' : market === 'US' ? 'us' : 'general']))}">${chatIcon}<span>${esc(ui.whatsapp)}</span></a>
-              <a class="vs-btn vs-btn--outline-light vs-btn--lg" data-consult href="${esc(emailLink)}">${esc(site.email)}</a>
+              <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(waUrl(core.wa[code][market === 'PE' ? 'pe' : market === 'US' ? 'us' : 'general']))}">${chatIcon}<span>${esc(ui.whatsapp)}</span></a>
+              <a class="vs-btn vs-btn--outline-light vs-btn--lg" href="${esc(emailLink)}">${esc(site.email)}</a>
             </div>
           </div>
           <div class="vs-closing-meta">
@@ -459,7 +459,7 @@ const sprintCallout = (code, tint) => {
 const demoCallout = (code, d, tint) => callout({ eyebrow: demos[code].noticeLabel, title: d.t, body: d.d, href: `${routeMap[code].demos}#${d.a}`, cta: d.cta }, tint);
 
 const reviewPrimary = (code, cls = 'vs-btn vs-btn--black vs-btn--lg') => `<a class="${cls}" href="${esc(routeMap[code].review)}">${esc(core.ui[code].cta)}</a>`;
-const waButton = (code, text, cls = 'vs-btn vs-btn--line vs-btn--lg') => `<a class="${cls}" data-consult href="${esc(waUrl(text))}">${chatIcon}<span>${esc(core.ui[code].whatsapp)}</span></a>`;
+const waButton = (code, text, cls = 'vs-btn vs-btn--line vs-btn--lg') => `<a class="${cls}" href="${esc(waUrl(text))}">${chatIcon}<span>${esc(core.ui[code].whatsapp)}</span></a>`;
 
 // ---------------------------------------------------------------------------------------------
 // Pages
@@ -722,9 +722,9 @@ for (const code of LANGS) {
               <p class="fine">${esc(firstAud.note)}</p>
             </div>
             <div class="vs-actions">
-              <a class="vs-btn vs-btn--vermilion" data-send data-consult href="${esc(waUrl(initialMsg))}">${chatIcon}<span>${esc(a.send)}</span></a>
+              <a class="vs-btn vs-btn--vermilion" data-send href="${esc(waUrl(initialMsg))}">${chatIcon}<span>${esc(a.send)}</span></a>
               <button class="vs-btn vs-btn--line" type="button" data-copy>${esc(a.copy)}</button>
-              <a class="vs-btn vs-btn--line" data-consult href="${esc(emailLink)}">${esc(site.email)}</a>
+              <a class="vs-btn vs-btn--line" href="${esc(emailLink)}">${esc(site.email)}</a>
             </div>
             <div class="vs-status" role="status" data-copied></div>
           </div>
@@ -985,12 +985,12 @@ for (const code of LANGS) {
     );
   }
 
-  // 5b. BUSINESS IMPROVEMENT SPRINT ---------------------------------------------------------
+  // 5b. BUSINESS IMPROVEMENT PACKAGE ---------------------------------------------------------
   {
     const S = sprint[code];
     const price = sprintLabel(code);
     const main = `
-    ${subhero(code, { back: ui.backServices, backHref: r.services, h1: S.h1, lead: S.lead, eyebrow: S.eyebrow, extra: `<div class="vs-actions">${reviewPrimary(code)}<a class="vs-btn vs-btn--line vs-btn--lg" data-consult href="${esc(waUrl(S.wa))}">${chatIcon}<span>${esc(S.cta)}</span></a></div>` })}
+    ${subhero(code, { back: ui.backServices, backHref: r.services, h1: S.h1, lead: S.lead, eyebrow: S.eyebrow, extra: `<div class="vs-actions">${reviewPrimary(code)}<a class="vs-btn vs-btn--line vs-btn--lg" href="${esc(waUrl(S.wa))}">${chatIcon}<span>${esc(S.cta)}</span></a></div>` })}
     ${answerBlock(code, S.answer)}
     <section class="vs-section">
       <div class="vs-wrap vs-two-col">
@@ -1027,7 +1027,7 @@ for (const code of LANGS) {
     save(
       r.sprint.slice(1) + 'index.html',
       layout({
-        c, code, pageKey: 'sprint', title: S.metaTitle, description: S.metaDescription, mainHtml: main, service: 'sprint',
+        c, code, pageKey: 'sprint', title: S.metaTitle, description: S.metaDescription, mainHtml: main, service: 'package',
         schema: jsonLd({
           '@context': 'https://schema.org',
           '@graph': [
@@ -1069,7 +1069,7 @@ for (const code of LANGS) {
           </div>
           <div class="vs-demo-result" data-result hidden>
             <h3 tabindex="-1" data-result-title>${esc(V.resultTitle)}</h3>
-            <p data-none hidden>${esc(V.none)}</p>
+            <p class="vs-box vs-demo-alert" data-alert hidden></p>
             <div class="vs-table-wrap" tabindex="0" role="region" aria-label="${esc(V.resultTitle)}" data-table><table class="vs-table"><thead><tr>${V.tableHead.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody data-rows></tbody></table></div>
             <div class="vs-two-col"><div><h4>${esc(V.missingTitle)}</h4><ul class="vs-limits-ul" data-missing></ul></div><div><h4>${esc(V.questionsTitle)}</h4><ul class="vs-limits-ul" data-questions></ul></div></div>
             <h3 class="vs-demo-gap">${esc(V.draftTitle)}</h3>
@@ -1239,12 +1239,12 @@ for (const code of LANGS) {
           <h2>${esc(K.waTitle)}</h2>
           <p class="vs-body-p">${esc(K.waBody)}</p>
           <div class="vs-actions vs-actions--stack">
-            <a class="vs-btn vs-btn--vermilion vs-btn--lg" data-consult href="${esc(waUrl(core.wa[code].pe))}">${chatIcon}<span>${esc(K.waPe)}</span></a>
-            <a class="vs-btn vs-btn--vermilion vs-btn--lg" data-consult href="${esc(waUrl(core.wa[code].us))}">${chatIcon}<span>${esc(K.waUs)}</span></a>
+            <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(waUrl(core.wa[code].pe))}">${chatIcon}<span>${esc(K.waPe)}</span></a>
+            <a class="vs-btn vs-btn--vermilion vs-btn--lg" href="${esc(waUrl(core.wa[code].us))}">${chatIcon}<span>${esc(K.waUs)}</span></a>
           </div>
         </div>
         <dl class="vs-contact-list">
-          <div><dt class="vs-mono vs-vermilion-text">${esc(K.emailTitle)}</dt><dd><a data-consult href="${esc(emailLink)}">${esc(site.email)}</a></dd></div>
+          <div><dt class="vs-mono vs-vermilion-text">${esc(K.emailTitle)}</dt><dd><a href="${esc(emailLink)}">${esc(site.email)}</a></dd></div>
           <div><dt class="vs-mono vs-vermilion-text">${esc(K.phoneTitle)}</dt><dd><a href="${esc(tel)}">${esc(site.phone)}</a></dd></div>
           <div><dt class="vs-mono vs-vermilion-text">${esc(K.locationTitle)}</dt><dd>${esc(K.location)}</dd></div>
           <div><dt class="vs-mono vs-vermilion-text">${esc(K.hoursTitle)}</dt><dd>${esc(K.hours)}</dd></div>

@@ -735,7 +735,7 @@ h1, h2, h3 { text-wrap: balance; }
 .vs-doc dd { margin: 0; }
 .vs-doc .is-diff { background: #FFE9DF; box-shadow: inset 4px 0 0 var(--vermilion); }
 .vs-findings { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--black); }
-.vs-finding { display: grid; grid-template-columns: 0.9fr 1.4fr auto; gap: 14px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.vs-finding { display: grid; grid-template-columns: 0.9fr 1.4fr minmax(300px, auto); gap: 14px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: start; }
 .vs-finding .vs-small { margin: 4px 0 0; display: block; }
 .vs-finding-head h4 { margin-top: 4px; }
 .vs-finding-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -743,6 +743,8 @@ h1, h2, h3 { text-wrap: balance; }
 .vs-finding-pair a { color: var(--vermilion); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
 .vs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .vs-chip { min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--black); background: transparent; font: 600 14px/1.2 var(--font-display); cursor: pointer; }
+.vs-review { display: block; margin-top: 4px; color: var(--vermilion); font: 600 13px/1.35 var(--font-display); }
+.vs-demo-alert { margin: 16px 0 0; font-weight: 600; }
 .vs-chip:hover { background: var(--white); }
 .vs-chip[aria-pressed='true'] { background: var(--black); color: var(--bone); }
 .vs-table td { overflow-wrap: normal; }

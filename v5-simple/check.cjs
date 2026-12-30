@@ -104,6 +104,17 @@ const WA = 'https://wa.me/51964312984';
         assert.ok((await p.locator('[data-rows] tr').count()) >= 1, `${w} ${path} rows`);
         assert.ok(await p.locator('[data-copy]').isDisabled());
       }
+      // a typed message with unclear details: a visible notice, marked rows and an acknowledgement-only draft
+      const es = path === '/demostraciones/';
+      await p.locator('[data-transcript]').fill(es ? 'Hola soy Luis, ya no necesito los 20 polos o 30, solo las gorras' : "This is Dave. I don't need two or three lifts anymore, just the ladder.");
+      await p.locator('[data-demo="voice"] [data-run]').click();
+      assert.ok(await p.locator('[data-alert]').isVisible());
+      assert.equal(await p.locator('.vs-review').count(), await p.locator('[data-rows] tr').count());
+      assert.doesNotMatch(await p.locator('[data-draft]').inputValue(), /Luis|Dave|20|two/);
+      if (shots) await p.locator('[data-demo="voice"]').screenshot({ path: `${shots}/review${path.replace(/\//g, '_')}${w}.png` });
+      await p.locator('input[name="voice-sample"][value="0"]').check({ force: true });
+      await p.locator('[data-demo="voice"] [data-run]').click();
+      assert.ok(await p.locator('[data-alert]').isHidden());
       await p.locator('[data-approve]').check();
       assert.ok(await p.locator('[data-demo="voice"] [data-copy]').isEnabled());
       for (const k of [1, 0]) {
@@ -111,8 +122,9 @@ const WA = 'https://wa.me/51964312984';
         await p.locator('[data-demo="docs"] [data-run]').click();
         const n = await p.locator('.vs-finding').count();
         assert.ok(n >= 4 && (await p.locator('.vs-doc .is-diff').count()) >= 6, `${w} ${path} findings`);
-        for (let i = 0; i < n; i++) await p.locator('.vs-finding').nth(i).locator('button').nth(i % 2).click();
+        for (let i = 0; i < n; i++) await p.locator('.vs-finding').nth(i).locator('button')[i % 2 ? 'last' : 'first']().click();
         assert.ok(await p.locator('[data-summary]').isVisible());
+        if (shots && k === 1) await p.locator('[data-demo="docs"]').screenshot({ path: `${shots}/unread${path.replace(/\//g, '_')}${w}.png` });
       }
       await p.locator('.vs-finding a').first().click();
       assert.match(await p.evaluate(() => document.activeElement.id), /^quote-/, 'source reference focuses the document line');

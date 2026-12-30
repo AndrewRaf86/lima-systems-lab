@@ -1,5 +1,5 @@
 // Copy and fictional data for /demostraciones/ and /en/demos/.
-// Every company, person and document here is invented. Amounts carry no currency symbol on purpose: they are not our prices.
+// Every company, person and document here is invented. `null` is a value that could not be read. Amounts carry no currency symbol on purpose: they are not our prices.
 
 const pe1 = {
   label: 'Uniformes para un hotel',
@@ -24,7 +24,7 @@ const pe2 = {
   order: {
     number: 'OC-1190', date: '2027-02-04', from: 'Agencia Inventada', to: 'Transportes de Muestra',
     lines: [{ code: 'T1', item: 'Traslado aeropuerto a hotel', qty: 12, price: 90 }, { code: 'T2', item: 'Medio día en van', qty: 4, price: 290 }],
-    delivery: '2027-03-01', services: ['Conductor bilingüe', 'Una hora de espera', 'Agua a bordo'], payment: 'Pago a fin de mes', tax: 'Precios sin IGV',
+    delivery: null, services: ['Conductor bilingüe', 'Una hora de espera', 'Agua a bordo'], payment: 'Pago a fin de mes', tax: 'Precios sin IGV',
   },
 };
 const us1 = {
@@ -50,7 +50,7 @@ const us2 = {
   order: {
     number: 'PO-1190', date: '2027-02-04', from: 'Invented Builders Inc.', to: 'Placeholder Rentals',
     lines: [{ code: 'R1', item: 'Scissor lift, one week', qty: 3, price: 410 }, { code: 'R2', item: 'Light tower, one week', qty: 3, price: 240 }],
-    delivery: '2027-02-26', services: ['Drop-off and pickup', 'Damage waiver'], payment: 'Net 30 days', tax: 'Sales tax not included',
+    delivery: null, services: ['Drop-off and pickup', 'Damage waiver'], payment: 'Net 30 days', tax: 'Sales tax not included',
   },
 };
 
@@ -87,12 +87,20 @@ export const demos = {
       empty: 'Escribe o elige un mensaje primero.',
       resultTitle: '2. Lo que se pudo ordenar',
       tableHead: ['Dato', 'Lo que se encontró', 'De dónde salió'],
-      none: 'No se encontró ningún dato en este mensaje. Una persona tendría que leerlo completo.',
+      review: 'Requiere revisión humana',
+      notFound: 'no se encontró',
+      reasons: { several: 'el mensaje da más de una opción', vague: 'dato aproximado o poco claro', turn: 'el mensaje cambia o niega algo', language: 'el mensaje parece estar en otro idioma' },
+      alerts: {
+        nothing: 'No se encontró ningún dato claro. Una persona tiene que leer el mensaje completo.',
+        turn: 'El mensaje parece negar, cambiar o cancelar algo. Una persona tiene que leerlo completo antes de usar estos datos.',
+        language: 'El mensaje parece estar en otro idioma. Estas reglas solo leen español; una persona tiene que revisarlo.',
+      },
       fields: { name: 'Nombre', business: 'Empresa', request: 'Lo que pide', quantity: 'Cantidad o duración', date: 'Fecha', location: 'Lugar', contact: 'Teléfono o correo', payment: 'Pregunta sobre el pago' },
-      missingTitle: 'Datos que faltan',
-      nothingMissing: 'No falta ninguno de los datos básicos.',
+      missingTitle: 'Requiere revisión humana',
+      nothingMissing: 'Se encontraron todos los datos básicos. Aun así, compáralos con el mensaje.',
       questionsTitle: 'Preguntas sugeridas',
       noQuestions: 'No hay preguntas pendientes.',
+      readFirst: 'Primero, que una persona lea el mensaje completo.',
       draftTitle: '3. Borrador de respuesta',
       draftLabel: 'Borrador: revísalo y corrígelo',
       approve: 'Revisé el borrador y lo comparé con el mensaje original',
@@ -103,6 +111,7 @@ export const demos = {
       reply: {
         hello: 'Hola, {v}:', helloNoName: 'Hola:',
         thanks: 'Gracias por tu mensaje.',
+        hold: 'Una persona de nuestro equipo lo leerá completo y te escribirá.',
         understood: 'Anotamos tu pedido así: «{v}».',
         date: 'Fecha que mencionaste: {v}.',
         payment: 'También preguntaste por el pago ({v}). Te lo confirmamos junto con la cotización.',
@@ -113,7 +122,7 @@ export const demos = {
       limitsTitle: 'Lo que debes saber',
       limits: [
         'Los nombres, los números y las palabras locales son lo que más se confunde al transcribir un audio. Por eso cada dato muestra de dónde salió.',
-        'Las reglas de esta demostración son simples y se les escapan frases poco comunes. Prueba con otro texto y lo verás.',
+        'Las reglas de esta demostración son simples y se les escapan frases poco comunes. Lo que no queda claro se marca para que lo revise una persona; no se adivina.',
         'El borrador nunca confirma precios ni disponibilidad. Eso lo decide tu equipo.',
       ],
     },
@@ -125,6 +134,7 @@ export const demos = {
       run: 'Comparar los documentos',
       resultTitle: '2. {n} diferencias por revisar',
       totals: 'Suma de la cotización: {q}. Suma de la orden: {o}. Diferencia: {d}. Líneas sin cambios: {same}.',
+      noTotals: 'Falta un número legible, así que las sumas no se pueden comparar. Líneas sin cambios: {same}.',
       taxWarning: 'Ojo: los documentos tratan los impuestos de forma distinta, así que estas sumas no se pueden comparar directamente.',
       progress: '{n} de {t} diferencias revisadas por una persona',
       ask: 'Consultar al cliente',
@@ -136,7 +146,7 @@ export const demos = {
         fictional: 'Ficticio', quote: 'Cotización', order: 'Orden de compra', lines: 'Líneas de', line: 'línea',
         code: 'Línea', item: 'Descripción', qty: 'Cantidad', unitPrice: 'Precio unitario (soles)', sum: 'Suma de líneas (soles)',
         delivery: 'Fecha de entrega', services: 'Servicios incluidos', payment: 'Condiciones de pago', tax: 'Impuestos',
-        notListed: 'No figura', included: 'Incluido', perUnit: 'por unidad', days: 'días',
+        notListed: 'No figura', unreadable: 'Ilegible: requiere revisión humana', repeated: '{n} líneas con el mismo código: requiere revisión humana', included: 'Incluido', perUnit: 'por unidad', days: 'días',
         places: { delivery: 'fecha de entrega', services: 'servicios incluidos', payment: 'condiciones de pago', tax: 'impuestos' },
         types: { quantity: 'Cantidad', price: 'Precio', item: 'Producto', date: 'Fecha', service: 'Servicio incluido', payment: 'Pago', tax: 'Impuestos' },
       },
@@ -157,8 +167,8 @@ export const demos = {
     },
     next: {
       title: '¿Y con tu proceso?',
-      p: ['En la revisión gratuita de 20 minutos vemos qué parte de tu trabajo se parece a esto. Si conviene, el siguiente paso puede ser un sprint pequeño con un solo cambio acordado.'],
-      sprint: 'Cómo funciona el sprint',
+      p: ['En la revisión gratuita de 20 minutos vemos qué parte de tu trabajo se parece a esto. Si conviene, el siguiente paso puede ser el Paquete de Mejora Empresarial, con un solo cambio acordado.'],
+      sprint: 'Cómo funciona el paquete',
     },
     faq: [
       ['¿Estas demostraciones usan IA?', 'Las dos primeras usan reglas fijas que se ejecutan en tu navegador. Así puedes ver el proceso sin enviar datos a nadie. En un proyecto real evaluamos si hace falta IA o si bastan reglas simples.'],
@@ -199,12 +209,20 @@ export const demos = {
       empty: 'Type or choose a message first.',
       resultTitle: '2. What could be organized',
       tableHead: ['Detail', 'What was found', 'Where it came from'],
-      none: 'No details were found in this message. A person would need to read all of it.',
+      review: 'Needs human review',
+      notFound: 'not found',
+      reasons: { several: 'the message gives more than one option', vague: 'approximate or unclear', turn: 'the message changes or negates something', language: 'the message seems to be in another language' },
+      alerts: {
+        nothing: 'No clear details were found. A person has to read the whole message.',
+        turn: 'The message seems to negate, change or cancel something. A person has to read all of it before using these details.',
+        language: 'The message seems to be in another language. These rules only read English; a person has to check it.',
+      },
       fields: { name: 'Name', business: 'Company', request: 'Request', quantity: 'Quantity or duration', date: 'Date', location: 'Location', contact: 'Phone or email', payment: 'Payment question' },
-      missingTitle: 'Missing details',
-      nothingMissing: 'None of the basic details are missing.',
+      missingTitle: 'Needs human review',
+      nothingMissing: 'All the basic details were found. Check them against the message anyway.',
       questionsTitle: 'Suggested questions',
       noQuestions: 'No open questions.',
+      readFirst: 'First, have a person read the whole message.',
       draftTitle: '3. Draft reply',
       draftLabel: 'Draft: check it and correct it',
       approve: 'I checked this draft against the original message',
@@ -215,6 +233,7 @@ export const demos = {
       reply: {
         hello: 'Hi {v},', helloNoName: 'Hi,',
         thanks: 'Thank you for your message.',
+        hold: 'Someone on our team will read all of it and write back to you.',
         understood: 'We noted your request as: “{v}.”',
         date: 'Date you mentioned: {v}.',
         payment: 'You also asked about payment ({v}). We will confirm that with the estimate.',
@@ -225,7 +244,7 @@ export const demos = {
       limitsTitle: 'What to keep in mind',
       limits: [
         'Names, numbers and local terms are what audio transcription gets wrong most. That is why every detail shows where it came from.',
-        'The rules in this demo are simple and miss unusual phrasing. Try another text and you will see it.',
+        'The rules in this demo are simple and miss unusual phrasing. Anything unclear is marked for a person to review; it is not guessed.',
         'The draft never confirms price or availability. Your team decides that.',
       ],
     },
@@ -237,6 +256,7 @@ export const demos = {
       run: 'Compare the documents',
       resultTitle: '2. {n} differences to review',
       totals: 'Quote total: {q}. Purchase order total: {o}. Difference: {d}. Unchanged lines: {same}.',
+      noTotals: 'A number is unreadable, so the totals cannot be compared. Unchanged lines: {same}.',
       taxWarning: 'Careful: the documents treat taxes differently, so these totals cannot be compared directly.',
       progress: '{n} of {t} differences reviewed by a person',
       ask: 'Ask the customer',
@@ -248,7 +268,7 @@ export const demos = {
         fictional: 'Fictional', quote: 'Quote', order: 'Purchase order', lines: 'Lines of', line: 'line',
         code: 'Line', item: 'Description', qty: 'Quantity', unitPrice: 'Unit price (USD)', sum: 'Sum of lines (USD)',
         delivery: 'Delivery date', services: 'Included services', payment: 'Payment terms', tax: 'Taxes',
-        notListed: 'Not listed', included: 'Included', perUnit: 'per unit', days: 'days',
+        notListed: 'Not listed', unreadable: 'Unreadable: needs human review', repeated: '{n} lines with the same code: needs human review', included: 'Included', perUnit: 'per unit', days: 'days',
         places: { delivery: 'delivery date', services: 'included services', payment: 'payment terms', tax: 'taxes' },
         types: { quantity: 'Quantity', price: 'Price', item: 'Item', date: 'Date', service: 'Included service', payment: 'Payment', tax: 'Taxes' },
       },
@@ -269,8 +289,8 @@ export const demos = {
     },
     next: {
       title: 'What about your process?',
-      p: ['In the free 20-minute review we look at which part of your work resembles this. If it makes sense, the next step can be a small sprint with one agreed change.'],
-      sprint: 'How the sprint works',
+      p: ['In the free 20-minute review we look at which part of your work resembles this. If it makes sense, the next step can be the Business Improvement Package, with one agreed change.'],
+      sprint: 'How the package works',
     },
     faq: [
       ['Do these demos use AI?', 'The first two use fixed rules that run in your browser, so you can see the process without sending data to anyone. In a real project we assess whether AI is needed or simple rules are enough.'],

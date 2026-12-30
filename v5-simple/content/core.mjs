@@ -114,11 +114,11 @@ export const flow = {
 
 export const home = {
   es: {
-    metaTitle: 'Consultas, cotizaciones e IA para tu negocio | Lima Systems',
-    metaDescription: 'Ayudamos a negocios en Perú y Estados Unidos a recibir mejores consultas, responder a tiempo y dar seguimiento a cada cotización, con una persona a cargo.',
+    metaTitle: 'Páginas web, automatización e IA práctica | Lima Systems',
+    metaDescription: 'Creamos páginas web, automatizamos procesos y ayudamos a empresas de Perú y Estados Unidos a usar IA en su trabajo diario, con una persona a cargo.',
     eyebrow: 'IA que funciona. Personas que responden.',
-    h1: 'Responde a tiempo. Sigue cada cotización.',
-    sub: 'Ayudamos a negocios de Perú y Estados Unidos a recibir mejores consultas, responder más rápido, retomar las cotizaciones abiertas y quitar trabajo repetido. Una persona revisa el trabajo y responde por él.',
+    h1: 'Consigue más clientes. Dedica menos tiempo a tareas repetitivas.',
+    sub: 'Creamos páginas web, automatizamos procesos y ayudamos a empresas a utilizar inteligencia artificial en su trabajo diario.',
     demoCta: 'Probar las demostraciones',
     problemsEyebrow: 'Problemas que puedes medir',
     problemsTitle: '¿Cuál te cuesta más hoy?',
@@ -149,7 +149,7 @@ export const home = {
     offers: [
       { id: 'review', t: 'Revisión gratuita de tu negocio', d: 'Veinte minutos sin costo para revisar tu web, tu presencia en Google, cómo atiendes las consultas y qué trabajo se repite. Sales con una lista corta de pasos.', cta: 'Solicitar la revisión' },
       { id: 'web', t: 'Páginas web y visibilidad en Google e IA', d: 'Webs claras en el celular, SEO local, ficha de Google y una revisión de cómo te mencionan Google y las herramientas de IA.' },
-      { id: 'inquiries', t: 'Consultas, cotizaciones y automatización', d: 'Ordenamos WhatsApp, formularios y correo, preparamos borradores para que una persona los apruebe y registramos el seguimiento.' },
+      { id: 'inquiries', t: 'Consultas, cotizaciones y automatización', d: 'Responde a tiempo y sigue cada cotización. Ordenamos WhatsApp, formularios y correo, y preparamos borradores que una persona aprueba.' },
       { id: 'support', t: 'Soporte y supervisión mensual de IA', d: 'Una persona revisa cada mes tus automatizaciones y respuestas de IA, y te entrega un informe sencillo.' },
     ],
     principleEyebrow: 'Por qué importa',
@@ -167,11 +167,11 @@ export const home = {
     projectsLine: 'Ver proyectos y ejemplos',
   },
   en: {
-    metaTitle: 'Faster Replies, Better Quote Follow-Up | Lima Systems',
-    metaDescription: 'We help businesses in the U.S. and Peru get better inquiries, reply sooner, follow up on every quote and use AI sensibly, with a real person in charge.',
+    metaTitle: 'Websites, Automation and Practical AI | Lima Systems',
+    metaDescription: 'We build websites, automate repetitive tasks and help businesses in the U.S. and Peru put AI to work in everyday operations, with a real person in charge.',
     eyebrow: 'AI that works. People who take responsibility.',
-    h1: 'Reply sooner. Follow up on every quote.',
-    sub: 'We help businesses in the U.S. and Peru get better inquiries, answer faster, pick up open quotes and cut repeated admin work. A person checks the work and is accountable for it.',
+    h1: 'Get more customers. Spend less time on busywork.',
+    sub: 'We build websites, automate repetitive tasks and help businesses put AI to work in their everyday operations.',
     demoCta: 'Try the demos',
     problemsEyebrow: 'Problems you can measure',
     problemsTitle: 'Which one costs you most today?',
@@ -202,7 +202,7 @@ export const home = {
     offers: [
       { id: 'review', t: 'Free Business Review', d: 'Twenty minutes at no cost to look at your website, your Google presence, how inquiries are handled and which work repeats. You leave with a short list of next steps.', cta: 'Request the review' },
       { id: 'web', t: 'Websites, Google and AI search visibility', d: 'Clear mobile-friendly sites, local SEO, your Google profile and a check of how Google and AI tools mention you.' },
-      { id: 'inquiries', t: 'Customer inquiries, quotes and automation', d: 'We organize WhatsApp, forms and email, prepare drafts for a person to approve and record the follow-up.' },
+      { id: 'inquiries', t: 'Customer inquiries, quotes and automation', d: 'Reply sooner and follow up on every quote. We organize WhatsApp, forms and email, and prepare drafts for a person to approve.' },
       { id: 'support', t: 'Monthly AI support and monitoring', d: 'A person reviews your automations and AI output every month and gives you a plain report.' },
     ],
     principleEyebrow: 'Why it matters',

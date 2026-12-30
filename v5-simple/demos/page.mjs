@@ -1,6 +1,6 @@
 // Page behaviour for /demostraciones/ and /en/demos/. Nothing typed here is sent or stored.
 // Analytics only learns that a demo started or finished (ls:demo event), never its content.
-import { FIELDS, extract, reply } from './voice.mjs';
+import { FIELDS, REQUIRED, extract, reply } from './voice.mjs';
 import { compare, money, renderDoc } from './docs.mjs';
 
 const lang = document.documentElement.lang.startsWith('es') ? 'es' : 'en';
@@ -68,14 +68,17 @@ function voiceDemo(root) {
     const r = extract(input.value, lang);
     $('[data-rows]').replaceChildren(
       ...FIELDS.filter((id) => r.found[id]).map((id) =>
-        el('tr', {}, el('th', { scope: 'row', textContent: t.fields[id] }), el('td', { textContent: r.found[id].value }), el('td', { textContent: `“${r.found[id].source}”` }))
+        el('tr', {}, el('th', { scope: 'row', textContent: t.fields[id] }), el('td', {}, el('span', { textContent: r.found[id].value }), ...(r.found[id].review ? [el('strong', { className: 'vs-review', textContent: t.review })] : [])), el('td', { textContent: `“${r.found[id].source}”` }))
       )
     );
     $('[data-table]').hidden = !FIELDS.some((id) => r.found[id]);
-    $('[data-none]').hidden = !$('[data-table]').hidden;
-    const list = (ids, map, none) => (ids.length ? ids : [null]).map((id) => el('li', { textContent: id ? map[id] : none }));
-    $('[data-missing]').replaceChildren(...list(r.missing, t.fields, t.nothingMissing));
-    $('[data-questions]').replaceChildren(...list(r.missing, t.reply.questions, t.noQuestions));
+    $('[data-alert]').hidden = !r.alert;
+    $('[data-alert]').textContent = r.alert ? t.alerts[r.alert] : '';
+    const open = REQUIRED.filter((id) => r.missing.includes(id) || r.unclear.includes(id));
+    const list = (ids, text, none) => (ids.length ? ids : [null]).map((id) => el('li', { textContent: id ? text(id) : none }));
+    const why = (id) => `${t.fields[id]}: ${r.found[id] ? t.reasons[r.found[id].review] : t.notFound}`;
+    $('[data-missing]').replaceChildren(...list(FIELDS.filter((id) => r.missing.includes(id) || r.unclear.includes(id)), why, t.nothingMissing));
+    $('[data-questions]').replaceChildren(...list(r.alert ? [] : open, (id) => t.reply.questions[id], r.alert ? t.readFirst : t.noQuestions));
     draft.value = reply(r, t.reply);
     ok.checked = false;
     copy.disabled = true;
@@ -166,7 +169,7 @@ function docsDemo(root) {
     };
     $('[data-findings]').replaceChildren(
       ...r.findings.map((f) => {
-        const buttons = ['ask', 'accept'].map((k) => {
+        const buttons = (f.unclear ? ['ask'] : ['ask', 'accept']).map((k) => {
           const b = el('button', { type: 'button', className: 'vs-chip', textContent: t[k] });
           b.setAttribute('aria-pressed', 'false');
           b.setAttribute('aria-label', `${t[k]}: ${t.ui.types[f.type]}, ${f.title}`);
@@ -188,7 +191,8 @@ function docsDemo(root) {
       })
     );
     const diff = r.orderTotal - r.quoteTotal;
-    $('[data-totals]').textContent = t.totals
+    const noTotals = r.quoteTotal === null || r.orderTotal === null;
+    $('[data-totals]').textContent = noTotals ? t.noTotals.replace('{same}', r.same) : t.totals
       .replace('{q}', money(r.quoteTotal, lang))
       .replace('{o}', money(r.orderTotal, lang))
       .replace('{d}', (diff > 0 ? '+' : diff < 0 ? '−' : '') + money(Math.abs(diff), lang))
