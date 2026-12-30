@@ -42,6 +42,8 @@ Permanent: `/herramientas` and `/auditoria` to `/revision-gratuita/`; `/en/tools
 ## Analytics
 Google Analytics 4 (`G-XSRCZKJMWM`) loads only on `limasystems.digital`, only after opt-in, never with GPC or DNT. Events: `page_view`, `ai_referral`, `free_review_cta_click`, `assessment_start`, `assessment_complete`, `whatsapp_click`, `email_click`, `phone_click`, `contact_click`, `demo_start`, `demo_complete`, `service_engagement`, each with `language` and `market` (`PE`, `US`, `general`); demo events add `demo` (`voice`, `docs`, `dental`) and engagement adds `service`.
 
+- **Consent** is stored as `ls-analytics-v2`. Version 2 covers a wider scope, so an earlier `ls-analytics-v1` "yes" is asked again and an earlier "no" is carried over. If the scope grows again, raise the version the same way.
+- **Contact link addresses stay private.** After consent, clicks on WhatsApp, email and phone links stop at our own listener, so Google's automatic outbound-link tracking cannot record prefilled messages.
 - **Contact clicks are not inquiries.** `contact_click` (with `method`: `whatsapp`, `email` or `phone`) means that someone pressed a contact link. The site cannot see whether they sent anything. `whatsapp_click`, `email_click` and `phone_click` count the same clicks one by one, so never add them to `contact_click`.
 - **A confirmed inquiry** is a message or call that arrived in WhatsApp, the inbox or the phone. Count those by hand, in the log you already keep for replies. Do not report clicks as leads, and do not use the Google Analytics names `generate_lead` or `qualify_lead` for them.
 - `service_engagement`: once per service page, after 30 visible seconds and half the page scrolled.

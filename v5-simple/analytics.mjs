@@ -1,6 +1,9 @@
 // First-party preference only until opt-in. Never send message text, form values or contact targets.
 const id = 'G-XSRCZKJMWM';
-const key = 'ls-analytics-v1';
+// v2 asks about a wider scope than v1. An earlier "yes" does not cover it, so those visitors are asked again.
+// An earlier "no" still counts and is carried over without asking.
+const key = 'ls-analytics-v2';
+const oldKey = 'ls-analytics-v1';
 const es = document.documentElement.lang.startsWith('es');
 const button = (text, fn) => {
   const b = document.createElement('button');
@@ -13,7 +16,13 @@ const button = (text, fn) => {
 function setup() {
   if (location.hostname !== 'limasystems.digital' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   let choice;
-  try { choice = localStorage.getItem(key); } catch { return; }
+  try {
+    choice = localStorage.getItem(key);
+    if (!choice && localStorage.getItem(oldKey) === 'no') {
+      choice = 'no';
+      localStorage.setItem(key,'no');
+    }
+  } catch { return; }
   const panel = document.createElement('aside');
   panel.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9999;background:#fff;color:#171717;padding:14px;border:1px solid;max-width:min(410px,calc(100vw - 24px));box-sizing:border-box;font:14px/1.4 system-ui;max-height:45vh;overflow:auto';
   const label = es ? 'Preferencias de cookies' : 'Cookie settings';
@@ -22,16 +31,17 @@ function setup() {
     ? '¿Permites que Lima Systems use cookies de Google Analytics para medir visitas, procedencia, clics y uso de las páginas y demostraciones? Puedes cambiar tu elección al pie de la página.'
     : 'Allow Lima Systems to use Google Analytics cookies to measure visits, traffic sources, clicks and use of pages and demos? Change your choice in the footer.';
   function decide(next) {
-    try { localStorage.setItem(key,next); } catch { panel.remove(); return; }
+    try { localStorage.setItem(key,next); localStorage.removeItem(oldKey); } catch { panel.remove(); return; }
     panel.remove();
-    if (choice === 'yes' && next === 'no') {
+    if (next === 'no') {
+      // Also clears cookies left from an earlier acceptance.
       window['ga-disable-'+id] = true;
       for (const cookie of ['_ga','_ga_'+id.slice(2)]) {
         document.cookie = cookie+'=; Max-Age=0; path=/; domain=limasystems.digital; Secure';
       }
-      location.reload();
+      if (choice === 'yes') location.reload();
     }
-    if (choice !== 'yes' && next === 'yes') start();
+    if (choice !== 'yes' && next === 'yes') { window['ga-disable-'+id] = false; start(); }
     choice = next;
   }
   const controls = document.createElement('div');
@@ -124,15 +134,23 @@ function start() {
     };
     addEventListener('scroll',scrolled,{passive:true});
   }
-  document.addEventListener('click',({target})=>{
+  // Contact links carry a prefilled message or an address. Google's own script can record the full address of
+  // outbound links, so those clicks stop here: the link still opens, but no later listener sees it.
+  const contact = target => {
+    const link = target.closest?.('a[href]');
+    return link && (['wa.me','api.whatsapp.com'].includes(link.hostname) ? 'whatsapp' : {'mailto:':'email','tel:':'phone'}[link.protocol]);
+  };
+  document.addEventListener('auxclick',event=>{ if(contact(event.target)) event.stopImmediatePropagation(); },true);
+  document.addEventListener('click',event=>{
+    const {target} = event;
     if(target.closest('[data-assess] [data-copy], [data-assess] [data-send]')) finish();
     const link=target.closest('a[href]');
     if(!link) return;
     if(link.origin===location.origin && ['/revision-gratuita/','/en/free-review/'].includes(link.pathname)) emit('free_review_cta_click');
     if(link.origin===location.origin && ['/dental/demo/','/en/dental/demo/'].includes(link.pathname)) demo('dental','start');
     // Clicks only. The site cannot know whether a message was sent or received, so no event here is a lead or an inquiry.
-    const method = ['wa.me','api.whatsapp.com'].includes(link.hostname) ? 'whatsapp' : {'mailto:':'email','tel:':'phone'}[link.protocol];
-    if(method) { emit('contact_click',{method}); emit(method+'_click'); }
+    const method = contact(target);
+    if(method) { emit('contact_click',{method}); emit(method+'_click'); event.stopImmediatePropagation(); }
   },true);
 }
 setup();

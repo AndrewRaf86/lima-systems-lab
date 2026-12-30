@@ -680,6 +680,160 @@ test('analytics runtime: events fire only after opt-in, with no personal data', 
   }
 });
 
+test('analytics consent v2: earlier yes is asked again, earlier no is kept, and nothing typed ever leaves the browser', async (t) => {
+  let browser;
+  try {
+    browser = await createRequire(import.meta.url)('playwright').chromium.launch();
+  } catch {
+    return t.skip('no browser available');
+  }
+  const pub = mkdtempSync(join(tmpdir(), 'lima-v5consent-'));
+  execFileSync('node', ['v5-simple/build.mjs'], { env: { ...process.env, LIMA_OUT: pub, LIMA_PUBLISH: '1' }, stdio: 'pipe' });
+  const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+  const origin = 'https://limasystems.digital';
+  const ga = ['_ga', '_ga_XSRCZKJMWM'];
+  // `old` is the stored v1 answer. Every request that leaves the site is recorded and stubbed.
+  const visit = async (old, { path = '/en/', init, cookies = false } = {}) => {
+    const ctx = await browser.newContext({ storageState: { cookies: [], origins: old ? [{ origin, localStorage: [{ name: 'ls-analytics-v1', value: old }] }] : [] } });
+    if (cookies) await ctx.addCookies(ga.map((name) => ({ name, value: 'x', domain: '.limasystems.digital', path: '/', secure: true })));
+    if (init) await ctx.addInitScript(init);
+    const outside = [];
+    await ctx.route('**/*', (route) => {
+      const q = route.request();
+      const u = new URL(q.url());
+      if (u.hostname !== 'limasystems.digital') {
+        outside.push(`${q.url()} ${q.postData() || ''}`);
+        // A page for WhatsApp, so that a link that opens really creates a tab.
+        return route.fulfill(u.hostname === 'wa.me' ? { status: 200, contentType: 'text/html', body: 'ok' } : { status: 204, body: '' });
+      }
+      const target = join(pub, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
+      try {
+        return route.fulfill({ status: 200, contentType: types[extname(target)] || 'application/octet-stream', body: readFileSync(target) });
+      } catch {
+        return route.fulfill({ status: 404, body: '' });
+      }
+    });
+    const page = await ctx.newPage();
+    await page.goto(origin + path);
+    return {
+      page, outside,
+      asked: () => page.getByRole('button', { name: /^(Accept|Aceptar)$/ }).count(),
+      queued: () => page.evaluate(() => (window.dataLayer || []).length),
+      stored: () => page.evaluate(() => [localStorage.getItem('ls-analytics-v1'), localStorage.getItem('ls-analytics-v2')]),
+      cookies: async () => (await ctx.cookies()).filter((c) => c.name.startsWith('_ga')).length,
+    };
+  };
+  const click = (v, name) => v.page.getByRole('button', { name, exact: true }).click();
+  const silent = async (v, why) => {
+    await v.page.waitForTimeout(100);
+    assert.equal(await v.queued(), 0, why);
+    assert.deepEqual(v.outside, [], why);
+  };
+  try {
+    // Previous acceptance: asked again, off until the new answer.
+    for (const path of ['/', '/en/']) {
+      const v = await visit('yes', { path });
+      assert.equal(await v.asked(), 1, 'an earlier yes is asked again');
+      await silent(v, 'an earlier yes does not start analytics');
+      await v.page.reload();
+      assert.equal(await v.asked(), 1, 'ignoring the question is not an answer');
+      await silent(v, 'still off');
+    }
+    let v = await visit('yes');
+    await click(v, 'Accept');
+    assert.ok((await v.queued()) > 0);
+    assert.deepEqual(await v.stored(), [null, 'yes']);
+    v = await visit('yes', { cookies: true });
+    await click(v, 'Reject');
+    await silent(v, 'an earlier yes followed by a no');
+    assert.deepEqual([await v.cookies(), await v.stored()], [0, [null, 'no']], 'cookies from the earlier yes are removed');
+
+    // Previous rejection: kept, never asked again, and still changeable from the footer.
+    v = await visit('no');
+    assert.equal(await v.asked(), 0, 'an earlier no is not asked again');
+    await silent(v, 'an earlier no stays off');
+    assert.equal((await v.stored())[1], 'no');
+    await v.page.reload();
+    assert.equal(await v.asked(), 0);
+    await click(v, 'Cookie settings');
+    await click(v, 'Accept');
+    assert.ok((await v.queued()) > 0, 'a visitor can change a no into a yes');
+
+    // New acceptance: asked once, starts, remembered.
+    v = await visit(null);
+    assert.equal(await v.asked(), 1);
+    await silent(v, 'off before an answer');
+    await click(v, 'Accept');
+    await v.page.waitForTimeout(100);
+    assert.deepEqual(v.outside.map((x) => new URL(x.trim()).hostname), ['www.googletagmanager.com']);
+    await v.page.reload();
+    assert.equal(await v.asked(), 0);
+    assert.ok((await v.queued()) > 0);
+    // Withdrawal: stops, clears cookies and is remembered.
+    await v.page.context().addCookies(ga.map((name) => ({ name, value: 'x', domain: '.limasystems.digital', path: '/', secure: true })));
+    await click(v, 'Cookie settings');
+    v.outside.length = 0;
+    await Promise.all([v.page.waitForNavigation(), click(v, 'Reject')]);
+    await silent(v, 'off after withdrawal');
+    assert.deepEqual([await v.cookies(), await v.asked(), (await v.stored())[1]], [0, 0, 'no']);
+
+    // Global Privacy Control and Do Not Track win over any stored answer.
+    for (const [name, value] of [['globalPrivacyControl', true], ['doNotTrack', '1']]) {
+      const signal = `Object.defineProperty(Navigator.prototype, '${name}', { get: () => ${JSON.stringify(value)} }); localStorage.setItem('ls-analytics-v2', 'yes')`;
+      const g = await visit('yes', { init: signal });
+      assert.equal(await g.asked(), 0);
+      await silent(g, name);
+    }
+
+    // With consent given: typed text stays in the page, and clicks on contact links are hidden from other listeners.
+    // The speech stub has one online voice and one installed voice; only the installed one may be used.
+    const speech = `
+      window.spoken = [];
+      const voices = [{ name: 'online', lang: 'en-US', localService: false }, { name: 'installed', lang: 'en-US', localService: true }];
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+      Object.defineProperty(window, 'speechSynthesis', { value: { speaking: false, getVoices: () => (window.onlineOnly ? voices.slice(0, 1) : voices), speak: (u) => window.spoken.push(u.voice.name), cancel() {}, addEventListener() {} } });
+      for (const k of ['SpeechRecognition', 'webkitSpeechRecognition']) window[k] = function () { window.spoken.push(k); };`;
+    v = await visit(null, { path: '/en/demos/', init: speech });
+    await click(v, 'Accept');
+    const p = v.page;
+    await p.evaluate(() => {
+      window.seen = [];
+      for (const type of ['click', 'auxclick']) for (const capture of [true, false]) document.addEventListener(type, (e) => { const a = e.target.closest('a'); if (a) window.seen.push(a.href); }, capture);
+    });
+    await p.locator('[data-transcript]').fill('My name is Secretname, call 713-555-0142 or secret@example.com. I need two fans in Houston.');
+    await p.locator('[data-listen]').click();
+    assert.deepEqual(await p.evaluate(() => window.spoken), ['installed'], 'no online voice and no speech recognition');
+    await p.locator('[data-demo="voice"] [data-run]').click();
+    await p.locator('[data-draft]').fill('Secretdraft for secret@example.com');
+    await p.locator('[data-approve]').check();
+    await p.evaluate(() => document.querySelectorAll('a').forEach((a) => (a.target = '_blank')));
+    for (const button of ['left', 'middle']) for (const s of ['https://wa.me', 'mailto:', 'tel:']) await p.locator(`main a[href^="${s}"]`).first().click({ button });
+    await p.waitForTimeout(200);
+    assert.deepEqual(await p.evaluate(() => window.seen), [], 'contact addresses and prefilled messages are not visible to later listeners');
+    const sent = await p.evaluate(() => JSON.stringify([...window.dataLayer].map((x) => [...x])));
+    assert.match(sent, /contact_click/);
+    for (const x of [sent, ...v.outside.filter((u) => !u.startsWith('https://wa.me/'))]) assert.doesNotMatch(x, /secret|713|555|houston|two fans|@|text=/i);
+    // The free review: selections go into the WhatsApp link, never into analytics, and the link still opens.
+    const r = await visit(null, { path: '/en/free-review/' });
+    await click(r, 'Accept');
+    await r.page.locator('select[name="goal"]').selectOption({ index: 1 });
+    await r.page.locator('select[name="audience"]').selectOption({ index: 1 });
+    await r.page.evaluate(() => (document.querySelector('[data-send]').target = '_blank'));
+    const [popup] = await Promise.all([r.page.context().waitForEvent('page', { timeout: 5000 }), r.page.locator('[data-send]').click()]);
+    assert.ok(popup, 'the WhatsApp link opens');
+    await r.page.waitForTimeout(100);
+    assert.ok(r.outside.some((u) => u.startsWith('https://wa.me/51964312984?text=')), 'WhatsApp receives the message the visitor chose to open');
+    for (const [, params] of await r.page.evaluate(() => [...window.dataLayer].filter((x) => x[0] === 'event').map((x) => [x[1], x[2]]))) {
+      assert.deepEqual(Object.keys(params).filter((k) => !['language', 'market', 'method'].includes(k)), []);
+    }
+    // Without an installed voice the Listen button stays hidden.
+    const o = await visit('no', { path: '/en/demos/', init: `window.onlineOnly = true;${speech}` });
+    assert.equal(await o.page.locator('[data-listen]').isVisible(), false);
+  } finally {
+    await browser.close();
+  }
+});
+
 test('every indexable page except the two home pages has valid BreadcrumbList structured data', () => {
   for (const f of publicPages) {
     const html = read(f);
