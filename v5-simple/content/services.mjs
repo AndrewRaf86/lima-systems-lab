@@ -400,6 +400,7 @@ export const services = {
         'Selección de un caso inicial y una prueba controlada',
         'Plan breve por escrito con responsables y reglas de revisión',
         'Revisión de qué datos conviene no ingresar a herramientas externas',
+        'Inventario de cuentas y accesos, si forma parte del alcance',
         'Orientación para decidir si seguir, ajustar o detenerte',
       ],
       suitable: [
@@ -408,6 +409,36 @@ export const services = {
         'Negocios que ya usan IA y quieren ponerle reglas claras de revisión.',
       ],
       extra: [
+        {
+          h2: 'Cómo evaluamos un proceso antes de usar IA',
+          p: ['Con estas preguntas decidimos si un proceso se automatiza, se deja como está o se simplifica sin IA.'],
+          table: {
+            caption: 'Criterios para evaluar un proceso',
+            head: ['Criterio', 'Qué preguntamos', 'Cuándo nos detenemos'],
+            rows: [
+              ['Frecuencia', '¿Cuántas veces por semana se hace?', 'Se hace tan poco que no compensa cambiarlo'],
+              ['Datos', '¿Qué información entra y a dónde va?', 'Exige datos sensibles sin una forma segura de tratarlos'],
+              ['Errores', '¿Qué pasa si el resultado está mal?', 'El error no se puede detectar ni corregir a tiempo'],
+              ['Revisión', '¿Quién aprueba y cuánto demora?', 'Nadie puede revisarlo'],
+              ['Resultado', '¿Mejora el tiempo o la calidad frente a hacerlo a mano?', 'La prueba no muestra una mejora clara'],
+            ],
+          },
+        },
+        {
+          h2: 'Automatización administrativa, paso a paso',
+          p: ['Elegimos una tarea que se repite, como pasar datos de un correo a una hoja o armar un reporte semanal. Primero la simplificamos; después vemos qué parte puede hacerse sola y en qué punto aprueba una persona.'],
+        },
+        {
+          h2: 'Cuentas, accesos y traspaso',
+          p: ['Antes de sumar herramientas conviene saber qué hay y a nombre de quién está. Te ayudamos a documentar:'],
+          ul: [
+            'Qué herramientas usa la empresa, quién es titular de cada cuenta y quién la paga.',
+            'Qué permisos tiene cada puesto, sin cuentas personales ni contraseñas compartidas.',
+            'Cómo se entregan y se retiran los accesos cuando alguien entra o se va.',
+            'Cómo funciona cada proceso, para que otra persona pueda continuarlo.',
+          ],
+          p2: ['Es documentación y orden interno, no una auditoría de ciberseguridad. Las contraseñas las administra siempre tu empresa.'],
+        },
         {
           h2: 'Uso responsable y normas en Perú',
           p: ['Si tu negocio está en Perú, conviene ordenar el uso de IA con la Ley 31814 y su reglamento (Decreto Supremo 115-2025-PCM) y la protección de datos personales (Ley 29733) como referencias. Te ayudamos a documentar qué se usa, con qué datos y quién revisa. Esto es preparación práctica de procesos, no asesoría legal ni una certificación; para tu caso concreto consulta con un abogado.'],
@@ -440,7 +471,7 @@ export const services = {
       nav: 'Capacitación en IA',
       cardBody: 'Talleres prácticos para tu equipo, con ejemplos de tu propio trabajo y hábitos de revisión.',
       metaTitle: 'Capacitación en IA para equipos y negocios | Lima Systems',
-      metaDescription: 'Talleres prácticos de IA para equipos y profesionales: ejemplos de tu propio trabajo, qué datos no ingresar y cómo revisar los resultados. En español o inglés.',
+      metaDescription: 'Talleres prácticos de IA para equipos y profesionales: uso responsable, cuentas de la empresa, tareas administrativas y revisión de resultados. En español o inglés.',
       h1: 'Capacitación práctica en IA para tu equipo',
       lead: 'Aprende a usar la IA en tus tareas reales, a revisar lo que produce y a saber qué datos no debes pegarle. Con ejemplos de tu propio trabajo.',
       cta: 'Solicita tu revisión gratuita',
@@ -468,6 +499,32 @@ export const services = {
         'Espacio para dudas sobre casos concretos',
         'Opción de seguimiento mensual',
       ],
+      extra: [
+        {
+          h2: 'Un programa por módulos',
+          p: ['Eliges los que necesitas. Cada módulo termina con algo por escrito que tu equipo puede usar al día siguiente.'],
+          table: {
+            caption: 'Módulos de capacitación',
+            head: ['Módulo', 'Qué se practica', 'Qué queda por escrito'],
+            rows: [
+              ['Uso diario de IA', 'Redactar, resumir y ordenar información con tareas de cada puesto', 'Ejemplos de instrucciones para sus tareas'],
+              ['Uso responsable', 'Qué datos no ingresar, cómo comprobar cifras y nombres, cuándo no usar IA', 'Regla de una página para el equipo'],
+              ['Automatización administrativa', 'Reportes, registros y correos repetidos, con aprobación de una persona', 'Lista de tareas candidatas y quién aprueba cada una'],
+              ['Cuentas de la empresa', 'Usar cuentas de la empresa en lugar de cuentas personales', 'Inventario de herramientas, titulares y permisos'],
+            ],
+          },
+        },
+        {
+          h2: 'Cuando alguien entra, cambia de puesto o se va',
+          p: ['Muchos negocios descubren tarde que una cuenta importante estaba a nombre de un extrabajador. Practicamos con tu equipo un procedimiento simple:'],
+          ul: [
+            'Al ingresar: qué cuentas recibe, con qué permisos y qué capacitación necesita.',
+            'Al cambiar de puesto: qué accesos se agregan y cuáles se retiran.',
+            'Al salir: quién retira los accesos, dónde quedan los archivos y quién recibe las tareas.',
+          ],
+          p2: ['Tu empresa conserva siempre las contraseñas y la titularidad de sus cuentas. No te pedimos que nos las envíes.'],
+        },
+      ],
       suitable: [
         'Equipos pequeños y medianos que ya usan IA sin reglas comunes.',
         'Profesionales independientes que quieren trabajar más ordenado.',
@@ -487,6 +544,7 @@ export const services = {
       faq: [
         ['¿Es presencial o en línea?', 'En línea para cualquier lugar. En Lima, presencial por cita.'],
         ['¿Hay certificado?', 'No emitimos certificados académicos. Entregamos una guía práctica para tu equipo.'],
+        ['¿Tenemos que comprar herramientas?', 'No necesariamente. Empezamos con lo que ya usan. Si conviene una cuenta de empresa, explicamos por qué y la contratas tú directamente.'],
         ['¿Cuántas personas pueden participar?', 'Se define según el formato y el objetivo. Lo acordamos en la propuesta.'],
         ['¿Se hace en inglés?', 'Sí, en inglés o en español.'],
         ['¿Cuánto cuesta?', 'No publicamos precios. Te enviamos propuesta por escrito después de la revisión gratuita.'],
@@ -881,6 +939,7 @@ export const services = {
         'Selection of a first use case and a controlled test',
         'A short written plan with owners and review rules',
         'A review of which data is better kept out of external tools',
+        'An inventory of accounts and access, if it is part of the scope',
         'Guidance on whether to continue, adjust or stop',
       ],
       suitable: [
@@ -889,6 +948,36 @@ export const services = {
         'Businesses already using AI that want clear review rules.',
       ],
       extra: [
+        {
+          h2: 'How we evaluate a workflow before using AI',
+          p: ['These questions decide whether a workflow is automated, left alone or simplified without AI.'],
+          table: {
+            caption: 'Criteria for evaluating a workflow',
+            head: ['Criterion', 'What we ask', 'When we stop'],
+            rows: [
+              ['Frequency', 'How many times a week does it happen?', 'It happens too rarely to be worth changing'],
+              ['Data', 'What information goes in, and where does it go?', 'It needs sensitive data with no safe way to handle it'],
+              ['Errors', 'What happens if the output is wrong?', 'The error cannot be caught or fixed in time'],
+              ['Review', 'Who approves, and how long does it take?', 'Nobody is able to review it'],
+              ['Result', 'Is it faster or better than doing it by hand?', 'The test shows no clear improvement'],
+            ],
+          },
+        },
+        {
+          h2: 'Administrative automation, step by step',
+          p: ['We pick one repeated task, such as moving details from an email to a spreadsheet or building a weekly report. First we simplify it. Then we see which part can run on its own and where a person approves.'],
+        },
+        {
+          h2: 'Accounts, access and handover',
+          p: ['Before adding tools it helps to know what you have and whose name it is in. We help you document:'],
+          ul: [
+            'Which tools the company uses, who owns each account and who pays for it.',
+            'Which permissions each role has, without personal accounts or shared passwords.',
+            'How access is given and removed when someone joins or leaves.',
+            'How each process works, so another person can take it over.',
+          ],
+          p2: ['This is documentation and internal order, not a cybersecurity audit. Your company always manages its own passwords.'],
+        },
         {
           h2: 'Responsible use in the U.S. and Peru',
           p: ['For U.S. businesses the question is usually which customer data may be shared with which tools, and who signs off on customer-facing text. For businesses in Peru, Law 31814 and its regulation (Supreme Decree 115-2025-PCM) and the personal data law (Law 29733) are useful references. We help you document what is used, with which data and who reviews. This is practical process preparation, not legal advice or a compliance certificate; for your specific case consult an attorney.'],
@@ -921,7 +1010,7 @@ export const services = {
       nav: 'AI training',
       cardBody: 'Practical workshops for your team, using examples from your own work and review habits.',
       metaTitle: 'AI Training for Teams and Professionals | Lima Systems',
-      metaDescription: 'Practical AI workshops for teams: examples from your own work, which data never to enter and how to check results. In English or Spanish.',
+      metaDescription: 'Practical AI workshops for teams: everyday use, responsible habits, company accounts, admin tasks and how to check results. In English or Spanish.',
       h1: 'Practical AI training for your team',
       lead: 'Learn to use AI on your real tasks, to check what it produces and to know which data you should never paste into it. With examples from your own work.',
       cta: 'Request your free review',
@@ -949,6 +1038,32 @@ export const services = {
         'Room for questions about concrete cases',
         'Optional monthly follow-up',
       ],
+      extra: [
+        {
+          h2: 'A program in modules',
+          p: ['Choose the ones you need. Each module ends with something in writing that your team can use the next day.'],
+          table: {
+            caption: 'Training modules',
+            head: ['Module', 'What people practice', 'What stays in writing'],
+            rows: [
+              ['Everyday AI use', 'Drafting, summarizing and organizing information on each role’s own tasks', 'Sample instructions for their tasks'],
+              ['Responsible use', 'What data stays out, how to check figures and names, when not to use AI', 'A one-page team rule'],
+              ['Administrative automation', 'Repeated reports, logs and emails, with a person approving', 'A list of candidate tasks and who approves each'],
+              ['Company accounts', 'Working from company accounts instead of personal ones', 'An inventory of tools, owners and permissions'],
+            ],
+          },
+        },
+        {
+          h2: 'When someone joins, changes roles or leaves',
+          p: ['Many businesses find out too late that an important account was in a former employee’s name. We practice a simple procedure with your team:'],
+          ul: [
+            'Joining: which accounts they receive, with which permissions, and what training they need.',
+            'Changing roles: which access is added and which is removed.',
+            'Leaving: who removes access, where files stay and who takes over the tasks.',
+          ],
+          p2: ['Your company always keeps its own passwords and account ownership. We do not ask you to send them to us.'],
+        },
+      ],
       suitable: [
         'Small and mid-sized teams already using AI without shared rules.',
         'Independent professionals who want to work more methodically.',
@@ -968,6 +1083,7 @@ export const services = {
       faq: [
         ['Is it in person or online?', 'Online from anywhere. In Lima, in person by appointment.'],
         ['Is there a certificate?', 'We do not issue academic certificates. We give your team a practical guide.'],
+        ['Do we have to buy tools?', 'Not necessarily. We start with what you already use. If a company account makes sense, we explain why and you buy it directly.'],
         ['How many people can take part?', 'It depends on the format and goal. We agree it in the proposal.'],
         ['Can it be in English?', 'Yes, in English or Spanish.'],
         ['How much does it cost?', 'We do not publish prices. You receive a written proposal after the free review.'],

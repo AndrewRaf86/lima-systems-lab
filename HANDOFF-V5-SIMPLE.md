@@ -6,6 +6,8 @@ Static, bilingual website (Peruvian Spanish at `/`, US English at `/en/`), gener
 - `v5-simple/build.mjs`: layout, routes, sitemap, schema, every page template.
 - `v5-simple/content/core.mjs`: home, services overview, free review, Peru and US pages, projects, about, contact, privacy, terms, footer, UI labels, prefilled WhatsApp texts.
 - `v5-simple/content/services.mjs`: the seven service pages (websites, Google and AI visibility, automation, custom software, monthly AI support, AI consulting, AI training) and the four commercial offers.
+- `v5-simple/content/demos.mjs`: copy and fictional data for `/demostraciones/` and `/en/demos/`. `v5-simple/demos/voice.mjs` and `docs.mjs` hold the rules (pure functions, unit tested); `page.mjs` is the page behaviour. Served from `/demos-js/`.
+- `v5-simple/content/sprint.mjs`: the Business Improvement Package / Paquete de Mejora Empresarial page. The addresses and the internal key keep the earlier word "sprint" (`/servicios/sprint-de-mejora/`, `/en/services/improvement-sprint/`).
 - `v5-simple/content/guides.mjs`: the six educational guides.
 - `v5-simple/dental.mjs`: dental proposal page and the fictional Brisa Clara Dental demo (always `noindex`).
 - `v5-simple/site.css`, `nav.mjs`, `analytics.mjs`, `inteligente/assess.mjs` (free review form).
@@ -13,6 +15,8 @@ Static, bilingual website (Peruvian Spanish at `/`, US English at `/en/`), gener
 - `inteligente/`: the previous site, kept only for rollback.
 
 ## Rules the content follows
+- Package price: hidden by owner decision; the total goes in a written quotation. The earlier figures are not in this repository because it is public. `sprintPrice` in `src/config/site.mjs` is empty with `status: 'pending approval'`. If the owner ever approves a price, fill in `usd` and `pen`, set `status: 'approved'`, and update the two tests that enforce the no-price rule and the "we do not publish prices" sentences on the services pages.
+- Demos: every person, company and document is fictional and labelled. They use fixed rules, not an AI model, and must keep saying so. Nothing typed is sent or stored, and copying a draft requires a person's approval. Details that are missing, contradictory, approximate or unreadable are marked for human review and are never used as facts in the draft.
 - No prices, testimonials, statistics, awards, certifications, US office, US phone, LocalBusiness schema, founder names or photographs.
 - Claims limited to: free 20-minute review, remote service for Peru and the United States, in-person meetings in Lima by arrangement, Miraflores (Lima) location at district level.
 - Projects: Atlas Private Journeys and DreamGlade (published sites), Master Lifting & Rigging (private internal tool for an affiliated family business), Brisa Clara Dental (fictional demo). DreamGlade never appears on US pages.
@@ -26,11 +30,40 @@ npm test                 # includes a real-browser analytics consent test (Playw
 ```
 `scripts/build-site.mjs` sets `LIMA_PUBLISH=0` when `VERCEL_ENV=preview`, so Vercel previews are `noindex, nofollow` with a disallow-all `robots.txt`. Production builds are indexable (`index, follow, max-image-preview:large`).
 
+Browser checks (every sitemap page plus the dental demo: layout, contact links, menu, language switch, WCAG 2.2 AA with axe, both demos):
+```sh
+npm run build && python3 -m http.server 8185 --directory dist
+WIDTHS=390,1440 node v5-simple/check.cjs   # needs Playwright and axe-core; omit WIDTHS for all six widths
+```
+
 ## Redirects (`vercel.json`)
 Permanent: `/herramientas` and `/auditoria` to `/revision-gratuita/`; `/en/tools` and `/en/audit` to `/en/free-review/` (with and without trailing slash). Service pages are never redirected.
 
 ## Analytics
-Google Analytics 4 (`G-XSRCZKJMWM`) loads only on `limasystems.digital`, only after opt-in, never with GPC or DNT. Events: `page_view`, `ai_referral`, `free_review_cta_click`, `assessment_start`, `assessment_complete`, `whatsapp_click`, `email_click`, `phone_click`, each with `language` and `market` (`PE`, `US`, `general`) only. Message text, form values and contact targets are never sent. Vercel Web Analytics is wired but disabled; set `LIMA_VERCEL_ANALYTICS=1` at build time only after enabling it in the Vercel project.
+Google Analytics 4 (`G-XSRCZKJMWM`) loads only on `limasystems.digital`, only after opt-in, never with GPC or DNT. Events: `page_view`, `ai_referral`, `free_review_cta_click`, `assessment_start`, `assessment_complete`, `whatsapp_click`, `email_click`, `phone_click`, `contact_click`, `demo_start`, `demo_complete`, `service_engagement`, each with `language` and `market` (`PE`, `US`, `general`); demo events add `demo` (`voice`, `docs`, `dental`) and engagement adds `service`.
+
+- **Consent** is stored as `ls-analytics-v2`. Version 2 covers a wider scope, so an earlier `ls-analytics-v1` "yes" is asked again and an earlier "no" is carried over. If the scope grows again, raise the version the same way.
+- **Google's script ignores `config`.** It starts itself with the property's settings. `analytics.mjs` keeps it disabled until it has started, removes the query string from the address and applies our values with `set`. Check outgoing requests with the real script after changing this; a stub does not show the problem.
+- **Contact link addresses stay private.** After consent, clicks on WhatsApp, email and phone links stop at our own listener, so Google's automatic outbound-link tracking cannot record prefilled messages.
+- **Contact clicks are not inquiries.** `contact_click` (with `method`: `whatsapp`, `email` or `phone`) means that someone pressed a contact link. The site cannot see whether they sent anything. `whatsapp_click`, `email_click` and `phone_click` count the same clicks one by one, so never add them to `contact_click`.
+- **A confirmed inquiry** is a message or call that arrived in WhatsApp, the inbox or the phone. Count those by hand, in the log you already keep for replies. Do not report clicks as leads, and do not use the Google Analytics names `generate_lead` or `qualify_lead` for them.
+- `service_engagement`: once per service page, after 30 visible seconds and half the page scrolled.
+- `demo_complete` for `voice` is the approval tick, and for `docs` the last decision. The dental demo page has no analytics, so only its start is measured.
+- Traffic source: `utm_source`, `utm_medium` and `utm_campaign` are passed as campaign fields after filtering (letters, digits, `-`, `_`, `.`; at most 40 characters and six digits; anything else is dropped). A visitor who accepts cookies on a later page, and not on the page they landed on, loses the campaign: nothing is stored before consent. Country comes from Google Analytics itself.
+- In Google Analytics, register `market`, `language`, `demo`, `service` and `method` as event-scoped custom dimensions. If `contact_click` is marked as a key event, read it as intent to contact.
+
+ Message text, form values and contact targets are never sent. Vercel Web Analytics is wired but disabled; set `LIMA_VERCEL_ANALYTICS=1` at build time only after enabling it in the Vercel project.
 
 ## Rollback
-Production before this upgrade is `main` at `22bd95d` (tag `rollback-before-v5-2026-12-15`). Redeploy that commit from Vercel, or revert the merge.
+Production before the demos, improvement package and homepage update is `main` at `3e7fce5`. Before the V5 upgrade it was `22bd95d` (tag `rollback-before-v5-2026-12-15`). Redeploy that commit from Vercel, or revert the merge.
+
+## Transcription in the browser: decision
+TinyASR (Telegram, Apache 2.0) was tried in headless Chromium on six synthetic clips in English and Spanish, clean and with phone-line noise.
+
+| Option | Result | Cost |
+| --- | --- | --- |
+| TinyASR | 24 to 31 times faster than real time with 4 threads on a server CPU. English clean was exact; Spanish joined or split some words ("Amiraflores") and changed a surname under noise | About 32 MB of model per language, plus 3 MB of code; several threads need cross-origin isolation headers |
+| Browser Web Speech API | Not available in Firefox; Chrome sends audio to a server by default | No download, but the "nothing is sent" promise would no longer hold |
+| Phone keyboard dictation | Works today in the demo's text box | None |
+
+Decision: the demo ships with sample transcripts and an editable text box, so keyboard dictation works. TinyASR stays a later, opt-in step if `demo_start` numbers justify it, after a test with consented recordings of Peruvian speakers on ordinary phones. The tests above used a synthetic Spanish voice, not Peruvian speech.

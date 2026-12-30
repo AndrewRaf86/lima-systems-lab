@@ -1,20 +1,19 @@
-// Browser checks for Version 05. Run against a local static build:
+// Browser checks for Version 05: every page in the sitemap plus the dental demo, in both languages.
 //   npm run build && python3 -m http.server 8185 --directory dist
 //   BASE=http://127.0.0.1:8185 node v5-simple/check.cjs   (needs Playwright and axe-core available)
+// WIDTHS=390,1440 limits the run, so several widths can run side by side.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.env.BASE || 'http://127.0.0.1:8185';
 const shots = process.env.SHOTS; // optional folder for screenshots
-const pairs = [['/', '/en/'], ['/servicios/', '/en/services/'], ['/proyectos/', '/en/work/'], ['/nosotros/', '/en/about/'],
-  ['/herramientas/', '/en/tools/'], ['/dental/', '/en/dental/'], ['/dental/demo/', '/en/dental/demo/']];
-// Service-intent pages come from the shared copy so the check follows any slug change.
-const seoEs = require('../content/es.json').v5Simple.seo.pages;
-const seoEn = require('../content/en.json').v5Simple.seo.pages;
-for (const id of Object.keys(seoEs)) pairs.push(['/' + seoEs[id].slug, '/' + seoEn[id].slug]);
-const widths = [320, 390, 768, 1024, 1440];
+const widths = (process.env.WIDTHS || '320,390,768,1024,1100,1440').split(',').map(Number);
 const WA = 'https://wa.me/51964312984';
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const xml = await (await fetch(base + '/sitemap.xml')).text();
+  const pairs = [...xml.matchAll(/<url>.*?hreflang="es-PE" href="https:\/\/[^/]+([^"]*)".*?hreflang="en" href="https:\/\/[^/]+([^"]*)".*?<\/url>/g)].map((m) => [m[1], m[2]]);
+  pairs.splice(pairs.length / 2); // each pair is listed once per language
+  pairs.push(['/dental/demo/', '/en/dental/demo/']);
+  const browser = await chromium.launch();
   let count = 0;
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
@@ -27,9 +26,9 @@ const WA = 'https://wa.me/51964312984';
     p.on('request', (r) => { if (!r.url().startsWith(base)) problems.push('external request: ' + r.url()); });
     for (const [es, en] of pairs) {
       for (const [path, other] of [[es, en], [en, es]]) {
-        await p.goto(base + path, { waitUntil: 'networkidle' });
+        await p.goto(base + path, { waitUntil: 'load' });
         await p.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager')));
-        await p.waitForTimeout(150);
+        
         const tag = `${w}px ${path}`;
         const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         assert.ok(o <= 0, `${tag} horizontal overflow ${o}px`);
@@ -57,7 +56,12 @@ const WA = 'https://wa.me/51964312984';
         if (await toggle.isVisible()) {
           await toggle.click();
           assert.equal(await toggle.getAttribute('aria-expanded'), 'true', `${tag} menu should open`);
-          assert.ok(await p.locator('#vs-nav a').first().isVisible(), `${tag} menu links visible`);
+          assert.ok((await p.locator('#vs-nav > a:visible').count()) >= 3, `${tag} menu links visible`);
+          const services = p.locator('#vs-nav details > summary');
+          if (await services.count()) {
+            if (!(await p.locator('#vs-nav details').getAttribute('open').then((o) => o !== null))) await services.click();
+            assert.ok(await p.locator('#vs-nav details a').first().isVisible(), `${tag} services submenu opens`);
+          }
           await p.keyboard.press('Escape');
           assert.equal(await toggle.getAttribute('aria-expanded'), 'false', `${tag} menu should close`);
         }
@@ -74,8 +78,8 @@ const WA = 'https://wa.me/51964312984';
       }
     }
     // assessment: every goal x audience produces a recommendation and a WhatsApp message
-    for (const path of ['/herramientas/', '/en/tools/']) {
-      await p.goto(base + path, { waitUntil: 'networkidle' });
+    for (const path of ['/revision-gratuita/', '/en/free-review/']) {
+      await p.goto(base + path, { waitUntil: 'load' });
       const goals = await p.locator('#vs-goal option').evaluateAll((o) => o.map((x) => x.value));
       const auds = await p.locator('#vs-aud option').evaluateAll((o) => o.map((x) => x.value));
       const seen = new Set();
@@ -89,7 +93,49 @@ const WA = 'https://wa.me/51964312984';
         seen.add(title);
       }
       assert.equal(seen.size, goals.length, `${path} one recommendation per goal`);
-      assert.ok((await p.locator('.vs-small').first().textContent()).match(/predefin|predefined/i), `${path} must say it is not live AI`);
+      assert.ok((await p.locator('[data-assess] .vs-small').first().textContent()).match(/predefin|predefined/i), `${path} must say it is not live AI`);
+    }
+    // demos: run both, check the result states, contrast and overflow
+    for (const path of ['/demostraciones/', '/en/demos/']) {
+      await p.goto(base + path, { waitUntil: 'load' });
+      for (const k of [0, 1, 2]) {
+        await p.locator(`input[name="voice-sample"][value="${k}"]`).check({ force: true });
+        await p.locator('[data-demo="voice"] [data-run]').click();
+        assert.ok((await p.locator('[data-rows] tr').count()) >= 1, `${w} ${path} rows`);
+        assert.ok(await p.locator('[data-copy]').isDisabled());
+      }
+      // a typed message with unclear details: a visible notice, marked rows and an acknowledgement-only draft
+      const es = path === '/demostraciones/';
+      await p.locator('[data-transcript]').fill(es ? 'Hola soy Luis, ya no necesito los 20 polos o 30, solo las gorras' : "This is Dave. I don't need two or three lifts anymore, just the ladder.");
+      await p.locator('[data-demo="voice"] [data-run]').click();
+      assert.ok(await p.locator('[data-alert]').isVisible());
+      assert.equal(await p.locator('.vs-review').count(), await p.locator('[data-rows] tr').count());
+      assert.doesNotMatch(await p.locator('[data-draft]').inputValue(), /Luis|Dave|20|two/);
+      if (shots) await p.locator('[data-demo="voice"]').screenshot({ path: `${shots}/review${path.replace(/\//g, '_')}${w}.png` });
+      await p.locator('input[name="voice-sample"][value="0"]').check({ force: true });
+      await p.locator('[data-demo="voice"] [data-run]').click();
+      assert.ok(await p.locator('[data-alert]').isHidden());
+      await p.locator('[data-approve]').check();
+      assert.ok(await p.locator('[data-demo="voice"] [data-copy]').isEnabled());
+      for (const k of [1, 0]) {
+        await p.locator(`input[name="docs-sample"][value="${k}"]`).check({ force: true });
+        await p.locator('[data-demo="docs"] [data-run]').click();
+        const n = await p.locator('.vs-finding').count();
+        assert.ok(n >= 4 && (await p.locator('.vs-doc .is-diff').count()) >= 6, `${w} ${path} findings`);
+        for (let i = 0; i < n; i++) await p.locator('.vs-finding').nth(i).locator('button')[i % 2 ? 'last' : 'first']().click();
+        assert.ok(await p.locator('[data-summary]').isVisible());
+        if (shots && k === 1) await p.locator('[data-demo="docs"]').screenshot({ path: `${shots}/unread${path.replace(/\//g, '_')}${w}.png` });
+      }
+      await p.locator('.vs-finding a').first().click();
+      assert.match(await p.evaluate(() => document.activeElement.id), /^quote-/, 'source reference focuses the document line');
+      const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(o <= 0, `${w} ${path} overflow after running ${o}`);
+      await p.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+      const v = await p.evaluate(async () => (await axe.run()).violations.map((x) => [x.id, x.impact, x.nodes[0].target.join(' ')]));
+      assert.deepEqual(v, [], `${w} ${path} axe after running`);
+      const clipped = await p.locator('[data-demo] .vs-table-wrap').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => [e.getAttribute('aria-label'), e.scrollWidth, e.clientWidth]));
+      assert.deepEqual(clipped, [], `${w} ${path} demo table columns out of view`);
+      if (shots) await p.screenshot({ path: `${shots}/ran${path.replace(/\//g, '_')}${w}.png`, fullPage: true });
     }
     assert.deepEqual([...new Set(problems)], [], `${w}px problems`);
     console.log(w, 'passed');
